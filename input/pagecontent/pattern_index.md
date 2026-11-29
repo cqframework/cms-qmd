@@ -94,6 +94,7 @@ Guidance that applies across all resources, from [FHIR Patterns](pattern_fhir.ht
 | [Encounters of a certain length](pattern_encounters.html#encounters-with-a-certain-length) | `CQMConcepts.lengthInDays()` and direct duration calculations, and what an absent period end implies. |
 | [Evidence of diagnosis during an encounter](pattern_encounters.html#evidence-of-diagnosis-during-an-encounter) | Establishing that a diagnosis was active during an encounter across `reasonCode`, `reasonReference` |
 | [Hospitalization](pattern_encounters.html#hospitalization) | The CQMElements and CQMInferences expressions and functions that treat an inpatient stay and any immediately prior emergency department, observation, or outpatient surgery encounters as a single hospitalization event. |
+| [Hospital days](pattern_encounters.html#hospital-days) | Hospital day numbers, windows of hospital days, and counting calendar hospital days, with the functions drafted in HOB; how hospital days differ from length of stay. |
 | [Present on admission](pattern_encounters.html#present-on-admission) | The clinical representation, using the `presentOnAdmission` extension on `Encounter.diagnosis`. |
 | [Principal diagnosis](pattern_encounters.html#principal-diagnosis) | The clinical representation, using `Encounter.diagnosis` with a `use` of billing and a `rank` of 1. |
 | [Primary procedure](pattern_encounters.html#primary-procedure) | The clinical representation, where `Encounter.diagnosis.condition` references a Procedure rather than a Condition. |

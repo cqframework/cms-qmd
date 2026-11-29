@@ -390,6 +390,58 @@ define "Hospitalization Over 120 Days":
     where HospitalizationEncounter.hospitalizationLengthOfStay() > 120
 ```
 
+#### Hospital Days
+
+Some measures count a hospitalization in hospital days rather than as a length of time. Hospital day 1 is the calendar date the hospitalization starts, day 2 begins at the following midnight, and so on, so a hospital day is a calendar date, not a 24-hour period. For example, the Hospital Onset Bacteremia and Fungemia (HOB) measure treats a positive blood culture collected on hospital days 1 through 3 as community onset, and one collected on day 4 or later as hospital onset.
+
+The [HOB](https://github.com/cqframework/dqm-content-cms-2026/blob/main/input/cql/HOB.cql) library in the dqm-content-cms-2026 repository defines the following functions for working with hospital days. Each one takes the hospitalization interval, normally from `CQMElements.hospitalization()`, so that day 1 is the date of the first included encounter, such as an emergency department visit before the inpatient admission:
+
+| Function | Returns |
+|----|----|
+| [`hospitalDayNumber(hospitalization, dateTime)`](https://github.com/cqframework/dqm-content-cms-2026/blob/main/input/cql/HOB.cql#L373) | The hospital day number of the given date and time: 1 on the date the hospitalization starts, 2 from the following midnight, and so on. |
+| [`hospitalDay(hospitalization, dayNumber)`](https://github.com/cqframework/dqm-content-cms-2026/blob/main/input/cql/HOB.cql#L361) | The interval covering the given hospital day. |
+| [`hospitalDays(hospitalization, startDayNumber, endDayNumber)`](https://github.com/cqframework/dqm-content-cms-2026/blob/main/input/cql/HOB.cql#L343) | The interval covering the given hospital days. A null `endDayNumber` means through the end of the hospitalization. |
+| [`DateTimeWithSamePrecision(date, dateTime)`](https://github.com/cqframework/dqm-content-cms-2026/blob/main/input/cql/HOB.cql#L320) | Midnight at the start of the given date, with the precision and timezone offset of the given date and time; used by the other three to find the start of day 1. |
+{: .grid}
+
+The intervals returned by `hospitalDays()` and `hospitalDay()` are limited to the hospitalization. Day 1 starts at the start of the hospitalization rather than at midnight, the last day ends at the end of the hospitalization, and the result is null if the starting day begins after the hospitalization ends.
+
+> NOTE: These functions are proposed for inclusion in CQMConcepts. Until they are available there, copy them into the measure library, together with `DateTimeWithSamePrecision()`, which they depend on.
+
+**Events on a range of hospital days.** Define the window once as a fluent function on the encounter, then test whether the event falls in it. HOB defines the hospital onset window this way:
+
+```cql
+define fluent function hospitalOnsetWindow(encounter USQualityCore.Encounter):
+  encounter.hospitalization().hospitalDays(4, null)
+
+define "Hospital Stay With Blood Culture On Day 4 Or Later":
+  "Hospital Stays" Stay
+    with [USQualityCore.LaboratoryResultObservation: "Bacterial and Fungal Blood Culture Tests"] BloodCulture
+      such that BloodCulture.effective.toInterval() starts during Stay.hospitalOnsetWindow()
+```
+
+Here `"Hospital Stays"` is, as in HOB, the result of `CQMElements."Hospitalization Encounters"` applied to the inpatient, emergency department, and observation encounters (see [Hospitalization Encounters](#hospitalization-encounters)).
+
+The same test can be written with the day number, as `Stay.hospitalization().hospitalDayNumber(start of BloodCulture.effective.toInterval()) >= 4`. The window form is preferable where the window is reused, as HOB does for its event and denominator logic, and it names the concept the measure specification uses.
+
+**Counting hospital days.** The number of calendar hospital days from one date and time to another, counting both, is the difference of their day numbers plus 1. So the total number of hospital days in a hospitalization is the day number of its end, and the number of hospital days within the measurement period is:
+
+```cql
+define function "Hospital Days During Measurement Period"(encounter USQualityCore.Encounter):
+  (encounter.hospitalization()) Hospitalization
+    let duringPeriod: Hospitalization intersect "Measurement Period"
+    return Hospitalization.hospitalDayNumber(end of duringPeriod)
+      - Hospitalization.hospitalDayNumber(start of duringPeriod) + 1
+```
+
+HOB's `"HOB Incidence Density Denominator Observation"` uses the same calculation, counting the eligible days from day 4 to discharge or to the date of the hospital onset event, limited to the measurement period.
+
+Note the following about hospital days:
+
+* **Hospital days are not the length of stay.** `CQMElements.hospitalizationLengthOfStay()` counts the midnights crossed during the hospitalization, so a hospitalization from the evening of one day to the morning of the next has a length of stay of 1, but covers 2 hospital days. The number of hospital days is one more than the length of stay.
+* **Day boundaries follow the timezone offset of the start of the hospitalization.** Midnight for each hospital day is computed with the offset of the start of the hospitalization, not of the evaluation. If later times carry a different offset, for example after a daylight saving change, the day boundary falls an hour away from local midnight.
+* **Precision is preserved.** `DateTimeWithSamePrecision()` gives midnight the same precision as the start of the hospitalization, so comparing a day boundary with times at that precision does not produce an uncertain result.
+
 #### Admission and Discharge Time
 
 The `CQMElements.hospitalAdmissionTime()` and `CQMElements.hospitalDischargeTime()` functions return the beginning and ending of a hospitalization event, respectively. The admission time is the start of `hospitalization()`, i.e. the start of the first included encounter, and the discharge time is the end of the period of the "Hospitalization Encounter" itself.

@@ -398,15 +398,15 @@ The [HOB](https://github.com/cqframework/dqm-content-cms-2026/blob/main/input/cq
 
 | Function | Returns |
 |----|----|
-| [`hospitalDayNumber(hospitalization, dateTime)`](https://github.com/cqframework/dqm-content-cms-2026/blob/main/input/cql/HOB.cql#L373) | The hospital day number of the given date and time: 1 on the date the hospitalization starts, 2 from the following midnight, and so on. |
-| [`hospitalDay(hospitalization, dayNumber)`](https://github.com/cqframework/dqm-content-cms-2026/blob/main/input/cql/HOB.cql#L361) | The interval covering the given hospital day. |
-| [`hospitalDays(hospitalization, startDayNumber, endDayNumber)`](https://github.com/cqframework/dqm-content-cms-2026/blob/main/input/cql/HOB.cql#L343) | The interval covering the given hospital days. A null `endDayNumber` means through the end of the hospitalization. |
-| [`DateTimeWithSamePrecision(date, dateTime)`](https://github.com/cqframework/dqm-content-cms-2026/blob/main/input/cql/HOB.cql#L320) | Midnight at the start of the given date, with the precision and timezone offset of the given date and time; used by the other three to find the start of day 1. |
+| [`hospitalDayNumber(hospitalization, dateTime)`](https://github.com/cqframework/dqm-content-cms-2026/blob/main/input/cql/HOB.cql#L381) | The hospital day number of the given date and time: 1 on the date the hospitalization starts, 2 on the following date, and so on, and 0 on the date before it starts. |
+| [`hospitalDay(hospitalization, dayNumber)`](https://github.com/cqframework/dqm-content-cms-2026/blob/main/input/cql/HOB.cql#L366) | The interval covering the given hospital day. |
+| [`hospitalDays(hospitalization, startDayNumber, endDayNumber)`](https://github.com/cqframework/dqm-content-cms-2026/blob/main/input/cql/HOB.cql#L348) | The interval covering the given hospital days. A null `endDayNumber` means through the end of the hospitalization. |
+| [`DateTimeWithSamePrecision(date, dateTime)`](https://github.com/cqframework/dqm-content-cms-2026/blob/main/input/cql/HOB.cql#L325) | Midnight at the start of the given date, with the precision and timezone offset of the given date and time; used by `hospitalDays()` to find the start of day 1. |
 {: .grid}
 
 The intervals returned by `hospitalDays()` and `hospitalDay()` are limited to the hospitalization. Day 1 starts at the start of the hospitalization rather than at midnight, the last day ends at the end of the hospitalization, and the result is null if the starting day begins after the hospitalization ends.
 
-> NOTE: These functions are proposed for inclusion in CQMConcepts. Until they are available there, copy them into the measure library, together with `DateTimeWithSamePrecision()`, which they depend on.
+> NOTE: These functions are proposed for inclusion in CQMConcepts, and have been added to the EncounterCommon library in the development version of Using CQL With FHIR 3.0.0 _(not in 2.0.0 or the 3.0.0 ballot)_, where `hospitalDays()` uses a `StartOfDay()` helper in place of `DateTimeWithSamePrecision()`. Until they are available in CQMConcepts, copy them into the measure library, together with `DateTimeWithSamePrecision()`, which `hospitalDays()` depends on.
 
 **Events on a range of hospital days.** Define the window once as a fluent function on the encounter, then test whether the event falls in it. HOB defines the hospital onset window this way:
 
@@ -439,7 +439,7 @@ HOB's `"HOB Incidence Density Denominator Observation"` uses the same calculatio
 Note the following about hospital days:
 
 * **Hospital days are not the length of stay.** `CQMElements.hospitalizationLengthOfStay()` counts the midnights crossed during the hospitalization, so a hospitalization from the evening of one day to the morning of the next has a length of stay of 1, but covers 2 hospital days. The number of hospital days is one more than the length of stay.
-* **Day boundaries follow the timezone offset of the start of the hospitalization.** Midnight for each hospital day is computed with the offset of the start of the hospitalization, not of the evaluation. If later times carry a different offset, for example after a daylight saving change, the day boundary falls an hour away from local midnight.
+* **Day boundaries depend on timezone offsets.** The intervals returned by `hospitalDays()` and `hospitalDay()` start at midnight in the timezone offset of the start of the hospitalization, not of the evaluation, so if later times carry a different offset, for example after a daylight saving change, the day boundary falls an hour away from local midnight. `hospitalDayNumber()` uses `difference in days between`, which the CQL specification defines without normalizing timezone offsets at day precision, so it uses the date of each value in its own offset. The two agree when the date and time has the same offset as the start of the hospitalization, but may differ by a day when it does not (for example, a time recorded in UTC). See also [Timezone and Timezone Offset Handling](https://hl7.org/fhir/uv/cql/3.0.0-202609-ballot/en/patterns.html#timezone-and-timezone-offset-handling) _(Using CQL With FHIR 3.0.0 ballot; not in 2.0.0)_.
 * **Precision is preserved.** `DateTimeWithSamePrecision()` gives midnight the same precision as the start of the hospitalization, so comparing a day boundary with times at that precision does not produce an uncertain result.
 
 #### Admission and Discharge Time

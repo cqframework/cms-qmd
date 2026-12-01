@@ -26,3 +26,8 @@ Thumbs.db
 # backup files #
 ################
 *.bak
+
+# Build scripts: keep locally, don't commit (IG Publisher QA) #
+###############################################################
+/_*.bat
+/_*.sh

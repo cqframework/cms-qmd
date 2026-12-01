@@ -1,7 +1,7 @@
 This topic describes a process for refactoring [FHIR-based 2025 AU draft CMS measures](http://github.com/cqframework/dqm-content-qicore-2025) expressed using QI Core version 6.0.0 to:
 
 1. Use the [US Quality Core Implementation Guide](http://fhir.org/guides/onc/us-quality-core) as the model
-2. Make use of shared artifacts in the [Using CQL With FHIR]({{site.data.fhir.ver.cql}}/) and [Common CQL Artifacts for FHIR (US-Based)]({{site.data.fhir.ver.uscql}}/en/) implementation guides.
+2. Make use of shared artifacts in the [Using CQL With FHIR]({{site.data.fhir.ver.cql}}/) and [Common CQL Artifacts for FHIR (US-Based)]({{site.data.fhir.ver.uscql}}/index.html) implementation guides.
 
 > NOTE: Throughout this discussion, we use the version `0.1.0-cibuild` for the US Quality Core references. This is because the content here is under freeze while we complete discrepancy testing between the QICore and USQualityCore versions of the measures. This will be updated to the 0.5.0 published version once that discrepancy testing completes.
 
@@ -16,7 +16,7 @@ For the purposes of this discussion, we will be focusing on the following 5 meas
 | CMS165: Controlling High Blood Pressure | [QICore](https://github.com/cqframework/dqm-content-qicore-2025/blob/master/input/cql/CMS165FHIRControllingHighBP.cql) | [USQualityCore](https://github.com/cqframework/dqm-content-cms-2025/blob/main/input/cql/CMS165FHIRControllingHighBP.cql) |
 {: .grid}
 
-Note that this list is not a complete listing of the measures, see the [input/cql](input/cql) directory for all CQL source, and see the [Measures](https://build.fhir.org/ig/cqframework/dqm-content-cms-2025/measures.html) index in the CI build for a listing of all the specifications.
+Note that this list is not a complete listing of the measures, see the [input/cql](https://github.com/cqframework/cms-qmd/tree/main/input/cql) directory for all CQL source, and see the [Measures](https://build.fhir.org/ig/cqframework/dqm-content-cms-2025/measures.html) index in the CI build for a listing of all the specifications.
 
 For an explicit listing of the changes in each measure, refer to the following draft PR: https://github.com/cqframework/dqm-content-cms-2025/pull/5/changes?diff=split
 

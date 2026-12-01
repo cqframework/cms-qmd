@@ -2,7 +2,7 @@
 
 {: #Pattern-Index}
 
-This page indexes the data elements and authoring patterns available to CMS dQM developers, across both this guide and the [US CQL]({{site.data.fhir.ver.uscql}}/en/patterns.html) implementation guide. It is intended as the single starting point for locating guidance on a given data element.
+This page indexes the data elements and authoring patterns available to CMS dQM developers, across both this guide and the [US CQL]({{site.data.fhir.ver.uscql}}/patterns.html) implementation guide. It is intended as the single starting point for locating guidance on a given data element.
 
 Each pattern is listed once. Where this guide documents a pattern, the link goes here, and that page links on to the underlying US CQL guidance where it exists. Where a pattern is documented only in the US CQL guide, the link goes there directly.
 
@@ -36,7 +36,7 @@ Guidance that applies across all resources, from [FHIR Patterns](pattern_fhir.ht
 | [Interval Calculation](pattern_fhir.html#interval-calculations) | Helper functions for dealing with interval-valued elements in FHIR, including `toInterval()`, `earliest()`, `latest()`, `hasStart()` and `hasEnd()` |
 | [Organizing Logic Using Layers](pattern_layers.html) | Guidance for organizing logic into layers: Concepts &lt;- Elements &lt;- Inferences &lt;- Criteria |
 | [Fluent Function Guidance](pattern_layers.html#fluent-function-guidance) | When and how to define fluent functions |
-| [Naming Best-Practices]({{site.data.fhir.ver.uscql}}/en/patterns-overall.html#naming-best-practices) | Conventions and best-practices for naming declarations |
+| [Naming Best-Practices]({{site.data.fhir.ver.uscql}}/patterns-overall.html#naming-best-practices) | Conventions and best-practices for naming declarations |
 | [Choosing a negation pattern](pattern_negation.html#choosing-a-negation-pattern) | Absence of evidence versus negation rationale, and when a negation profile is not the right choice. |
 | [Use cases for negation rationale](pattern_negation.html#use-cases-for-negation-rationale) | The three use cases and the ten US Quality Core negation profiles that realize them. |
 | [Extent of negation](pattern_negation.html#extent-of-negation) | Negating a specific activity versus an entire value set, through the `notDoneValueSet` extension. |
@@ -50,11 +50,11 @@ Guidance that applies across all resources, from [FHIR Patterns](pattern_fhir.ht
 |----|----|
 | [Patient age](pattern_patient.html#patient-age) | Age calculated as of a specific date, usually the start of the measurement period, and the precision pitfalls of the DateTime overloads. |
 | [Patient race and ethnicity](pattern_patient.html#patient-race-and-ethnicity) | Reading the US Core race and ethnicity extensions through the `USCoreCommon.race()` and `USCoreCommon.ethnicity()` fluent functions, and the tuple each returns. |
-| [Patient name]({{site.data.fhir.ver.uscql}}/en/patterns-patient.html#patient-name) | Accessing a patient's name. |
-| [Patient birth date]({{site.data.fhir.ver.uscql}}/en/patterns-patient.html#patient-birthdate) | Accessing the birth date directly rather than through an age calculation. |
-| [Patient gender]({{site.data.fhir.ver.uscql}}/en/patterns-patient.html#patient-gender) | The administrative gender element and its required binding. |
-| [Patient sex]({{site.data.fhir.ver.uscql}}/en/patterns-patient.html#patient-sex) | `USCoreCommon.birthSex()`, the deprecated `USCoreCommon.sex()`, and the forward-compatible `USCoreCommon.individualSex()`. |
-| [Patient deceased]({{site.data.fhir.ver.uscql}}/en/patterns-patient.html#patient-deceased) | The deceased choice element, as either a boolean or a date and time. |
+| [Patient name]({{site.data.fhir.ver.uscql}}/patterns-patient.html#patient-name) | Accessing a patient's name. |
+| [Patient birth date]({{site.data.fhir.ver.uscql}}/patterns-patient.html#patient-birthdate) | Accessing the birth date directly rather than through an age calculation. |
+| [Patient gender]({{site.data.fhir.ver.uscql}}/patterns-patient.html#patient-gender) | The administrative gender element and its required binding. |
+| [Patient sex]({{site.data.fhir.ver.uscql}}/patterns-patient.html#patient-sex) | `USCoreCommon.birthSex()`, the deprecated `USCoreCommon.sex()`, and the forward-compatible `USCoreCommon.individualSex()`. |
+| [Patient deceased]({{site.data.fhir.ver.uscql}}/patterns-patient.html#patient-deceased) | The deceased choice element, as either a boolean or a date and time. |
 {: .grid}
 
 ### Allergies and intolerances
@@ -66,7 +66,7 @@ Guidance that applies across all resources, from [FHIR Patterns](pattern_fhir.ht
 | [Clinical and verification status](pattern_allergies.html#verified-allergies) | The FHIRCommon verification-status functions, in place of re-declaring them locally. |
 | [Onset, abatement, and prevalence period](pattern_allergies.html#onset-abatement-and-prevalence-period) | Computing a prevalence period from onset, abatement, and resolution age &mdash; the reliable way to establish that an allergy was active during a period; why `lastOccurrence` is not the end of that period ([known issue](knownissues.html#allergy-lastoccurrence-incorrectly-mapped)). |
 | [Allergy date and relevant period](pattern_allergies.html#allergy-date-and-relevant-period) | `CQMConcepts.relevantDate()` (onset, falling back to asserted or recorded date) and `CQMConcepts.relevantPeriod()` functions. |
-| [Allergy examples]({{site.data.fhir.ver.uscql}}/en/patterns-allergy.html#examples) | Worked examples for contrast dye, egg, and nut allergies. |
+| [Allergy examples]({{site.data.fhir.ver.uscql}}/patterns-allergy.html#examples) | Worked examples for contrast dye, egg, and nut allergies. |
 {: .grid}
 
 ### Conditions
@@ -79,8 +79,8 @@ Guidance that applies across all resources, from [FHIR Patterns](pattern_fhir.ht
 | [Onset, abatement, and prevalence period](pattern_conditions.html#onset-abatement-and-prevalence-period) | `prevalenceInterval()` and `abatementInterval()`, and why they are preferred over `clinicalStatus` for a question about a period; `CQMConcepts.prevalencePeriod()` as the workaround for the [prevalence interval known issue](knownissues.html#prevalence-interval-issue). |
 | [Diagnosis date and relevant period](pattern_conditions.html#diagnosis-date-and-relevant-period) | `CQMConcepts.relevantDate()` (i.e. diagnosis date) and `CQMConcepts.relevantPeriod()` functions. |
 | [Diagnosis during an encounter](pattern_conditions.html#encounters-with-a-condition) | Establishing that a diagnosis was active during an encounter across `reasonCode`, `reasonReference`, and claim diagnoses. |
-| [Condition category]({{site.data.fhir.ver.uscql}}/en/patterns-condition.html#category) | Distinguishing problem list items, health concerns, and encounter diagnoses. |
-| [Relevant condition]({{site.data.fhir.ver.uscql}}/en/patterns-condition.html#relevant-condition) | Taking the condition from workflow context rather than searching for it. |
+| [Condition category]({{site.data.fhir.ver.uscql}}/patterns-condition.html#category) | Distinguishing problem list items, health concerns, and encounter diagnoses. |
+| [Relevant condition]({{site.data.fhir.ver.uscql}}/patterns-condition.html#relevant-condition) | Taking the condition from workflow context rather than searching for it. |
 {: .grid}
 
 ### Encounters
@@ -117,12 +117,12 @@ Guidance that applies across all resources, from [FHIR Patterns](pattern_fhir.ht
 | [Smoking status](pattern_observations.html#smoking-status) | The US Core smoking status profile. |
 | [Non-patient observations](pattern_observations.html#observations-non-patient) | Observations about resource use and availability rather than a patient. |
 | [Observations not done](pattern_observations.html#observations-not-done) | Representing an observation that was not performed, as a rejected proposal. |
-| [Observation status]({{site.data.fhir.ver.uscql}}/en/patterns-observation.html#status) | `FHIRCommon.isResulted()` and the individual status predicates, in place of inline status lists. |
-| [Observation category]({{site.data.fhir.ver.uscql}}/en/patterns-observation.html#category) | The category functions, including `FHIRCommon.isLaboratory()`, `FHIRCommon.isVitalSign()`, and `FHIRCommon.isSurvey()`. |
-| [Interpretation]({{site.data.fhir.ver.uscql}}/en/patterns-observation.html#interpretation) | The `USCoreCommon.positive()` and `USCoreCommon.negative()` filters, and why the element cannot be relied on. |
-| [Timings]({{site.data.fhir.ver.uscql}}/en/patterns-observation.html#timings) | Filtering and ordering observations by effective time, including specimen collection time. |
-| [Observation elements]({{site.data.fhir.ver.uscql}}/en/patterns-observation.html#observation-elements) | The elements common across the observation profiles. |
-| [Other observations]({{site.data.fhir.ver.uscql}}/en/patterns-observation.html#other-observations) | Observations outside the profiled categories. |
+| [Observation status]({{site.data.fhir.ver.uscql}}/patterns-observation.html#status) | `FHIRCommon.isResulted()` and the individual status predicates, in place of inline status lists. |
+| [Observation category]({{site.data.fhir.ver.uscql}}/patterns-observation.html#category) | The category functions, including `FHIRCommon.isLaboratory()`, `FHIRCommon.isVitalSign()`, and `FHIRCommon.isSurvey()`. |
+| [Interpretation]({{site.data.fhir.ver.uscql}}/patterns-observation.html#interpretation) | The `USCoreCommon.positive()` and `USCoreCommon.negative()` filters, and why the element cannot be relied on. |
+| [Timings]({{site.data.fhir.ver.uscql}}/patterns-observation.html#timings) | Filtering and ordering observations by effective time, including specimen collection time. |
+| [Observation elements]({{site.data.fhir.ver.uscql}}/patterns-observation.html#observation-elements) | The elements common across the observation profiles. |
+| [Other observations]({{site.data.fhir.ver.uscql}}/patterns-observation.html#other-observations) | Observations outside the profiled categories. |
 {: .grid}
 
 ### Services and procedures
@@ -134,9 +134,9 @@ Guidance that applies across all resources, from [FHIR Patterns](pattern_fhir.ht
 | [Procedure not done](pattern_procedures.html#procedure-not-done) | Documenting the reason a procedure was not performed. |
 | [Procedure not ordered](pattern_procedures.html#procedure-not-ordered) | Distinguishing a prohibition from the rejection of a proposal. |
 | [Imaging procedures](pattern_procedures.html#imaging-procedures) | How far to look for evidence of an imaging procedure across order, procedure, report, and study. |
-| [Mammography]({{site.data.fhir.ver.uscql}}/en/patterns-service.html#mammography) | A worked example spanning the resources that may record a mammogram. |
+| [Mammography]({{site.data.fhir.ver.uscql}}/patterns-service.html#mammography) | A worked example spanning the resources that may record a mammogram. |
 | [Nutrition orders](pattern_procedures.html#nutrition-orders) | Documentation of nutrition orders for a patient. |
-| [Procedure or order priority](pattern_procedures.html#procedcure-priority) | The priority of an order or procedure (e.g. routine, urgent, emergent, etc.) |
+| [Procedure or order priority](pattern_procedures.html#procedure-priority) | The priority of an order or procedure (e.g. routine, urgent, emergent, etc.) |
 {: .grid}
 
 ### Medications
@@ -153,7 +153,7 @@ Guidance that applies across all resources, from [FHIR Patterns](pattern_fhir.ht
 | [Medication not ordered](pattern_medications.html#medication-not-ordered) | A documented prohibition, and how it differs from a rejected proposal. |
 | [Medication not administered](pattern_medications.html#medication-not-administered) | Documenting the reason an administration did not occur. |
 | [Medication not dispensed](pattern_medications.html#medication-not-dispensed) | Documenting the reason a dispense did not occur. |
-| [Electronically transmitted prescriptions]({{site.data.fhir.ver.uscql}}/en/patterns-medication.html#electronically-transmitted-prescriptions) | Identifying the transmission method of a prescription through the PDMP extension. |
+| [Electronically transmitted prescriptions]({{site.data.fhir.ver.uscql}}/patterns-medication.html#electronically-transmitted-prescriptions) | Identifying the transmission method of a prescription through the PDMP extension. |
 {: .grid}
 
 ### Devices
@@ -193,9 +193,9 @@ Guidance that applies across all resources, from [FHIR Patterns](pattern_fhir.ht
 | [Discharge disposition](pattern_claim.html#discharge-disposition) | The claim representation, reached with `dischargeStatus()` over `Claim.supportingInfo`. |
 | [Admission source](pattern_claim.html#admission-source) | The claim representation, reached with `pointOfOrigin()` over `Claim.supportingInfo`. |
 | [Claim status, use, and type](pattern_claim.html#claim-elements-used-by-measures) | The ClaimCommon predicates that select active professional or institutional claims and explanations of benefit. |
-| [Claim items]({{site.data.fhir.ver.uscql}}/en/patterns-claim.html#claim-items) | Selecting the items of a claim; superseded by the ClaimElements definitions above. |
-| [Explanation of Benefit items]({{site.data.fhir.ver.uscql}}/en/patterns-claim.html#eob-items) | Selecting the items of an adjudicated response; superseded by the ClaimElements definitions above. |
-| [Mammography claim]({{site.data.fhir.ver.uscql}}/en/patterns-claim.html#mammography-claim) | A worked example over claim and EoB items, built on the superseded item definitions. |
+| [Claim items]({{site.data.fhir.ver.uscql}}/patterns-claim.html#claim-items) | Selecting the items of a claim; superseded by the ClaimElements definitions above. |
+| [Explanation of Benefit items]({{site.data.fhir.ver.uscql}}/patterns-claim.html#eob-items) | Selecting the items of an adjudicated response; superseded by the ClaimElements definitions above. |
+| [Mammography claim]({{site.data.fhir.ver.uscql}}/patterns-claim.html#mammography-claim) | A worked example over claim and EoB items, built on the superseded item definitions. |
 | [Coverage status](pattern_coverage.html#coverage-status) | Restricting to active coverage, the only modifier element on the resource. |
 | [Member or subscriber ID](pattern_coverage.html#member-or-subscriber-id) | `USCoreElements.memberID()` and `USCoreElements.policyNumber()`, and the invariant requiring one of them. |
 | [Payer](pattern_coverage.html#payer) | `SDE Payer` for supplemental data reporting, and the status filter it omits. |

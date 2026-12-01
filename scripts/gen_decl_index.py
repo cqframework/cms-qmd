@@ -188,9 +188,9 @@ def from_file(path):
 LIBS = {
     'FHIRHelpers': (lambda: from_package('FHIRHelpers'), '{{site.data.fhir.ver.cql}}/Library-FHIRHelpers.html', False),
     'FHIRCommon': (lambda: from_package('FHIRCommon'), '{{site.data.fhir.ver.cql}}/Library-FHIRCommon.html', False),
-    'USCoreCommon': (lambda: from_package('USCoreCommon'), '{{site.data.fhir.ver.uscql}}/en/Library-USCoreCommon.html', False),
-    'USCoreElements': (lambda: from_package('USCoreElements'), '{{site.data.fhir.ver.uscql}}/en/Library-USCoreElements.html', False),
-    'CumulativeMedicationDuration': (lambda: from_package('CumulativeMedicationDuration'), '{{site.data.fhir.ver.uscql}}/en/Library-CumulativeMedicationDuration.html', False),
+    'USCoreCommon': (lambda: from_package('USCoreCommon'), '{{site.data.fhir.ver.uscql}}/Library-USCoreCommon.html', False),
+    'USCoreElements': (lambda: from_package('USCoreElements'), '{{site.data.fhir.ver.uscql}}/Library-USCoreElements.html', False),
+    'CumulativeMedicationDuration': (lambda: from_package('CumulativeMedicationDuration'), '{{site.data.fhir.ver.uscql}}/Library-CumulativeMedicationDuration.html', False),
     'USQualityCoreCommon': (lambda: from_package('USQualityCoreCommon'), 'https://fhir.org/guides/onc/us-quality-core/0.5.0/en/Library-USQualityCoreCommon.html', False),
 }
 for lib in ['CQMCommon', 'CQMConcepts', 'CQMElements', 'CQMInferences', 'ClaimCommon', 'ClaimElements',
@@ -247,12 +247,23 @@ def cell(text):
     return '`'.join(parts).replace('|', '\\|')
 
 
+# Canonical URLs cited in library @descriptions that do not resolve as web pages,
+# mapped to the published page for the artifact
+CANONICAL_PAGES = {
+    'http://hl7.org/fhir/us/pdmp/StructureDefinition/pdmp-extension-rx-transmission-method':
+        'https://hl7.org/fhir/us/pdmp/StructureDefinition-pdmp-extension-rx-transmission-method.html',
+}
+
+
 def description(lib, name, ds):
     """The @description of the declaration, otherwise a summary in italics."""
     descs = []
     for d in (ds if len(ds) <= COLLAPSE else ds[:1]):
-        if d['description'] and d['description'] not in descs:
-            descs.append(d['description'])
+        text = d['description']
+        for canonical, page in CANONICAL_PAGES.items():
+            text = text.replace(f']({canonical})', f']({page})')
+        if text and text not in descs:
+            descs.append(text)
     if descs:
         return '<br/>'.join(cell(x) for x in descs)
     summary = SUMMARIES.get(f'{lib}|{name}') or terminology_summary(ds[0])

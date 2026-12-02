@@ -111,6 +111,13 @@
           <generation value="markdown"/>
         </page>
 
+        <!--4.0c: Terminology Usage-->
+        <page>
+          <nameUrl value="terminology_usage.html"/>
+          <title value="Terminology Usage"/>
+          <generation value="markdown"/>
+        </page>
+
         <!--4.1: Patient (Authoring Pattern)-->
         <page>
           <nameUrl value="pattern_patient.html"/>

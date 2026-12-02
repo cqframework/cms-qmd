@@ -31,3 +31,6 @@ Thumbs.db
 ###############################################################
 /_*.bat
 /_*.sh
+
+# Terminology usage analysis intermediate files
+/scripts/terminology_usage/build/

@@ -8,7 +8,9 @@ renders the Terminology Usage page from terminology_usage.template.md.
 Steps (each can also be run on its own; intermediate files go to build/, which is not committed):
   binding_trace.py  bindings and code systems from the FHIR packages  -> build/bindings.json, codesystems.csv
   classify.py       evidence of use in this guide                      -> build/evidence.json
-  report.py         category and rationale for each code system        -> build/codesystem-availability.csv
+  report.py         category, rationale, and VSAC support for each     -> build/codesystem-availability.csv
+                    code system (VSAC support from
+                    data/VSAC-production-terminology-capabilities.json)
   gen_page.py       markdown tables                                    -> build/table_*.md
 
 Requires the packages listed in binding_trace.py ORDER in ~/.fhir/packages (a build of this IG

@@ -25,6 +25,8 @@ The categories for code systems without direct evidence of use are a judgement, 
 
 **Versions.** For code systems used by the measure value sets, the version is the most recent (or two most recent) versions those value sets were expanded with. For the others, it is the version pinned by the bound value set where there is one, and otherwise the version of the code system resource in the FHIR or THO package. It is left blank for external code systems that THO only describes, since the THO resource version is not the version of the code system itself.
 
+**In VSAC.** For the code systems that may be needed, the In VSAC column shows whether VSAC supports the code system, according to the VSAC production `TerminologyCapabilities` statement of 20 November 2026, and if so gives the VSAC name and default version. Code systems were matched by URL. Where VSAC has the code system only under the other of `http` and `https`, the column says so. VSAC's default versions are generally newer than the versions the measure value sets were last expanded with.
+
 ### Summary
 
 | Category | Code systems | Needed for |
@@ -38,13 +40,22 @@ The categories for code systems without direct evidence of use are a judgement, 
 
 ### Findings
 
-**HCPCS is bound with two different URLs.** US Core 6.1.0 binds procedure codes (through the US Core Procedure Codes value set) to HCPCS Level II as `https://www.cms.gov/Medicare/Coding/HCPCSReleaseCodeSets`, but the measure value sets in VSAC, and the THO 7.x naming system, use `http://www.cms.gov/Medicare/Coding/HCPCSReleaseCodeSets`. Data that uses the URL from the US Core binding will not match codes in the measure value sets unless the engine or terminology service treats the two URLs as the same code system.
+**Code systems that may be needed but are not in VSAC.** All of the code systems the measure value sets use are in VSAC. The following code systems that may be needed are not:
+
+* NUBC patient discharge status. VSAC has HL7 v2 table 0112 (DischargeDisposition), which is a different code system. See the discharge disposition finding below.
+* THO admit source. VSAC has HL7 v2 table 0023 (AdmitSource_HL7), which is a different code system.
+* DICOM, needed only for imaging measures.
+* Among the code systems used for direct-reference codes on `CodeableConcept` elements: THO condition category (`problem-list-item`, `encounter-diagnosis`; VSAC has only the US Core condition category code system, with `health-concern`), the US Core category code system, communication category, claim type, medication administration category, participant type, HL7 v2 table 0074 (diagnostic service section), and the two CARIN Blue Button code systems declared in ClaimCommon. These are only needed in VSAC where a direct-reference code cannot be used and a single-code value set is needed instead, as in the retrieve of a negation profile.
+
+The other code systems not in VSAC are bound only to elements of type `code`, which need no terminology support.
+
+**HCPCS is bound with two different URLs.** US Core 6.1.0 binds procedure codes (through the US Core Procedure Codes value set) to HCPCS Level II as `https://www.cms.gov/Medicare/Coding/HCPCSReleaseCodeSets`, but VSAC, the measure value sets, and the THO 7.x naming system use `http://www.cms.gov/Medicare/Coding/HCPCSReleaseCodeSets`. Data that uses the URL from the US Core binding will not match codes in the measure value sets unless the engine or terminology service treats the two URLs as the same code system.
 
 **HSLOC is used by measures but not bound in any profile.** The CDC/NHSN Healthcare Service Location codes are used by measure value sets and declared in CQMConcepts, but `Location.type` is bound to the HL7 ServiceDeliveryLocationRoleType value set (v3-RoleCode), so nothing in the profiles signals that HSLOC codes are expected.
 
 **Claims code systems are not bound.** The code systems claims-based measures rely on are not bound in the US Quality Core profiles: CMS Place of Service codes, NUBC point of origin and type of bill codes, and the CARIN Blue Button code systems declared in ClaimCommon (the US Quality Core Claim profile does not derive from CARIN Blue Button). The place of service binding is the THO example value set only. See [Claim](pattern_claim.html) and [Billing-related Elements](pattern_billingrelated.html).
 
-**Discharge disposition.** US Core binds `Encounter.hospitalization.dischargeDisposition` (preferred, must support) to NUBC patient discharge status codes, while measure value sets for discharge disposition use SNOMED CT. NUBC codes are licensed, so whether they can be made available for value set authoring would need to be confirmed. See [Discharge disposition](pattern_claim.html#discharge-disposition).
+**Discharge disposition.** US Core binds `Encounter.hospitalization.dischargeDisposition` (preferred, must support) to NUBC patient discharge status codes, while measure value sets for discharge disposition use SNOMED CT. NUBC codes are licensed and are not currently in VSAC, so value sets for discharge status built on NUBC codes would need them to be made available. See [Discharge disposition](pattern_claim.html#discharge-disposition).
 
 **Three value sets could not be resolved** to a code system: the RadLex playbook (`ImagingStudy.procedureCode`), the DICOM SOP class table (`ImagingStudy.series.instance.sopClass`), and BCP 13 MIME types (attachment content types). None of these is expected to matter for measure logic.
 
@@ -52,86 +63,86 @@ The categories for code systems without direct evidence of use are a judgement, 
 
 Code systems used by the measure value sets in this guide, along with HCPCS under the URL US Core binds. These need to be available for value set authoring and expansion.
 
-| Code system | URL | Version | Measure value sets | Declared in | Notes |
-|----|----|----|----|----|----|
-| CDC Race and Ethnicity | `urn:oid:2.16.840.1.113883.6.238` | 1.2 | 2 | USCoreCommon | Bound on `Patient.extension[USCoreEthnicityExtension].extension.value[x]`, `Patient.extension[USCoreRaceExtension].extension.value[x]`. |
-| CDC/NHSN Healthcare Service Location (HSLOC) | `https://www.cdc.gov/nhsn/cdaportal/terminology/codesystem/hsloc.html` | 2022 | 7 | CQMConcepts | CDC/NHSN location codes; used by measure value sets and CQMConcepts, but not bound in any profile (Location.type binds v3-RoleCode). |
-| CDT | `http://www.ada.org/cdt` | 2023 | 7 |  | Bound on `Procedure.code`, `ServiceRequest.code`. |
-| CMS Present on Admission Indicators | `https://www.cms.gov/Medicare/Medicare-Fee-for-Service-Payment/HospitalAcqCond/Coding` | 2021 | 4 | ClaimCommon | Bound on `Claim.diagnosis.onAdmission`, `Encounter.diagnosis.extension[USQualityCoreDiagnosisPresentOnAdmission].value[x]`, `Extension.value[x]`. |
-| CPT | `http://www.ama-assn.org/go/cpt` | 2025 | 179 |  | Bound on `Encounter.type`, `Procedure.code`, `ServiceRequest.code`. |
-| HCPCS Level II (http) | `http://www.cms.gov/Medicare/Coding/HCPCSReleaseCodeSets` | 2025, 2026 | 69 |  | Not bound in any profile. |
-| HCPCS Level II (https) | `https://www.cms.gov/Medicare/Coding/HCPCSReleaseCodeSets` |  |  |  | HCPCS Level II as bound by US Core 6.1.0 (https). VSAC and THO 7.x use http://; see URL note. |
-| ICD-10-PCS | `http://www.cms.gov/Medicare/Coding/ICD10` | 2025 | 95 |  | Bound on `Procedure.code`, `ServiceRequest.code`. |
-| International Classification of Diseases, 10th Revision, Clinical Modification (ICD-10-CM) | `http://hl7.org/fhir/sid/icd-10-cm` | 2025, 2026 | 466 | FHIRCommon | Bound on `Condition.code`, `MedicationRequest.reasonCode`, `ServiceRequest.reasonCode`. |
-| Logical Observation Identifiers, Names and Codes (LOINC) | `http://loinc.org` | 2.80, 2.82 | 109 | CQMConcepts, FHIRCommon, USCoreElements | Bound on elements including `DiagnosticReport.category`, `DiagnosticReport.code`, `Goal.description`. |
-| RxNorm | `http://www.nlm.nih.gov/research/umls/rxnorm` | 01062025, 08042025 | 154 |  | Bound on elements including `AllergyIntolerance.code`, `Medication.code`, `MedicationAdministration.medication[x]`. |
-| SNOMED CT (US Edition) | `http://snomed.info/sct` | 20250301, 20260301 | 737 | FHIRCommon, SupplementalDataElements, USCoreCommon | Bound on elements including `AdverseEvent.event`, `AllergyIntolerance.code`, `AllergyIntolerance.reaction.manifestation`. |
-| Source of Payment Typology (SOPT) | `https://nahdo.org/sopt` | 9.2 | 3 |  | Bound on `Coverage.type`. |
-| Vaccine Administered Code Set (CVX) | `http://hl7.org/fhir/sid/cvx` | 20241216 | 24 | USCoreCommon | Bound on `Immunization.vaccineCode`, `ImmunizationRecommendation.recommendation.vaccineCode`. |
+| Code system | URL | Version | In VSAC | Measure value sets | Declared in | Notes |
+|----|----|----|----|----|----|----|
+| CDC Race and Ethnicity | `urn:oid:2.16.840.1.113883.6.238` | 1.2 | Yes (CDCREC 1.4) | 2 | USCoreCommon | Bound on `Patient.extension[USCoreEthnicityExtension].extension.value[x]`, `Patient.extension[USCoreRaceExtension].extension.value[x]`. |
+| CDC/NHSN Healthcare Service Location (HSLOC) | `https://www.cdc.gov/nhsn/cdaportal/terminology/codesystem/hsloc.html` | 2022 | Yes (HSLOC 2022) | 7 | CQMConcepts | CDC/NHSN location codes; used by measure value sets and CQMConcepts, but not bound in any profile (Location.type binds v3-RoleCode). |
+| CDT | `http://www.ada.org/cdt` | 2023 | Yes (CDT 2025) | 7 |  | Bound on `Procedure.code`, `ServiceRequest.code`. |
+| CMS Present on Admission Indicators | `https://www.cms.gov/Medicare/Medicare-Fee-for-Service-Payment/HospitalAcqCond/Coding` | 2021 | Yes (PresentOnAdmission 07/14/2020) | 4 | ClaimCommon | Bound on `Claim.diagnosis.onAdmission`, `Encounter.diagnosis.extension[USQualityCoreDiagnosisPresentOnAdmission].value[x]`, `Extension.value[x]`. |
+| CPT | `http://www.ama-assn.org/go/cpt` | 2025 | Yes (CPT 2026) | 179 |  | Bound on `Encounter.type`, `Procedure.code`, `ServiceRequest.code`. |
+| HCPCS Level II (http) | `http://www.cms.gov/Medicare/Coding/HCPCSReleaseCodeSets` | 2025, 2026 | Yes (HCPCS 2026) | 69 |  | Not bound in any profile. |
+| HCPCS Level II (https) | `https://www.cms.gov/Medicare/Coding/HCPCSReleaseCodeSets` |  | As `http://www.cms.gov/Medicare/Coding/HCPCSReleaseCodeSets` only |  |  | HCPCS Level II as bound by US Core 6.1.0 (https). VSAC and THO 7.x use http://; see URL note. |
+| ICD-10-PCS | `http://www.cms.gov/Medicare/Coding/ICD10` | 2025 | Yes (ICD10PCS 2027) | 95 |  | Bound on `Procedure.code`, `ServiceRequest.code`. |
+| International Classification of Diseases, 10th Revision, Clinical Modification (ICD-10-CM) | `http://hl7.org/fhir/sid/icd-10-cm` | 2025, 2026 | Yes (ICD10CM 2027) | 466 | FHIRCommon | Bound on `Condition.code`, `MedicationRequest.reasonCode`, `ServiceRequest.reasonCode`. |
+| Logical Observation Identifiers, Names and Codes (LOINC) | `http://loinc.org` | 2.80, 2.82 | Yes (LOINC 2.83) | 109 | CQMConcepts, FHIRCommon, USCoreElements | Bound on elements including `DiagnosticReport.category`, `DiagnosticReport.code`, `Goal.description`. |
+| RxNorm | `http://www.nlm.nih.gov/research/umls/rxnorm` | 01062025, 08042025 | Yes (RXNORM 11022026) | 154 |  | Bound on elements including `AllergyIntolerance.code`, `Medication.code`, `MedicationAdministration.medication[x]`. |
+| SNOMED CT (US Edition) | `http://snomed.info/sct` | 20250301, 20260301 | Yes (SNOMEDCT 20260901) | 737 | FHIRCommon, SupplementalDataElements, USCoreCommon | Bound on elements including `AdverseEvent.event`, `AllergyIntolerance.code`, `AllergyIntolerance.reaction.manifestation`. |
+| Source of Payment Typology (SOPT) | `https://nahdo.org/sopt` | 9.2 | Yes (SOPT 9.2) | 3 |  | Bound on `Coverage.type`. |
+| Vaccine Administered Code Set (CVX) | `http://hl7.org/fhir/sid/cvx` | 20241216 | Yes (CVX 20260910) | 24 | USCoreCommon | Bound on `Immunization.vaccineCode`, `ImmunizationRecommendation.recommendation.vaccineCode`. |
 {: .grid}
 
 ### Value sets: possible
 
 Code systems bound to elements that some measures may need to filter on with a value set, but that no measure value set in this guide uses yet.
 
-| Code system | URL | Version | Measure value sets | Declared in | Notes |
-|----|----|----|----|----|----|
-| ActReason | `http://terminology.hl7.org/CodeSystem/v3-ActReason` | 4.0.0 |  |  | Immunization.statusReason (must-support). Negation reasons are normally SNOMED value sets, but some systems send ActReason codes (e.g. IMMUNE, MEDPREC). |
-| Admit source | `http://terminology.hl7.org/CodeSystem/admit-source` | 1.0.1 |  |  | Encounter.hospitalization.admitSource; transfer-in exclusions. US systems tend to use NUBC point-of-origin codes, which are not bound. |
-| DICOM Controlled Terminology Definitions | `http://dicom.nema.org/resources/ontology/DCM` |  |  |  | ImagingStudy modality; only for imaging measures. |
-| NUBC Patient Discharge Status | `http://www.nubc.org/patient-discharge` |  |  |  | Discharge disposition as US systems record it (US Core preferred, must-support). Needed if discharge status logic moves off SNOMED value sets; NUBC codes are licensed (AHA), so VSAC availability needs confirming. |
-| NUCC Health Care Provider Taxonomy | `http://nucc.org/provider-taxonomy` | 22.1 |  |  | PractitionerRole.specialty (US Core extensible, must-support); needed for provider-type attribution or eligibility. |
+| Code system | URL | Version | In VSAC | Measure value sets | Declared in | Notes |
+|----|----|----|----|----|----|----|
+| ActReason | `http://terminology.hl7.org/CodeSystem/v3-ActReason` | 4.0.0 | Yes (ActReason 3.0.0) |  |  | Immunization.statusReason (must-support). Negation reasons are normally SNOMED value sets, but some systems send ActReason codes (e.g. IMMUNE, MEDPREC). |
+| Admit source | `http://terminology.hl7.org/CodeSystem/admit-source` | 1.0.1 | **No** |  |  | Encounter.hospitalization.admitSource; transfer-in exclusions. US systems tend to use NUBC point-of-origin codes, which are not bound. |
+| DICOM Controlled Terminology Definitions | `http://dicom.nema.org/resources/ontology/DCM` |  | **No** |  |  | ImagingStudy modality; only for imaging measures. |
+| NUBC Patient Discharge Status | `http://www.nubc.org/patient-discharge` |  | **No** |  |  | Discharge disposition as US systems record it (US Core preferred, must-support). Needed if discharge status logic moves off SNOMED value sets; NUBC codes are licensed (AHA), so VSAC availability needs confirming. |
+| NUCC Health Care Provider Taxonomy | `http://nucc.org/provider-taxonomy` | 22.1 | Yes (HealthCareProviderTaxonomy 26.0) |  |  | PractitionerRole.specialty (US Core extensible, must-support); needed for provider-type attribution or eligibility. |
 {: .grid}
 
 ### Logic only
 
 Code systems used for direct-reference codes, mostly for status, category, and type elements typed as `CodeableConcept`. Measure logic needs them declared in a library, as the shared libraries listed do, but does not need them available for value set authoring. Some of these systems are declared for codes compared with code-typed elements (for example, the medication status and intent code systems); those comparisons work on the code alone.
 
-| Code system | URL | Version | Measure value sets | Declared in | Notes |
-|----|----|----|----|----|----|
-| ActCode | `http://terminology.hl7.org/CodeSystem/v3-ActCode` | 10.0.0 |  | CQMConcepts, USCoreCommon, USQualityCoreCommon | Encounter.class (IMP, AMB, EMER, ...) and other ActCode codes, declared in USCoreCommon, USQualityCoreCommon and CQMConcepts. |
-| AllergyIntolerance Clinical Status Codes | `http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical` | 1.0.1 |  | FHIRCommon | Bound on `AllergyIntolerance.clinicalStatus`. |
-| AllergyIntolerance Verification Status | `http://terminology.hl7.org/CodeSystem/allergyintolerance-verification` | 1.0.1 |  | FHIRCommon | Bound on `AllergyIntolerance.verificationStatus`. |
-| C4BB Institutional Claim SubType | `http://hl7.org/fhir/us/carin-bb/CodeSystem/C4BBInstitutionalClaimSubType` |  |  | ClaimCommon | Not bound in any profile. |
-| C4BB Supporting Info Type | `http://hl7.org/fhir/us/carin-bb/CodeSystem/C4BBSupportingInfoType` |  |  | ClaimCommon | Not bound in any profile. |
-| Claim Type Codes | `http://terminology.hl7.org/CodeSystem/claim-type` | 1.0.1 |  | ClaimCommon | Bound on `Claim.type`, `ClaimResponse.type`. |
-| CommunicationCategory | `http://terminology.hl7.org/CodeSystem/communication-category` | 1.0.1 |  | USCoreCommon | Bound on `CommunicationRequest.category`. |
-| Condition Category Codes | `http://terminology.hl7.org/CodeSystem/condition-category` | 2.0.0 |  | FHIRCommon | Bound on `Condition.category`. |
-| Condition Clinical Status Codes | `http://terminology.hl7.org/CodeSystem/condition-clinical` | 3.0.0 |  | FHIRCommon, USCoreElements | Bound on `Condition.clinicalStatus`. |
-| ConditionVerificationStatus | `http://terminology.hl7.org/CodeSystem/condition-ver-status` | 2.0.1 |  | FHIRCommon, USCoreElements | Bound on `Condition.verificationStatus`. |
-| DataAbsentReason | `http://terminology.hl7.org/CodeSystem/data-absent-reason` | 0.1.0 |  | USCoreCommon | Bound on `Observation.component.dataAbsentReason`, `Observation.dataAbsentReason`. |
-| Diagnosis Role | `http://terminology.hl7.org/CodeSystem/diagnosis-role` | 1.1.1 |  | ClaimCommon, FHIRCommon | Bound on `Encounter.diagnosis.use`. |
-| diagnosticServiceSectionId | `http://terminology.hl7.org/CodeSystem/v2-0074` | 3.0.0 |  |  | DiagnosticReport.category (LAB, RAD, ...). |
-| Example Diagnosis Type Codes | `http://terminology.hl7.org/CodeSystem/ex-diagnosistype` | 1.0.1 |  | ClaimCommon | Bound on `Claim.diagnosis.type`. |
-| Example Procedure Type Codes | `http://terminology.hl7.org/CodeSystem/ex-procedure-type` | 1.0.1 |  | ClaimCommon | Bound on `Claim.procedure.type`. |
-| ExplanationOfBenefitStatus | `http://hl7.org/fhir/explanationofbenefit-status` |  |  | ClaimCommon | Not bound in any profile. |
-| Financial Resource Status Codes | `http://hl7.org/fhir/fm-status` | 4.0.1 |  | ClaimCommon | Bound on `Claim.status`, `ClaimResponse.status`, `Coverage.status`. The bound elements are code-typed, so logic compares strings. |
-| identifierType | `http://terminology.hl7.org/CodeSystem/v2-0203` | 5.0.0 |  | USCoreCommon, USCoreElements | Bound on elements including `Coverage.identifier.type`, `Encounter.identifier.type`, `Organization.identifier.type`. |
-| Medication administration  category  codes | `http://terminology.hl7.org/CodeSystem/medication-admin-category` | 4.0.1 |  | MedicationCommon | Bound on `MedicationAdministration.category`. |
-| Medication administration  status  codes | `http://terminology.hl7.org/CodeSystem/medication-admin-status` | 4.0.1 |  | MedicationCommon | Bound on `ImmunizationEvaluation.status`, `MedicationAdministration.status`. The bound elements are code-typed, so logic compares strings. |
-| Medication dispense  status  codes | `http://terminology.hl7.org/CodeSystem/medicationdispense-status` | 4.0.1 |  | MedicationCommon | Bound on `MedicationDispense.status`. The bound elements are code-typed, so logic compares strings. |
-| Medication request  intent | `http://hl7.org/fhir/CodeSystem/medicationrequest-intent` | 4.0.1 |  | MedicationCommon | Bound on `MedicationRequest.intent`. The bound elements are code-typed, so logic compares strings. |
-| Medicationrequest  status | `http://hl7.org/fhir/CodeSystem/medicationrequest-status` | 4.0.1 |  | MedicationCommon | Bound on `MedicationRequest.status`. The bound elements are code-typed, so logic compares strings. |
-| MedicationRequest Category Codes | `http://terminology.hl7.org/CodeSystem/medicationrequest-category` | 2.0.0 |  | FHIRCommon, MedicationCommon | Bound on `MedicationRequest.category`. |
-| NullFlavor | `http://terminology.hl7.org/CodeSystem/v3-NullFlavor` | 2023-02-01 |  |  | UNK, ASKU and similar in race, ethnicity and other extensions. |
-| Observation Category Codes | `http://terminology.hl7.org/CodeSystem/observation-category` | 2.0.0 |  | FHIRCommon | Bound on `Observation.category`. |
-| ObservationInterpretation | `http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation` | 4.0.0 |  | USCoreCommon | Bound on `Observation.component.interpretation`, `Observation.interpretation`. |
-| ObservationStatus | `http://hl7.org/fhir/observation-status` | 4.0.1 |  | FHIRCommon | Bound on `Observation.status`. The bound elements are code-typed, so logic compares strings. |
-| Participant type | `http://terminology.hl7.org/CodeSystem/participant-type` | 1.0.1 |  |  | Encounter.participant.type; attribution logic. |
-| ParticipationType | `http://terminology.hl7.org/CodeSystem/v3-ParticipationType` | 6.0.0 |  |  | Encounter.participant.type (attender, primary performer); attribution logic. |
-| RequestIntent | `http://hl7.org/fhir/request-intent` | 4.0.1 |  | FHIRCommon | Bound on elements including `CarePlan.intent`, `DeviceRequest.intent`, `NutritionOrder.intent`. The bound elements are code-typed, so logic compares strings. |
-| RoleCode | `http://terminology.hl7.org/CodeSystem/v3-RoleCode` | 4.0.0 |  | CQMConcepts, FHIRCommon | Location.type and relationship codes; declared in FHIRCommon and CQMConcepts. |
-| Task Codes | `http://hl7.org/fhir/CodeSystem/task-code` | 3.6.0 |  | FHIRCommon, USQualityCoreCommon | Bound on `Task.code`. |
-| US Core Category | `http://hl7.org/fhir/us/core/CodeSystem/us-core-category` | 6.1.0 |  |  | US Core category (sdoh, functional-status, disability-status, cognitive-status) on Observation, Condition and ServiceRequest. |
-| US Core Condition Category Extension Codes | `http://hl7.org/fhir/us/core/CodeSystem/condition-category` | 6.1.0 |  | USCoreCommon | Bound on `Condition.category`. |
-| Use | `http://hl7.org/fhir/claim-use` | 4.0.1 |  | ClaimCommon | Bound on `Claim.use`, `ClaimResponse.use`. The bound elements are code-typed, so logic compares strings. |
+| Code system | URL | Version | In VSAC | Measure value sets | Declared in | Notes |
+|----|----|----|----|----|----|----|
+| ActCode | `http://terminology.hl7.org/CodeSystem/v3-ActCode` | 10.0.0 | Yes (ActCode 9.0.0) |  | CQMConcepts, USCoreCommon, USQualityCoreCommon | Encounter.class (IMP, AMB, EMER, ...) and other ActCode codes, declared in USCoreCommon, USQualityCoreCommon and CQMConcepts. |
+| AllergyIntolerance Clinical Status Codes | `http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical` | 1.0.1 | Yes (AllergyIntoleranceClinicalStatusCodes 1.0.0) |  | FHIRCommon | Bound on `AllergyIntolerance.clinicalStatus`. |
+| AllergyIntolerance Verification Status | `http://terminology.hl7.org/CodeSystem/allergyintolerance-verification` | 1.0.1 | Yes (AllergyIntoleranceVerificationStatus 1.0.0) |  | FHIRCommon | Bound on `AllergyIntolerance.verificationStatus`. |
+| C4BB Institutional Claim SubType | `http://hl7.org/fhir/us/carin-bb/CodeSystem/C4BBInstitutionalClaimSubType` |  | **No** |  | ClaimCommon | Not bound in any profile. |
+| C4BB Supporting Info Type | `http://hl7.org/fhir/us/carin-bb/CodeSystem/C4BBSupportingInfoType` |  | **No** |  | ClaimCommon | Not bound in any profile. |
+| Claim Type Codes | `http://terminology.hl7.org/CodeSystem/claim-type` | 1.0.1 | **No** |  | ClaimCommon | Bound on `Claim.type`, `ClaimResponse.type`. |
+| CommunicationCategory | `http://terminology.hl7.org/CodeSystem/communication-category` | 1.0.1 | **No** |  | USCoreCommon | Bound on `CommunicationRequest.category`. |
+| Condition Category Codes | `http://terminology.hl7.org/CodeSystem/condition-category` | 2.0.0 | **No** |  | FHIRCommon | Bound on `Condition.category`. |
+| Condition Clinical Status Codes | `http://terminology.hl7.org/CodeSystem/condition-clinical` | 3.0.0 | Yes (ConditionClinicalStatusCodes 3.0.0) |  | FHIRCommon, USCoreElements | Bound on `Condition.clinicalStatus`. |
+| ConditionVerificationStatus | `http://terminology.hl7.org/CodeSystem/condition-ver-status` | 2.0.1 | Yes (ConditionVerificationStatus 2.0.0) |  | FHIRCommon, USCoreElements | Bound on `Condition.verificationStatus`. |
+| DataAbsentReason | `http://terminology.hl7.org/CodeSystem/data-absent-reason` | 0.1.0 | Yes (DataAbsentReason 0.1.0) |  | USCoreCommon | Bound on `Observation.component.dataAbsentReason`, `Observation.dataAbsentReason`. |
+| Diagnosis Role | `http://terminology.hl7.org/CodeSystem/diagnosis-role` | 1.1.1 | Yes (DiagnosisRole 1.1.0) |  | ClaimCommon, FHIRCommon | Bound on `Encounter.diagnosis.use`. |
+| diagnosticServiceSectionId | `http://terminology.hl7.org/CodeSystem/v2-0074` | 3.0.0 | **No** |  |  | DiagnosticReport.category (LAB, RAD, ...). |
+| Example Diagnosis Type Codes | `http://terminology.hl7.org/CodeSystem/ex-diagnosistype` | 1.0.1 | Yes (ExampleDiagnosisTypeCodes 1.0.0) |  | ClaimCommon | Bound on `Claim.diagnosis.type`. |
+| Example Procedure Type Codes | `http://terminology.hl7.org/CodeSystem/ex-procedure-type` | 1.0.1 | Yes (ExampleProcedureTypeCodes 1.0.0) |  | ClaimCommon | Bound on `Claim.procedure.type`. |
+| ExplanationOfBenefitStatus | `http://hl7.org/fhir/explanationofbenefit-status` |  | **No** |  | ClaimCommon | Not bound in any profile. |
+| Financial Resource Status Codes | `http://hl7.org/fhir/fm-status` | 4.0.1 | No (not needed: code-typed) |  | ClaimCommon | Bound on `Claim.status`, `ClaimResponse.status`, `Coverage.status`. The bound elements are code-typed, so logic compares strings. |
+| identifierType | `http://terminology.hl7.org/CodeSystem/v2-0203` | 5.0.0 | Yes (IdentifierType 5.0.0) |  | USCoreCommon, USCoreElements | Bound on elements including `Coverage.identifier.type`, `Encounter.identifier.type`, `Organization.identifier.type`. |
+| Medication administration  category  codes | `http://terminology.hl7.org/CodeSystem/medication-admin-category` | 4.0.1 | **No** |  | MedicationCommon | Bound on `MedicationAdministration.category`. |
+| Medication administration  status  codes | `http://terminology.hl7.org/CodeSystem/medication-admin-status` | 4.0.1 | No (not needed: code-typed) |  | MedicationCommon | Bound on `ImmunizationEvaluation.status`, `MedicationAdministration.status`. The bound elements are code-typed, so logic compares strings. |
+| Medication dispense  status  codes | `http://terminology.hl7.org/CodeSystem/medicationdispense-status` | 4.0.1 | No (not needed: code-typed) |  | MedicationCommon | Bound on `MedicationDispense.status`. The bound elements are code-typed, so logic compares strings. |
+| Medication request  intent | `http://hl7.org/fhir/CodeSystem/medicationrequest-intent` | 4.0.1 | No (not needed: code-typed) |  | MedicationCommon | Bound on `MedicationRequest.intent`. The bound elements are code-typed, so logic compares strings. |
+| Medicationrequest  status | `http://hl7.org/fhir/CodeSystem/medicationrequest-status` | 4.0.1 | No (not needed: code-typed) |  | MedicationCommon | Bound on `MedicationRequest.status`. The bound elements are code-typed, so logic compares strings. |
+| MedicationRequest Category Codes | `http://terminology.hl7.org/CodeSystem/medicationrequest-category` | 2.0.0 | Yes (MedicationRequestCategoryCodes 1.0.0) |  | FHIRCommon, MedicationCommon | Bound on `MedicationRequest.category`. |
+| NullFlavor | `http://terminology.hl7.org/CodeSystem/v3-NullFlavor` | 2023-02-01 | Yes (NullFlavor 2023-02-01) |  |  | UNK, ASKU and similar in race, ethnicity and other extensions. |
+| Observation Category Codes | `http://terminology.hl7.org/CodeSystem/observation-category` | 2.0.0 | Yes (ObservationCategoryCodes 1.0.0) |  | FHIRCommon | Bound on `Observation.category`. |
+| ObservationInterpretation | `http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation` | 4.0.0 | Yes (ObservationInterpretation 2023-02-01) |  | USCoreCommon | Bound on `Observation.component.interpretation`, `Observation.interpretation`. |
+| ObservationStatus | `http://hl7.org/fhir/observation-status` | 4.0.1 | No (not needed: code-typed) |  | FHIRCommon | Bound on `Observation.status`. The bound elements are code-typed, so logic compares strings. |
+| Participant type | `http://terminology.hl7.org/CodeSystem/participant-type` | 1.0.1 | **No** |  |  | Encounter.participant.type; attribution logic. |
+| ParticipationType | `http://terminology.hl7.org/CodeSystem/v3-ParticipationType` | 6.0.0 | Yes (ParticipationType 2023-02-01) |  |  | Encounter.participant.type (attender, primary performer); attribution logic. |
+| RequestIntent | `http://hl7.org/fhir/request-intent` | 4.0.1 | No (not needed: code-typed) |  | FHIRCommon | Bound on elements including `CarePlan.intent`, `DeviceRequest.intent`, `NutritionOrder.intent`. The bound elements are code-typed, so logic compares strings. |
+| RoleCode | `http://terminology.hl7.org/CodeSystem/v3-RoleCode` | 4.0.0 | Yes (RoleCode 2023-02-01) |  | CQMConcepts, FHIRCommon | Location.type and relationship codes; declared in FHIRCommon and CQMConcepts. |
+| Task Codes | `http://hl7.org/fhir/CodeSystem/task-code` | 3.6.0 | Yes (TaskCode 4.0.1) |  | FHIRCommon, USQualityCoreCommon | Bound on `Task.code`. |
+| US Core Category | `http://hl7.org/fhir/us/core/CodeSystem/us-core-category` | 6.1.0 | **No** |  |  | US Core category (sdoh, functional-status, disability-status, cognitive-status) on Observation, Condition and ServiceRequest. |
+| US Core Condition Category Extension Codes | `http://hl7.org/fhir/us/core/CodeSystem/condition-category` | 6.1.0 | Yes (USCoreConditionCategoryExtensionCodes 6.1.0) |  | USCoreCommon | Bound on `Condition.category`. |
+| Use | `http://hl7.org/fhir/claim-use` | 4.0.1 | No (not needed: code-typed) |  | ClaimCommon | Bound on `Claim.use`, `ClaimResponse.use`. The bound elements are code-typed, so logic compares strings. |
 {: .grid}
 
 UCUM is also needed, but by the CQL engine rather than by measure authors: `Quantity` values are compared and converted using UCUM units.
 
-| Code system | URL | Version | Measure value sets | Declared in | Notes |
-|----|----|----|----|----|----|
-| Unified Code for Units of Measure (UCUM) | `http://unitsofmeasure.org` |  |  |  | Units on Quantity values; needed by the engine for unit conversion and comparison, not for value sets. |
+| Code system | URL | Version | In VSAC | Measure value sets | Declared in | Notes |
+|----|----|----|----|----|----|----|
+| Unified Code for Units of Measure (UCUM) | `http://unitsofmeasure.org` |  | Yes (UCUM 1.5) |  |  | Units on Quantity values; needed by the engine for unit conversion and comparison, not for value sets. |
 {: .grid}
 
 ### Not needed: code-typed elements

@@ -1,0 +1,4871 @@
+{
+    "resourceType": "TerminologyCapabilities",
+    "id": "vsac-fhir-terminology",
+    "name": "VsacFhirTerminologyServices",
+    "title": "VSAC FHIR Terminology Services",
+    "status": "active",
+    "experimental": false,
+    "date": "2026-11-20T00:00:00-05:00",
+    "publisher": "VSAC",
+    "contact": [
+        {
+            "telecom": [
+                {
+                    "system": "email",
+                    "value": "pishing.chiang@nih.gov"
+                }
+            ]
+        }
+    ],
+    "kind": "instance",
+    "software": {
+        "name": "vsac-fhir",
+        "version": "2.26.19"
+    },
+    "codeSystem": [
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "AcknowledgmentCodes"
+                }
+            ],
+            "uri": "http://terminology.hl7.org/CodeSystem/v2-0008",
+            "version": [
+                {
+                    "code": "3.0.0",
+                    "isDefault": true
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "ActCode"
+                }
+            ],
+            "uri": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+            "version": [
+                {
+                    "code": "9.0.0",
+                    "isDefault": true
+                },
+                {
+                    "code": "2023-02-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2022-11-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2022-02-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2021-12-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2021-03-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2020-11-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2019-12-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2019-03-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2018-08-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2017-07-01",
+                    "isDefault": false
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "ActMood"
+                }
+            ],
+            "uri": "http://terminology.hl7.org/CodeSystem/v3-ActMood",
+            "version": [
+                {
+                    "code": "3.0.0",
+                    "isDefault": true
+                },
+                {
+                    "code": "2023-02-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2022-11-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2022-02-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2021-12-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2021-03-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2020-11-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2019-12-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2019-03-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2018-08-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2017-07-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2016-07-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2015-07-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2014-08-01",
+                    "isDefault": false
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "ActPriority"
+                }
+            ],
+            "uri": "http://terminology.hl7.org/CodeSystem/v3-ActPriority",
+            "version": [
+                {
+                    "code": "2023-02-01",
+                    "isDefault": true
+                },
+                {
+                    "code": "2022-11-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2022-02-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2021-12-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2021-03-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2020-11-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2019-12-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2019-03-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "3.0.0",
+                    "isDefault": false
+                },
+                {
+                    "code": "2018-08-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2017-07-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2016-07-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2015-07-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2014-08-01",
+                    "isDefault": false
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "ActReason"
+                }
+            ],
+            "uri": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+            "version": [
+                {
+                    "code": "3.0.0",
+                    "isDefault": true
+                },
+                {
+                    "code": "2023-02-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2022-11-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2022-02-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2021-12-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2021-03-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2020-11-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2019-12-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2019-03-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2018-08-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2017-07-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2016-07-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2015-07-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2014-08-01",
+                    "isDefault": false
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "ActRelationshipType"
+                }
+            ],
+            "uri": "http://terminology.hl7.org/CodeSystem/v3-ActRelationshipType",
+            "version": [
+                {
+                    "code": "2023-02-01",
+                    "isDefault": true
+                },
+                {
+                    "code": "2022-11-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2022-02-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2021-12-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2021-03-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2020-11-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2019-12-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2019-03-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "4.0.0",
+                    "isDefault": false
+                },
+                {
+                    "code": "2018-08-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2017-07-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2016-07-01",
+                    "isDefault": false
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "ActStatus"
+                }
+            ],
+            "uri": "http://terminology.hl7.org/CodeSystem/v3-ActStatus",
+            "version": [
+                {
+                    "code": "2023-02-01",
+                    "isDefault": true
+                },
+                {
+                    "code": "2022-11-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2022-02-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2021-12-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2021-03-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2020-11-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2019-12-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2019-03-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "3.0.0",
+                    "isDefault": false
+                },
+                {
+                    "code": "2018-08-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2017-07-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2016-07-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2015-07-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2014-08-01",
+                    "isDefault": false
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "AddressType"
+                }
+            ],
+            "uri": "http://terminology.hl7.org/CodeSystem/v2-0190",
+            "version": [
+                {
+                    "code": "3.0.0",
+                    "isDefault": true
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "AddressUse"
+                }
+            ],
+            "uri": "http://terminology.hl7.org/CodeSystem/v3-AddressUse",
+            "version": [
+                {
+                    "code": "3.0.1",
+                    "isDefault": true
+                },
+                {
+                    "code": "2023-02-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2022-11-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2022-02-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2021-12-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2021-03-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2020-11-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2019-12-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2019-03-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "3.0.0",
+                    "isDefault": false
+                },
+                {
+                    "code": "2018-08-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2017-07-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2016-07-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2015-07-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2014-08-01",
+                    "isDefault": false
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "AdministrativeGender"
+                }
+            ],
+            "uri": "http://terminology.hl7.org/CodeSystem/v3-AdministrativeGender",
+            "version": [
+                {
+                    "code": "2023-02-01",
+                    "isDefault": true
+                },
+                {
+                    "code": "2022-11-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2022-02-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2021-12-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2021-03-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2020-11-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2019-12-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2019-03-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "3.0.0",
+                    "isDefault": false
+                },
+                {
+                    "code": "2018-08-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2017-07-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2016-07-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2015-07-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2014-08-01",
+                    "isDefault": false
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "AdministrativeSex"
+                }
+            ],
+            "uri": "http://terminology.hl7.org/CodeSystem/v2-0001",
+            "version": [
+                {
+                    "code": "2.0.0",
+                    "isDefault": true
+                },
+                {
+                    "code": "2.5",
+                    "isDefault": false
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "AdmissionLevelOfCare"
+                }
+            ],
+            "uri": "http://terminology.hl7.org/CodeSystem/v2-0432",
+            "version": [
+                {
+                    "code": "3.0.0",
+                    "isDefault": true
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "AdmissionType"
+                }
+            ],
+            "uri": "http://terminology.hl7.org/CodeSystem/v2-0007",
+            "version": [
+                {
+                    "code": "3.0.0",
+                    "isDefault": true
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "AdmitSource_HL7"
+                }
+            ],
+            "uri": "https://phinvads.cdc.gov/baseStu3/CodeSystem/2.16.840.1.113883.12.23",
+            "version": [
+                {
+                    "code": "20181227",
+                    "isDefault": true
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "AllergyIntoleranceClinicalStatusCodes"
+                }
+            ],
+            "uri": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+            "version": [
+                {
+                    "code": "1.0.0",
+                    "isDefault": true
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "AllergyIntoleranceVerificationStatus"
+                }
+            ],
+            "uri": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+            "version": [
+                {
+                    "code": "1.0.0",
+                    "isDefault": true
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "BodySite"
+                }
+            ],
+            "uri": "http://terminology.hl7.org/CodeSystem/v2-0163",
+            "version": [
+                {
+                    "code": "3.0.0",
+                    "isDefault": true
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "CDCNHSN"
+                }
+            ],
+            "uri": "https://www.cdc.gov/nhsn/cdaportal/terminology/codesystem/cdcnhsn.html",
+            "version": [
+                {
+                    "code": "2023-04",
+                    "isDefault": true
+                },
+                {
+                    "code": "2020-11",
+                    "isDefault": false
+                },
+                {
+                    "code": "2020-07",
+                    "isDefault": false
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "CDCODH"
+                }
+            ],
+            "uri": "urn:oid:2.16.840.1.114222.4.5.327",
+            "version": [
+                {
+                    "code": "20260427",
+                    "isDefault": true
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "CDCREC"
+                }
+            ],
+            "uri": "urn:oid:2.16.840.1.113883.6.238",
+            "version": [
+                {
+                    "code": "1.4",
+                    "isDefault": true
+                },
+                {
+                    "code": "1.3",
+                    "isDefault": false
+                },
+                {
+                    "code": "1.2",
+                    "isDefault": false
+                },
+                {
+                    "code": "1.1",
+                    "isDefault": false
+                },
+                {
+                    "code": "1.0",
+                    "isDefault": false
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "CDT"
+                }
+            ],
+            "uri": "http://www.ada.org/cdt",
+            "version": [
+                {
+                    "code": "2025",
+                    "isDefault": true
+                },
+                {
+                    "code": "2023",
+                    "isDefault": false
+                },
+                {
+                    "code": "2022",
+                    "isDefault": false
+                },
+                {
+                    "code": "2021",
+                    "isDefault": false
+                },
+                {
+                    "code": "2020",
+                    "isDefault": false
+                },
+                {
+                    "code": "2019",
+                    "isDefault": false
+                },
+                {
+                    "code": "2018",
+                    "isDefault": false
+                },
+                {
+                    "code": "2017",
+                    "isDefault": false
+                },
+                {
+                    "code": "2016",
+                    "isDefault": false
+                },
+                {
+                    "code": "2015",
+                    "isDefault": false
+                },
+                {
+                    "code": "2014",
+                    "isDefault": false
+                },
+                {
+                    "code": "2013",
+                    "isDefault": false
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "CPT"
+                }
+            ],
+            "uri": "http://www.ama-assn.org/go/cpt",
+            "version": [
+                {
+                    "code": "2026",
+                    "isDefault": true
+                },
+                {
+                    "code": "2025",
+                    "isDefault": false
+                },
+                {
+                    "code": "2024",
+                    "isDefault": false
+                },
+                {
+                    "code": "2023",
+                    "isDefault": false
+                },
+                {
+                    "code": "2022",
+                    "isDefault": false
+                },
+                {
+                    "code": "2021",
+                    "isDefault": false
+                },
+                {
+                    "code": "2020",
+                    "isDefault": false
+                },
+                {
+                    "code": "2019",
+                    "isDefault": false
+                },
+                {
+                    "code": "2018",
+                    "isDefault": false
+                },
+                {
+                    "code": "2017",
+                    "isDefault": false
+                },
+                {
+                    "code": "2016",
+                    "isDefault": false
+                },
+                {
+                    "code": "2015",
+                    "isDefault": false
+                },
+                {
+                    "code": "2014",
+                    "isDefault": false
+                },
+                {
+                    "code": "2013",
+                    "isDefault": false
+                },
+                {
+                    "code": "2012",
+                    "isDefault": false
+                },
+                {
+                    "code": "2006",
+                    "isDefault": false
+                },
+                {
+                    "code": "1998",
+                    "isDefault": false
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "CVX"
+                }
+            ],
+            "uri": "http://hl7.org/fhir/sid/cvx",
+            "version": [
+                {
+                    "code": "20260910",
+                    "isDefault": true
+                },
+                {
+                    "code": "20260812",
+                    "isDefault": false
+                },
+                {
+                    "code": "20260409",
+                    "isDefault": false
+                },
+                {
+                    "code": "20251119",
+                    "isDefault": false
+                },
+                {
+                    "code": "20250909",
+                    "isDefault": false
+                },
+                {
+                    "code": "20250715",
+                    "isDefault": false
+                },
+                {
+                    "code": "20250703",
+                    "isDefault": false
+                },
+                {
+                    "code": "20250502",
+                    "isDefault": false
+                },
+                {
+                    "code": "20250318",
+                    "isDefault": false
+                },
+                {
+                    "code": "20241216",
+                    "isDefault": false
+                },
+                {
+                    "code": "20240905",
+                    "isDefault": false
+                },
+                {
+                    "code": "20240903",
+                    "isDefault": false
+                },
+                {
+                    "code": "20240729",
+                    "isDefault": false
+                },
+                {
+                    "code": "20240612",
+                    "isDefault": false
+                },
+                {
+                    "code": "20240515",
+                    "isDefault": false
+                },
+                {
+                    "code": "20240315",
+                    "isDefault": false
+                },
+                {
+                    "code": "20240125",
+                    "isDefault": false
+                },
+                {
+                    "code": "20231214",
+                    "isDefault": false
+                },
+                {
+                    "code": "20231102",
+                    "isDefault": false
+                },
+                {
+                    "code": "20230920",
+                    "isDefault": false
+                },
+                {
+                    "code": "20230913",
+                    "isDefault": false
+                },
+                {
+                    "code": "20230725",
+                    "isDefault": false
+                },
+                {
+                    "code": "20230606",
+                    "isDefault": false
+                },
+                {
+                    "code": "20230314",
+                    "isDefault": false
+                },
+                {
+                    "code": "20230117",
+                    "isDefault": false
+                },
+                {
+                    "code": "20221219",
+                    "isDefault": false
+                },
+                {
+                    "code": "20221130",
+                    "isDefault": false
+                },
+                {
+                    "code": "20221019",
+                    "isDefault": false
+                },
+                {
+                    "code": "20220907",
+                    "isDefault": false
+                },
+                {
+                    "code": "20220817",
+                    "isDefault": false
+                },
+                {
+                    "code": "20220615",
+                    "isDefault": false
+                },
+                {
+                    "code": "20220412",
+                    "isDefault": false
+                },
+                {
+                    "code": "20220310",
+                    "isDefault": false
+                },
+                {
+                    "code": "20220214",
+                    "isDefault": false
+                },
+                {
+                    "code": "20211109",
+                    "isDefault": false
+                },
+                {
+                    "code": "20210913",
+                    "isDefault": false
+                },
+                {
+                    "code": "20210823",
+                    "isDefault": false
+                },
+                {
+                    "code": "20210727",
+                    "isDefault": false
+                },
+                {
+                    "code": "20210406",
+                    "isDefault": false
+                },
+                {
+                    "code": "20210126",
+                    "isDefault": false
+                },
+                {
+                    "code": "20201222",
+                    "isDefault": false
+                },
+                {
+                    "code": "20201201",
+                    "isDefault": false
+                },
+                {
+                    "code": "20200901",
+                    "isDefault": false
+                },
+                {
+                    "code": "20200801",
+                    "isDefault": false
+                },
+                {
+                    "code": "20200501",
+                    "isDefault": false
+                },
+                {
+                    "code": "20200301",
+                    "isDefault": false
+                },
+                {
+                    "code": "20200101",
+                    "isDefault": false
+                },
+                {
+                    "code": "20191201",
+                    "isDefault": false
+                },
+                {
+                    "code": "20191001",
+                    "isDefault": false
+                },
+                {
+                    "code": "20190901",
+                    "isDefault": false
+                },
+                {
+                    "code": "20190701",
+                    "isDefault": false
+                },
+                {
+                    "code": "20190401",
+                    "isDefault": false
+                },
+                {
+                    "code": "20181101",
+                    "isDefault": false
+                },
+                {
+                    "code": "20181001",
+                    "isDefault": false
+                },
+                {
+                    "code": "20180901",
+                    "isDefault": false
+                },
+                {
+                    "code": "20180701",
+                    "isDefault": false
+                },
+                {
+                    "code": "20180201",
+                    "isDefault": false
+                },
+                {
+                    "code": "20171101",
+                    "isDefault": false
+                },
+                {
+                    "code": "20170801",
+                    "isDefault": false
+                },
+                {
+                    "code": "20170401",
+                    "isDefault": false
+                },
+                {
+                    "code": "20160901",
+                    "isDefault": false
+                },
+                {
+                    "code": "20160101",
+                    "isDefault": false
+                },
+                {
+                    "code": "20150101",
+                    "isDefault": false
+                },
+                {
+                    "code": "20140101",
+                    "isDefault": false
+                },
+                {
+                    "code": "20130101",
+                    "isDefault": false
+                },
+                {
+                    "code": "20120101",
+                    "isDefault": false
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "ConditionClinicalStatusCodes"
+                }
+            ],
+            "uri": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+            "version": [
+                {
+                    "code": "3.0.0",
+                    "isDefault": true
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "ConditionVerificationStatus"
+                }
+            ],
+            "uri": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+            "version": [
+                {
+                    "code": "2.0.0",
+                    "isDefault": true
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "Confidentiality"
+                }
+            ],
+            "uri": "http://terminology.hl7.org/CodeSystem/v3-Confidentiality",
+            "version": [
+                {
+                    "code": "3.0.0",
+                    "isDefault": true
+                },
+                {
+                    "code": "2023-02-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2022-11-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2022-02-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2021-12-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2021-03-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2020-11-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2019-12-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2019-03-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2018-08-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2017-07-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2016-07-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2015-07-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2014-08-01",
+                    "isDefault": false
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "ContactRole2"
+                }
+            ],
+            "uri": "http://terminology.hl7.org/CodeSystem/v2-0131",
+            "version": [
+                {
+                    "code": "3.0.0",
+                    "isDefault": true
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "Country_ISO_3166-1"
+                }
+            ],
+            "uri": "https://phinvads.cdc.gov/baseStu3/CodeSystem/1.0.3166.1",
+            "version": [
+                {
+                    "code": "20230404",
+                    "isDefault": true
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "DataAbsentReason"
+                }
+            ],
+            "uri": "http://terminology.hl7.org/CodeSystem/data-absent-reason",
+            "version": [
+                {
+                    "code": "0.1.0",
+                    "isDefault": true
+                },
+                {
+                    "code": "1.0.0",
+                    "isDefault": false
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "DataTypes"
+                }
+            ],
+            "uri": "http://terminology.hl7.org/CodeSystem/v2-0440",
+            "version": [
+                {
+                    "code": "3.0.0",
+                    "isDefault": true
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "DiagnosisPriority"
+                }
+            ],
+            "uri": "http://terminology.hl7.org/CodeSystem/v2-0359",
+            "version": [
+                {
+                    "code": "3.0.0",
+                    "isDefault": true
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "DiagnosisRole"
+                }
+            ],
+            "uri": "http://terminology.hl7.org/CodeSystem/diagnosis-role",
+            "version": [
+                {
+                    "code": "1.1.0",
+                    "isDefault": true
+                },
+                {
+                    "code": "1.0.0",
+                    "isDefault": false
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "DiagnosisType"
+                }
+            ],
+            "uri": "http://terminology.hl7.org/CodeSystem/v2-0052",
+            "version": [
+                {
+                    "code": "3.0.0",
+                    "isDefault": true
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "DischargeDisposition"
+                }
+            ],
+            "uri": "http://terminology.hl7.org/CodeSystem/v2-0112",
+            "version": [
+                {
+                    "code": "2.5",
+                    "isDefault": true
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "EducationLevel"
+                }
+            ],
+            "uri": "http://terminology.hl7.org/CodeSystem/v3-EducationLevel",
+            "version": [
+                {
+                    "code": "4.0.0",
+                    "isDefault": true
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "Emergency_Department_Acuity-CDC"
+                }
+            ],
+            "uri": "https://phinvads.cdc.gov/baseStu3/CodeSystem/2.16.840.1.114222.4.5.250",
+            "version": [
+                {
+                    "code": "20051001",
+                    "isDefault": true
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "EntityNamePartQualifier"
+                }
+            ],
+            "uri": "http://terminology.hl7.org/CodeSystem/v3-EntityNamePartQualifier",
+            "version": [
+                {
+                    "code": "2023-02-01",
+                    "isDefault": true
+                },
+                {
+                    "code": "2022-11-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2022-02-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2021-12-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2021-03-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2020-11-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2019-12-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2019-03-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "3.0.0",
+                    "isDefault": false
+                },
+                {
+                    "code": "2018-08-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2017-07-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2016-07-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2015-07-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2014-08-01",
+                    "isDefault": false
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "EntityNameUse"
+                }
+            ],
+            "uri": "http://terminology.hl7.org/CodeSystem/v3-EntityNameUse",
+            "version": [
+                {
+                    "code": "2023-02-01",
+                    "isDefault": true
+                },
+                {
+                    "code": "2022-11-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2022-02-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2021-12-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2021-03-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2020-11-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2019-12-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2019-03-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "3.0.0",
+                    "isDefault": false
+                },
+                {
+                    "code": "2018-08-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2017-07-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2016-07-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2015-07-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2014-08-01",
+                    "isDefault": false
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "Event"
+                }
+            ],
+            "uri": "http://terminology.hl7.org/CodeSystem/v2-0003",
+            "version": [
+                {
+                    "code": "3.0.0",
+                    "isDefault": true
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "EventTiming"
+                }
+            ],
+            "uri": "http://hl7.org/fhir/event-timing",
+            "version": [
+                {
+                    "code": "5.0.0",
+                    "isDefault": true
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "ExampleDiagnosisTypeCodes"
+                }
+            ],
+            "uri": "http://terminology.hl7.org/CodeSystem/ex-diagnosistype",
+            "version": [
+                {
+                    "code": "1.0.0",
+                    "isDefault": true
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "ExampleProcedureTypeCodes"
+                }
+            ],
+            "uri": "http://terminology.hl7.org/CodeSystem/ex-procedure-type",
+            "version": [
+                {
+                    "code": "1.0.0",
+                    "isDefault": true
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "ExpandedYesNoIndicator"
+                }
+            ],
+            "uri": "http://terminology.hl7.org/CodeSystem/v2-0532",
+            "version": [
+                {
+                    "code": "3.0.0",
+                    "isDefault": true
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "FIPS_5-2_State"
+                }
+            ],
+            "uri": "https://phinvads.cdc.gov/baseStu3/CodeSystem/2.16.840.1.113883.6.92",
+            "version": [
+                {
+                    "code": "201509",
+                    "isDefault": true
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "FIPS_6-4_County"
+                }
+            ],
+            "uri": "http://terminology.hl7.org/CodeSystem/FIPS64",
+            "version": [
+                {
+                    "code": "20201101",
+                    "isDefault": true
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "GEC_Country_Codes"
+                }
+            ],
+            "uri": "https://phinvads.cdc.gov/baseStu3/CodeSystem/2.16.840.1.113883.13.250",
+            "version": [
+                {
+                    "code": "201612",
+                    "isDefault": true
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "HCPCS"
+                }
+            ],
+            "uri": "http://www.cms.gov/Medicare/Coding/HCPCSReleaseCodeSets",
+            "version": [
+                {
+                    "code": "2026",
+                    "isDefault": true
+                },
+                {
+                    "code": "2025",
+                    "isDefault": false
+                },
+                {
+                    "code": "2024",
+                    "isDefault": false
+                },
+                {
+                    "code": "2023",
+                    "isDefault": false
+                },
+                {
+                    "code": "2022",
+                    "isDefault": false
+                },
+                {
+                    "code": "2021",
+                    "isDefault": false
+                },
+                {
+                    "code": "2020",
+                    "isDefault": false
+                },
+                {
+                    "code": "2019",
+                    "isDefault": false
+                },
+                {
+                    "code": "2018",
+                    "isDefault": false
+                },
+                {
+                    "code": "2017",
+                    "isDefault": false
+                },
+                {
+                    "code": "2016",
+                    "isDefault": false
+                },
+                {
+                    "code": "2015",
+                    "isDefault": false
+                },
+                {
+                    "code": "2014",
+                    "isDefault": false
+                },
+                {
+                    "code": "2013",
+                    "isDefault": false
+                },
+                {
+                    "code": "2012",
+                    "isDefault": false
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "HSLOC"
+                }
+            ],
+            "uri": "https://www.cdc.gov/nhsn/cdaportal/terminology/codesystem/hsloc.html",
+            "version": [
+                {
+                    "code": "2022",
+                    "isDefault": true
+                },
+                {
+                    "code": "2020",
+                    "isDefault": false
+                },
+                {
+                    "code": "2017",
+                    "isDefault": false
+                },
+                {
+                    "code": "2010",
+                    "isDefault": false
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "HealthCareProviderTaxonomy"
+                }
+            ],
+            "uri": "http://nucc.org/provider-taxonomy",
+            "version": [
+                {
+                    "code": "26.0",
+                    "isDefault": true
+                },
+                {
+                    "code": "25.1",
+                    "isDefault": false
+                },
+                {
+                    "code": "24.1",
+                    "isDefault": false
+                },
+                {
+                    "code": "23.1",
+                    "isDefault": false
+                },
+                {
+                    "code": "22.1",
+                    "isDefault": false
+                },
+                {
+                    "code": "21.1",
+                    "isDefault": false
+                },
+                {
+                    "code": "20.1",
+                    "isDefault": false
+                },
+                {
+                    "code": "20.0",
+                    "isDefault": false
+                },
+                {
+                    "code": "19.1",
+                    "isDefault": false
+                },
+                {
+                    "code": "18.1",
+                    "isDefault": false
+                },
+                {
+                    "code": "17.1",
+                    "isDefault": false
+                },
+                {
+                    "code": "16.1",
+                    "isDefault": false
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "ICD10CM"
+                }
+            ],
+            "uri": "http://hl7.org/fhir/sid/icd-10-cm",
+            "version": [
+                {
+                    "code": "2027",
+                    "isDefault": true
+                },
+                {
+                    "code": "2026",
+                    "isDefault": false
+                },
+                {
+                    "code": "2025",
+                    "isDefault": false
+                },
+                {
+                    "code": "2024",
+                    "isDefault": false
+                },
+                {
+                    "code": "2023",
+                    "isDefault": false
+                },
+                {
+                    "code": "2022",
+                    "isDefault": false
+                },
+                {
+                    "code": "2021",
+                    "isDefault": false
+                },
+                {
+                    "code": "2020",
+                    "isDefault": false
+                },
+                {
+                    "code": "2019",
+                    "isDefault": false
+                },
+                {
+                    "code": "2018",
+                    "isDefault": false
+                },
+                {
+                    "code": "2017",
+                    "isDefault": false
+                },
+                {
+                    "code": "2016",
+                    "isDefault": false
+                },
+                {
+                    "code": "2015",
+                    "isDefault": false
+                },
+                {
+                    "code": "2014",
+                    "isDefault": false
+                },
+                {
+                    "code": "2013",
+                    "isDefault": false
+                },
+                {
+                    "code": "2012",
+                    "isDefault": false
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "ICD10PCS"
+                }
+            ],
+            "uri": "http://www.cms.gov/Medicare/Coding/ICD10",
+            "version": [
+                {
+                    "code": "2027",
+                    "isDefault": true
+                },
+                {
+                    "code": "2026",
+                    "isDefault": false
+                },
+                {
+                    "code": "2025",
+                    "isDefault": false
+                },
+                {
+                    "code": "2024",
+                    "isDefault": false
+                },
+                {
+                    "code": "2023",
+                    "isDefault": false
+                },
+                {
+                    "code": "2022",
+                    "isDefault": false
+                },
+                {
+                    "code": "2021",
+                    "isDefault": false
+                },
+                {
+                    "code": "2020",
+                    "isDefault": false
+                },
+                {
+                    "code": "2019",
+                    "isDefault": false
+                },
+                {
+                    "code": "2018",
+                    "isDefault": false
+                },
+                {
+                    "code": "2017",
+                    "isDefault": false
+                },
+                {
+                    "code": "2016",
+                    "isDefault": false
+                },
+                {
+                    "code": "2015",
+                    "isDefault": false
+                },
+                {
+                    "code": "2014",
+                    "isDefault": false
+                },
+                {
+                    "code": "2013",
+                    "isDefault": false
+                },
+                {
+                    "code": "2012",
+                    "isDefault": false
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "ICD9CM"
+                }
+            ],
+            "uri": "http://hl7.org/fhir/sid/icd-9-cm",
+            "version": [
+                {
+                    "code": "2013",
+                    "isDefault": true
+                },
+                {
+                    "code": "2012",
+                    "isDefault": false
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "ISCO"
+                }
+            ],
+            "uri": "urn:oid:2.16.840.1.113883.2.9.6.2.7",
+            "version": [
+                {
+                    "code": "ISCO-08",
+                    "isDefault": true
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "ISO_3166-2_Country_Subdivision"
+                }
+            ],
+            "uri": "https://phinvads.cdc.gov/baseStu3/CodeSystem/1.0.3166.2",
+            "version": [
+                {
+                    "code": "1998",
+                    "isDefault": true
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "ISO_639-3_Language"
+                }
+            ],
+            "uri": "https://phinvads.cdc.gov/baseStu3/CodeSystem/1.0.639.3",
+            "version": [
+                {
+                    "code": "20240123",
+                    "isDefault": true
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "IdentifierType"
+                }
+            ],
+            "uri": "http://terminology.hl7.org/CodeSystem/v2-0203",
+            "version": [
+                {
+                    "code": "5.0.0",
+                    "isDefault": true
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "Immunization_Information_Source"
+                }
+            ],
+            "uri": "https://phinvads.cdc.gov/baseStu3/CodeSystem/2.16.840.1.114222.4.5.293",
+            "version": [
+                {
+                    "code": "20100815",
+                    "isDefault": true
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "LOINC"
+                }
+            ],
+            "uri": "http://loinc.org",
+            "version": [
+                {
+                    "code": "2.83",
+                    "isDefault": true
+                },
+                {
+                    "code": "2.82",
+                    "isDefault": false
+                },
+                {
+                    "code": "2.81",
+                    "isDefault": false
+                },
+                {
+                    "code": "2.80",
+                    "isDefault": false
+                },
+                {
+                    "code": "2.78",
+                    "isDefault": false
+                },
+                {
+                    "code": "2.77",
+                    "isDefault": false
+                },
+                {
+                    "code": "2.76",
+                    "isDefault": false
+                },
+                {
+                    "code": "2.75",
+                    "isDefault": false
+                },
+                {
+                    "code": "2.74",
+                    "isDefault": false
+                },
+                {
+                    "code": "2.73",
+                    "isDefault": false
+                },
+                {
+                    "code": "2.72",
+                    "isDefault": false
+                },
+                {
+                    "code": "2.71",
+                    "isDefault": false
+                },
+                {
+                    "code": "2.70",
+                    "isDefault": false
+                },
+                {
+                    "code": "2.69",
+                    "isDefault": false
+                },
+                {
+                    "code": "2.68",
+                    "isDefault": false
+                },
+                {
+                    "code": "2.67",
+                    "isDefault": false
+                },
+                {
+                    "code": "2.66",
+                    "isDefault": false
+                },
+                {
+                    "code": "2.65",
+                    "isDefault": false
+                },
+                {
+                    "code": "2.64",
+                    "isDefault": false
+                },
+                {
+                    "code": "2.63",
+                    "isDefault": false
+                },
+                {
+                    "code": "2.61",
+                    "isDefault": false
+                },
+                {
+                    "code": "2.58",
+                    "isDefault": false
+                },
+                {
+                    "code": "2.56",
+                    "isDefault": false
+                },
+                {
+                    "code": "2.54",
+                    "isDefault": false
+                },
+                {
+                    "code": "2.52",
+                    "isDefault": false
+                },
+                {
+                    "code": "2.50",
+                    "isDefault": false
+                },
+                {
+                    "code": "2.48",
+                    "isDefault": false
+                },
+                {
+                    "code": "2.46",
+                    "isDefault": false
+                },
+                {
+                    "code": "2.44",
+                    "isDefault": false
+                },
+                {
+                    "code": "2.42",
+                    "isDefault": false
+                },
+                {
+                    "code": "2.40",
+                    "isDefault": false
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "Lab_Result_PHLIP"
+                }
+            ],
+            "uri": "https://phinvads.cdc.gov/baseStu3/CodeSystem/2.16.840.1.114222.4.5.289",
+            "version": [
+                {
+                    "code": "1.41",
+                    "isDefault": true
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "Lab_Test_PHLIP"
+                }
+            ],
+            "uri": "https://phinvads.cdc.gov/baseStu3/CodeSystem/2.16.840.1.114222.4.5.288",
+            "version": [
+                {
+                    "code": "1.41",
+                    "isDefault": true
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "LanguageAbilityMode"
+                }
+            ],
+            "uri": "http://terminology.hl7.org/CodeSystem/v3-LanguageAbilityMode",
+            "version": [
+                {
+                    "code": "2023-02-01",
+                    "isDefault": true
+                },
+                {
+                    "code": "2022-11-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2022-02-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2021-12-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2021-03-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2020-11-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2019-12-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2019-03-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "3.0.0",
+                    "isDefault": false
+                },
+                {
+                    "code": "2018-08-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2017-07-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2016-07-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2015-07-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2014-08-01",
+                    "isDefault": false
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "LanguageAbilityProficiency"
+                }
+            ],
+            "uri": "http://terminology.hl7.org/CodeSystem/v3-LanguageAbilityProficiency",
+            "version": [
+                {
+                    "code": "2023-02-01",
+                    "isDefault": true
+                },
+                {
+                    "code": "2022-11-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2022-02-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2021-12-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2021-03-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2020-11-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2019-12-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2019-03-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "3.0.0",
+                    "isDefault": false
+                },
+                {
+                    "code": "2018-08-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2017-07-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2016-07-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2015-07-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2014-08-01",
+                    "isDefault": false
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "LivingArrangement"
+                }
+            ],
+            "uri": "http://terminology.hl7.org/CodeSystem/v3-LivingArrangement",
+            "version": [
+                {
+                    "code": "2023-02-01",
+                    "isDefault": true
+                },
+                {
+                    "code": "2022-11-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2022-02-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2021-12-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2021-03-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2020-11-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2019-12-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2019-03-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "3.0.0",
+                    "isDefault": false
+                },
+                {
+                    "code": "2018-08-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2017-07-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2016-07-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2015-07-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2014-08-01",
+                    "isDefault": false
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "MED-RT"
+                }
+            ],
+            "uri": "http://va.gov/terminology/medrt",
+            "version": [
+                {
+                    "code": "2026-09",
+                    "isDefault": true
+                },
+                {
+                    "code": "2026-02",
+                    "isDefault": false
+                },
+                {
+                    "code": "2025-07",
+                    "isDefault": false
+                },
+                {
+                    "code": "2025-03",
+                    "isDefault": false
+                },
+                {
+                    "code": "2024-09",
+                    "isDefault": false
+                },
+                {
+                    "code": "2024-04",
+                    "isDefault": false
+                },
+                {
+                    "code": "2023-09",
+                    "isDefault": false
+                },
+                {
+                    "code": "2023-03",
+                    "isDefault": false
+                },
+                {
+                    "code": "2022-09",
+                    "isDefault": false
+                },
+                {
+                    "code": "2022-03",
+                    "isDefault": false
+                },
+                {
+                    "code": "2021-09",
+                    "isDefault": false
+                },
+                {
+                    "code": "2021-03",
+                    "isDefault": false
+                },
+                {
+                    "code": "2020-09",
+                    "isDefault": false
+                },
+                {
+                    "code": "2020-03",
+                    "isDefault": false
+                },
+                {
+                    "code": "2019-09",
+                    "isDefault": false
+                },
+                {
+                    "code": "2019-03",
+                    "isDefault": false
+                },
+                {
+                    "code": "2018-09",
+                    "isDefault": false
+                },
+                {
+                    "code": "2018-07",
+                    "isDefault": false
+                },
+                {
+                    "code": "2018-03",
+                    "isDefault": false
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "MVX"
+                }
+            ],
+            "uri": "https://phinvads.cdc.gov/baseStu3/CodeSystem/2.16.840.1.113883.12.227",
+            "version": [
+                {
+                    "code": "2026-04-14",
+                    "isDefault": true
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "MaritalStatus"
+                }
+            ],
+            "uri": "http://terminology.hl7.org/CodeSystem/v3-MaritalStatus",
+            "version": [
+                {
+                    "code": "2023-02-01",
+                    "isDefault": true
+                },
+                {
+                    "code": "2022-11-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2022-02-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2021-12-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2021-03-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2020-11-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2019-12-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2019-03-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "3.0.0",
+                    "isDefault": false
+                },
+                {
+                    "code": "2018-08-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2017-07-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2016-07-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2015-07-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2014-08-01",
+                    "isDefault": false
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "MaritalStatus-2"
+                }
+            ],
+            "uri": "http://terminology.hl7.org/CodeSystem/v2-0002",
+            "version": [
+                {
+                    "code": "3.0.0",
+                    "isDefault": true
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "MediaType"
+                }
+            ],
+            "uri": "http://terminology.hl7.org/CodeSystem/v3-mediaType",
+            "version": [
+                {
+                    "code": "2023-02-01",
+                    "isDefault": true
+                },
+                {
+                    "code": "2022-11-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2022-02-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2021-12-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2021-03-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2020-11-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2019-12-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2019-03-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "3.0.0",
+                    "isDefault": false
+                },
+                {
+                    "code": "2018-08-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2017-07-01",
+                    "isDefault": false
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "MedicationRequestCategoryCodes"
+                }
+            ],
+            "uri": "http://terminology.hl7.org/CodeSystem/medicationrequest-category",
+            "version": [
+                {
+                    "code": "1.0.0",
+                    "isDefault": true
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "MessageErrorCondition"
+                }
+            ],
+            "uri": "http://terminology.hl7.org/CodeSystem/v2-0357",
+            "version": [
+                {
+                    "code": "3.0.0",
+                    "isDefault": true
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "MessageStructure"
+                }
+            ],
+            "uri": "http://terminology.hl7.org/CodeSystem/v2-0354",
+            "version": [
+                {
+                    "code": "3.0.0",
+                    "isDefault": true
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "MessageType"
+                }
+            ],
+            "uri": "http://terminology.hl7.org/CodeSystem/v2-0076",
+            "version": [
+                {
+                    "code": "3.0.0",
+                    "isDefault": true
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "NCI"
+                }
+            ],
+            "uri": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+            "version": [
+                {
+                    "code": "2026-03",
+                    "isDefault": true
+                },
+                {
+                    "code": "2025-08",
+                    "isDefault": false
+                },
+                {
+                    "code": "2025-04",
+                    "isDefault": false
+                },
+                {
+                    "code": "2024-10",
+                    "isDefault": false
+                },
+                {
+                    "code": "2024-03",
+                    "isDefault": false
+                },
+                {
+                    "code": "2023-09",
+                    "isDefault": false
+                },
+                {
+                    "code": "2023-03",
+                    "isDefault": false
+                },
+                {
+                    "code": "2022-09",
+                    "isDefault": false
+                },
+                {
+                    "code": "2022-04",
+                    "isDefault": false
+                },
+                {
+                    "code": "2021-09",
+                    "isDefault": false
+                },
+                {
+                    "code": "2021-02",
+                    "isDefault": false
+                },
+                {
+                    "code": "2020-09",
+                    "isDefault": false
+                },
+                {
+                    "code": "2020-02",
+                    "isDefault": false
+                },
+                {
+                    "code": "2019-08",
+                    "isDefault": false
+                },
+                {
+                    "code": "2019-03",
+                    "isDefault": false
+                },
+                {
+                    "code": "2018-08",
+                    "isDefault": false
+                },
+                {
+                    "code": "2018-03",
+                    "isDefault": false
+                },
+                {
+                    "code": "2017-09",
+                    "isDefault": false
+                },
+                {
+                    "code": "2017",
+                    "isDefault": false
+                },
+                {
+                    "code": "2016",
+                    "isDefault": false
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "NDFRT"
+                }
+            ],
+            "uri": "http://hl7.org/fhir/ndfrt",
+            "version": [
+                {
+                    "code": "20180301",
+                    "isDefault": true
+                },
+                {
+                    "code": "20180201",
+                    "isDefault": false
+                },
+                {
+                    "code": "20180101",
+                    "isDefault": false
+                },
+                {
+                    "code": "20171101",
+                    "isDefault": false
+                },
+                {
+                    "code": "20171001",
+                    "isDefault": false
+                },
+                {
+                    "code": "20170301",
+                    "isDefault": false
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "NameType2"
+                }
+            ],
+            "uri": "http://terminology.hl7.org/CodeSystem/v2-0200",
+            "version": [
+                {
+                    "code": "3.0.0",
+                    "isDefault": true
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "NullFlavor"
+                }
+            ],
+            "uri": "http://terminology.hl7.org/CodeSystem/v3-NullFlavor",
+            "version": [
+                {
+                    "code": "2023-02-01",
+                    "isDefault": true
+                },
+                {
+                    "code": "2022-11-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2022-02-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2021-12-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2021-03-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2020-11-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2019-12-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2019-03-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "3.0.0",
+                    "isDefault": false
+                },
+                {
+                    "code": "2018-08-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2017-07-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2016-07-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2015-07-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2014-08-01",
+                    "isDefault": false
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "ObservationCategoryCodes"
+                }
+            ],
+            "uri": "http://terminology.hl7.org/CodeSystem/observation-category",
+            "version": [
+                {
+                    "code": "1.0.0",
+                    "isDefault": true
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "ObservationInterpretation"
+                }
+            ],
+            "uri": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation",
+            "version": [
+                {
+                    "code": "2023-02-01",
+                    "isDefault": true
+                },
+                {
+                    "code": "2022-11-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2022-02-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2021-12-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2021-03-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2020-11-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "4.0.0",
+                    "isDefault": false
+                },
+                {
+                    "code": "2019-12-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2019-03-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "3.0.0",
+                    "isDefault": false
+                },
+                {
+                    "code": "2018-08-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2017-07-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2016-07-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2015-07-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2014-08-01",
+                    "isDefault": false
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "ObservationMethod"
+                }
+            ],
+            "uri": "http://terminology.hl7.org/CodeSystem/v3-ObservationMethod",
+            "version": [
+                {
+                    "code": "5.0.0",
+                    "isDefault": true
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "ObservationResultStatusCodesInterpretation"
+                }
+            ],
+            "uri": "http://terminology.hl7.org/CodeSystem/v2-0085",
+            "version": [
+                {
+                    "code": "3.0.0",
+                    "isDefault": true
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "ObservationValue"
+                }
+            ],
+            "uri": "http://terminology.hl7.org/CodeSystem/v3-ObservationValue",
+            "version": [
+                {
+                    "code": "2023-02-01",
+                    "isDefault": true
+                },
+                {
+                    "code": "2022-11-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2022-02-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2021-12-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2021-03-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "3.0.0",
+                    "isDefault": false
+                },
+                {
+                    "code": "2020-11-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2019-12-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2019-03-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2018-08-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2017-07-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2016-07-01",
+                    "isDefault": false
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "Obsolete_Country_Codes_ISO_3166-3"
+                }
+            ],
+            "uri": "https://phinvads.cdc.gov/baseStu3/CodeSystem/1.0.3166.3",
+            "version": [
+                {
+                    "code": "201311",
+                    "isDefault": true
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "OrganizationUnitType"
+                }
+            ],
+            "uri": "http://terminology.hl7.org/CodeSystem/v2-0406",
+            "version": [
+                {
+                    "code": "3.0.0",
+                    "isDefault": true
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "PHIN_Questions"
+                }
+            ],
+            "uri": "urn:oid:2.16.840.1.114222.4.5.232",
+            "version": [
+                {
+                    "code": "20211027",
+                    "isDefault": true
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "PHIN_VS_CDC_Local_Coding_System"
+                }
+            ],
+            "uri": "urn:oid:2.16.840.1.114222.4.5.274",
+            "version": [
+                {
+                    "code": "20250625",
+                    "isDefault": true
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "ParticipationFunction"
+                }
+            ],
+            "uri": "http://terminology.hl7.org/CodeSystem/v3-ParticipationFunction",
+            "version": [
+                {
+                    "code": "2023-02-01",
+                    "isDefault": true
+                },
+                {
+                    "code": "2022-11-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2022-02-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2021-12-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2021-03-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2020-11-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2019-12-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2019-03-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "3.0.0",
+                    "isDefault": false
+                },
+                {
+                    "code": "2018-08-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2017-07-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2016-07-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2015-07-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2014-08-01",
+                    "isDefault": false
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "ParticipationMode"
+                }
+            ],
+            "uri": "http://terminology.hl7.org/CodeSystem/v3-ParticipationMode",
+            "version": [
+                {
+                    "code": "2023-02-01",
+                    "isDefault": true
+                },
+                {
+                    "code": "2022-11-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2022-02-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2021-12-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "4.0.0",
+                    "isDefault": false
+                },
+                {
+                    "code": "2021-03-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2020-11-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2019-12-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2019-03-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2018-08-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2017-07-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2016-07-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2015-07-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2014-08-01",
+                    "isDefault": false
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "ParticipationType"
+                }
+            ],
+            "uri": "http://terminology.hl7.org/CodeSystem/v3-ParticipationType",
+            "version": [
+                {
+                    "code": "2023-02-01",
+                    "isDefault": true
+                },
+                {
+                    "code": "2022-11-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2022-02-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2021-12-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2021-03-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2020-11-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2019-12-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2019-03-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "5.0.0",
+                    "isDefault": false
+                },
+                {
+                    "code": "2018-08-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2017-07-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2016-07-01",
+                    "isDefault": false
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "PatientClass"
+                }
+            ],
+            "uri": "http://terminology.hl7.org/CodeSystem/v2-0004",
+            "version": [
+                {
+                    "code": "3.0.0",
+                    "isDefault": true
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "PresentOnAdmission"
+                }
+            ],
+            "uri": "https://www.cms.gov/Medicare/Medicare-Fee-for-Service-Payment/HospitalAcqCond/Coding",
+            "version": [
+                {
+                    "code": "07/14/2020",
+                    "isDefault": true
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "ProviderRole"
+                }
+            ],
+            "uri": "http://terminology.hl7.org/CodeSystem/v2-0443",
+            "version": [
+                {
+                    "code": "3.0.0",
+                    "isDefault": true
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "RXNORM"
+                }
+            ],
+            "uri": "http://www.nlm.nih.gov/research/umls/rxnorm",
+            "version": [
+                {
+                    "code": "11022026",
+                    "isDefault": true
+                },
+                {
+                    "code": "10052026",
+                    "isDefault": false
+                },
+                {
+                    "code": "09082026",
+                    "isDefault": false
+                },
+                {
+                    "code": "08032026",
+                    "isDefault": false
+                },
+                {
+                    "code": "07062026",
+                    "isDefault": false
+                },
+                {
+                    "code": "06012026",
+                    "isDefault": false
+                },
+                {
+                    "code": "05042026",
+                    "isDefault": false
+                },
+                {
+                    "code": "04062026",
+                    "isDefault": false
+                },
+                {
+                    "code": "03022026",
+                    "isDefault": false
+                },
+                {
+                    "code": "02022026",
+                    "isDefault": false
+                },
+                {
+                    "code": "01052026",
+                    "isDefault": false
+                },
+                {
+                    "code": "12012025",
+                    "isDefault": false
+                },
+                {
+                    "code": "09022025",
+                    "isDefault": false
+                },
+                {
+                    "code": "08042025",
+                    "isDefault": false
+                },
+                {
+                    "code": "07072025",
+                    "isDefault": false
+                },
+                {
+                    "code": "06022025",
+                    "isDefault": false
+                },
+                {
+                    "code": "05052025",
+                    "isDefault": false
+                },
+                {
+                    "code": "04072025",
+                    "isDefault": false
+                },
+                {
+                    "code": "03032025",
+                    "isDefault": false
+                },
+                {
+                    "code": "02032025",
+                    "isDefault": false
+                },
+                {
+                    "code": "01062025",
+                    "isDefault": false
+                },
+                {
+                    "code": "12022024",
+                    "isDefault": false
+                },
+                {
+                    "code": "11042024",
+                    "isDefault": false
+                },
+                {
+                    "code": "10072024",
+                    "isDefault": false
+                },
+                {
+                    "code": "09032024",
+                    "isDefault": false
+                },
+                {
+                    "code": "08052024",
+                    "isDefault": false
+                },
+                {
+                    "code": "07012024",
+                    "isDefault": false
+                },
+                {
+                    "code": "06032024",
+                    "isDefault": false
+                },
+                {
+                    "code": "05062024",
+                    "isDefault": false
+                },
+                {
+                    "code": "04012024",
+                    "isDefault": false
+                },
+                {
+                    "code": "03042024",
+                    "isDefault": false
+                },
+                {
+                    "code": "02052024",
+                    "isDefault": false
+                },
+                {
+                    "code": "01022024",
+                    "isDefault": false
+                },
+                {
+                    "code": "12042023",
+                    "isDefault": false
+                },
+                {
+                    "code": "11062023",
+                    "isDefault": false
+                },
+                {
+                    "code": "10022023",
+                    "isDefault": false
+                },
+                {
+                    "code": "09052023",
+                    "isDefault": false
+                },
+                {
+                    "code": "08072023",
+                    "isDefault": false
+                },
+                {
+                    "code": "07032023",
+                    "isDefault": false
+                },
+                {
+                    "code": "06052023",
+                    "isDefault": false
+                },
+                {
+                    "code": "05012023",
+                    "isDefault": false
+                },
+                {
+                    "code": "04032023",
+                    "isDefault": false
+                },
+                {
+                    "code": "03062023",
+                    "isDefault": false
+                },
+                {
+                    "code": "02062023",
+                    "isDefault": false
+                },
+                {
+                    "code": "01032023",
+                    "isDefault": false
+                },
+                {
+                    "code": "12072022",
+                    "isDefault": false
+                },
+                {
+                    "code": "11072022",
+                    "isDefault": false
+                },
+                {
+                    "code": "10032022",
+                    "isDefault": false
+                },
+                {
+                    "code": "09062022",
+                    "isDefault": false
+                },
+                {
+                    "code": "08012022",
+                    "isDefault": false
+                },
+                {
+                    "code": "07142022",
+                    "isDefault": false
+                },
+                {
+                    "code": "06062022",
+                    "isDefault": false
+                },
+                {
+                    "code": "05022022",
+                    "isDefault": false
+                },
+                {
+                    "code": "04042022",
+                    "isDefault": false
+                },
+                {
+                    "code": "03072022",
+                    "isDefault": false
+                },
+                {
+                    "code": "02072022",
+                    "isDefault": false
+                },
+                {
+                    "code": "01032022",
+                    "isDefault": false
+                },
+                {
+                    "code": "12062021",
+                    "isDefault": false
+                },
+                {
+                    "code": "11012021",
+                    "isDefault": false
+                },
+                {
+                    "code": "10042021",
+                    "isDefault": false
+                },
+                {
+                    "code": "09072021",
+                    "isDefault": false
+                },
+                {
+                    "code": "08022021",
+                    "isDefault": false
+                },
+                {
+                    "code": "07062021",
+                    "isDefault": false
+                },
+                {
+                    "code": "06072021",
+                    "isDefault": false
+                },
+                {
+                    "code": "05032021",
+                    "isDefault": false
+                },
+                {
+                    "code": "04052021",
+                    "isDefault": false
+                },
+                {
+                    "code": "03012021",
+                    "isDefault": false
+                },
+                {
+                    "code": "02012021",
+                    "isDefault": false
+                },
+                {
+                    "code": "01042021",
+                    "isDefault": false
+                },
+                {
+                    "code": "12072020",
+                    "isDefault": false
+                },
+                {
+                    "code": "11022020",
+                    "isDefault": false
+                },
+                {
+                    "code": "10052020",
+                    "isDefault": false
+                },
+                {
+                    "code": "09082020",
+                    "isDefault": false
+                },
+                {
+                    "code": "08032020",
+                    "isDefault": false
+                },
+                {
+                    "code": "07062020",
+                    "isDefault": false
+                },
+                {
+                    "code": "06012020",
+                    "isDefault": false
+                },
+                {
+                    "code": "05042020",
+                    "isDefault": false
+                },
+                {
+                    "code": "04062020",
+                    "isDefault": false
+                },
+                {
+                    "code": "03022020",
+                    "isDefault": false
+                },
+                {
+                    "code": "02032020",
+                    "isDefault": false
+                },
+                {
+                    "code": "01062020",
+                    "isDefault": false
+                },
+                {
+                    "code": "12022019",
+                    "isDefault": false
+                },
+                {
+                    "code": "11042019",
+                    "isDefault": false
+                },
+                {
+                    "code": "10072019",
+                    "isDefault": false
+                },
+                {
+                    "code": "09032019",
+                    "isDefault": false
+                },
+                {
+                    "code": "08052019",
+                    "isDefault": false
+                },
+                {
+                    "code": "07012019",
+                    "isDefault": false
+                },
+                {
+                    "code": "06032019",
+                    "isDefault": false
+                },
+                {
+                    "code": "05062019",
+                    "isDefault": false
+                },
+                {
+                    "code": "04012019",
+                    "isDefault": false
+                },
+                {
+                    "code": "03042019",
+                    "isDefault": false
+                },
+                {
+                    "code": "02042019",
+                    "isDefault": false
+                },
+                {
+                    "code": "01072019",
+                    "isDefault": false
+                },
+                {
+                    "code": "12032018",
+                    "isDefault": false
+                },
+                {
+                    "code": "11052018",
+                    "isDefault": false
+                },
+                {
+                    "code": "10012018",
+                    "isDefault": false
+                },
+                {
+                    "code": "09042018",
+                    "isDefault": false
+                },
+                {
+                    "code": "08062018",
+                    "isDefault": false
+                },
+                {
+                    "code": "07022018",
+                    "isDefault": false
+                },
+                {
+                    "code": "06042018",
+                    "isDefault": false
+                },
+                {
+                    "code": "05072018",
+                    "isDefault": false
+                },
+                {
+                    "code": "04022018",
+                    "isDefault": false
+                },
+                {
+                    "code": "03052018",
+                    "isDefault": false
+                },
+                {
+                    "code": "02052018",
+                    "isDefault": false
+                },
+                {
+                    "code": "01022018",
+                    "isDefault": false
+                },
+                {
+                    "code": "12042017",
+                    "isDefault": false
+                },
+                {
+                    "code": "11062017",
+                    "isDefault": false
+                },
+                {
+                    "code": "10022017",
+                    "isDefault": false
+                },
+                {
+                    "code": "09052017",
+                    "isDefault": false
+                },
+                {
+                    "code": "08072017",
+                    "isDefault": false
+                },
+                {
+                    "code": "07032017",
+                    "isDefault": false
+                },
+                {
+                    "code": "06052017",
+                    "isDefault": false
+                },
+                {
+                    "code": "05012017",
+                    "isDefault": false
+                },
+                {
+                    "code": "04032017",
+                    "isDefault": false
+                },
+                {
+                    "code": "03062017",
+                    "isDefault": false
+                },
+                {
+                    "code": "02062017",
+                    "isDefault": false
+                },
+                {
+                    "code": "01032017",
+                    "isDefault": false
+                },
+                {
+                    "code": "12052016",
+                    "isDefault": false
+                },
+                {
+                    "code": "11072016",
+                    "isDefault": false
+                },
+                {
+                    "code": "10032016",
+                    "isDefault": false
+                },
+                {
+                    "code": "09062016",
+                    "isDefault": false
+                },
+                {
+                    "code": "08012016",
+                    "isDefault": false
+                },
+                {
+                    "code": "07052016",
+                    "isDefault": false
+                },
+                {
+                    "code": "06062016",
+                    "isDefault": false
+                },
+                {
+                    "code": "05022016",
+                    "isDefault": false
+                },
+                {
+                    "code": "04042016",
+                    "isDefault": false
+                },
+                {
+                    "code": "03072016",
+                    "isDefault": false
+                },
+                {
+                    "code": "02012016",
+                    "isDefault": false
+                },
+                {
+                    "code": "01042016",
+                    "isDefault": false
+                },
+                {
+                    "code": "12072015",
+                    "isDefault": false
+                },
+                {
+                    "code": "11022015",
+                    "isDefault": false
+                },
+                {
+                    "code": "10052015",
+                    "isDefault": false
+                },
+                {
+                    "code": "09082015",
+                    "isDefault": false
+                },
+                {
+                    "code": "08032015",
+                    "isDefault": false
+                },
+                {
+                    "code": "07062015",
+                    "isDefault": false
+                },
+                {
+                    "code": "06012015",
+                    "isDefault": false
+                },
+                {
+                    "code": "05042015",
+                    "isDefault": false
+                },
+                {
+                    "code": "04062015",
+                    "isDefault": false
+                },
+                {
+                    "code": "03022015",
+                    "isDefault": false
+                },
+                {
+                    "code": "02022015",
+                    "isDefault": false
+                },
+                {
+                    "code": "01052015",
+                    "isDefault": false
+                },
+                {
+                    "code": "12012014",
+                    "isDefault": false
+                },
+                {
+                    "code": "11032014",
+                    "isDefault": false
+                },
+                {
+                    "code": "10062014",
+                    "isDefault": false
+                },
+                {
+                    "code": "09022014",
+                    "isDefault": false
+                },
+                {
+                    "code": "08042014",
+                    "isDefault": false
+                },
+                {
+                    "code": "07072014",
+                    "isDefault": false
+                },
+                {
+                    "code": "06022014",
+                    "isDefault": false
+                },
+                {
+                    "code": "05052014",
+                    "isDefault": false
+                },
+                {
+                    "code": "04072014",
+                    "isDefault": false
+                },
+                {
+                    "code": "03032014",
+                    "isDefault": false
+                },
+                {
+                    "code": "02032014",
+                    "isDefault": false
+                },
+                {
+                    "code": "01062014",
+                    "isDefault": false
+                },
+                {
+                    "code": "12022013",
+                    "isDefault": false
+                },
+                {
+                    "code": "11042013",
+                    "isDefault": false
+                },
+                {
+                    "code": "10072013",
+                    "isDefault": false
+                },
+                {
+                    "code": "02042013",
+                    "isDefault": false
+                },
+                {
+                    "code": "08062012",
+                    "isDefault": false
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "Relationship"
+                }
+            ],
+            "uri": "http://terminology.hl7.org/CodeSystem/v2-0063",
+            "version": [
+                {
+                    "code": "3.0.0",
+                    "isDefault": true
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "ReligiousAffiliation"
+                }
+            ],
+            "uri": "http://terminology.hl7.org/CodeSystem/v3-ReligiousAffiliation",
+            "version": [
+                {
+                    "code": "2023-02-01",
+                    "isDefault": true
+                },
+                {
+                    "code": "2022-11-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2022-02-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2021-12-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2021-03-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2020-11-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2019-12-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2019-03-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "3.0.0",
+                    "isDefault": false
+                },
+                {
+                    "code": "2018-08-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2017-07-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2016-07-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2015-07-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2014-08-01",
+                    "isDefault": false
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "RoleClass"
+                }
+            ],
+            "uri": "http://terminology.hl7.org/CodeSystem/v3-RoleClass",
+            "version": [
+                {
+                    "code": "2023-02-01",
+                    "isDefault": true
+                },
+                {
+                    "code": "2022-11-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2022-02-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2021-12-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2021-03-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2020-11-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2019-12-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2019-03-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "4.0.0",
+                    "isDefault": false
+                },
+                {
+                    "code": "2018-08-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2017-07-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2016-07-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2015-07-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2014-08-01",
+                    "isDefault": false
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "RoleCode"
+                }
+            ],
+            "uri": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+            "version": [
+                {
+                    "code": "2023-02-01",
+                    "isDefault": true
+                },
+                {
+                    "code": "2022-11-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2022-02-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2021-12-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2021-03-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2020-11-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2019-12-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "3.0.0",
+                    "isDefault": false
+                },
+                {
+                    "code": "2019-03-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2018-08-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2017-07-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2016-07-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2015-07-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2014-08-01",
+                    "isDefault": false
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "RoleStatus"
+                }
+            ],
+            "uri": "http://terminology.hl7.org/CodeSystem/v3-RoleStatus",
+            "version": [
+                {
+                    "code": "2023-02-01",
+                    "isDefault": true
+                },
+                {
+                    "code": "2022-11-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2022-02-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2021-12-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2021-03-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2020-11-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2019-12-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2019-03-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "3.0.0",
+                    "isDefault": false
+                },
+                {
+                    "code": "2018-08-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2017-07-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2016-07-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2015-07-01",
+                    "isDefault": false
+                },
+                {
+                    "code": "2014-08-01",
+                    "isDefault": false
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "RouteOfAdministration"
+                }
+            ],
+            "uri": "http://terminology.hl7.org/CodeSystem/v3-RouteOfAdministration",
+            "version": [
+                {
+                    "code": "4.0.0",
+                    "isDefault": true
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "RouteOfAdministration-2"
+                }
+            ],
+            "uri": "http://terminology.hl7.org/CodeSystem/v2-0162",
+            "version": [
+                {
+                    "code": "3.0.0",
+                    "isDefault": true
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "SNOMEDCT"
+                }
+            ],
+            "uri": "http://snomed.info/sct",
+            "version": [
+                {
+                    "code": "http://snomed.info/sct/731000124108/version/20260901",
+                    "isDefault": true
+                },
+                {
+                    "code": "http://snomed.info/sct/731000124108/version/20260301",
+                    "isDefault": false
+                },
+                {
+                    "code": "http://snomed.info/sct/731000124108/version/20250901",
+                    "isDefault": false
+                },
+                {
+                    "code": "http://snomed.info/sct/731000124108/version/20250301",
+                    "isDefault": false
+                },
+                {
+                    "code": "http://snomed.info/sct/731000124108/version/20240901",
+                    "isDefault": false
+                },
+                {
+                    "code": "http://snomed.info/sct/731000124108/version/20240301",
+                    "isDefault": false
+                },
+                {
+                    "code": "http://snomed.info/sct/731000124108/version/20230901",
+                    "isDefault": false
+                },
+                {
+                    "code": "http://snomed.info/sct/731000124108/version/20230301",
+                    "isDefault": false
+                },
+                {
+                    "code": "http://snomed.info/sct/731000124108/version/20220901",
+                    "isDefault": false
+                },
+                {
+                    "code": "http://snomed.info/sct/731000124108/version/20220301",
+                    "isDefault": false
+                },
+                {
+                    "code": "http://snomed.info/sct/731000124108/version/20210901",
+                    "isDefault": false
+                },
+                {
+                    "code": "http://snomed.info/sct/731000124108/version/20210301",
+                    "isDefault": false
+                },
+                {
+                    "code": "http://snomed.info/sct/731000124108/version/20200901",
+                    "isDefault": false
+                },
+                {
+                    "code": "http://snomed.info/sct/731000124108/version/20200301",
+                    "isDefault": false
+                },
+                {
+                    "code": "http://snomed.info/sct/731000124108/version/20190901",
+                    "isDefault": false
+                },
+                {
+                    "code": "http://snomed.info/sct/731000124108/version/20190301",
+                    "isDefault": false
+                },
+                {
+                    "code": "http://snomed.info/sct/731000124108/version/20180901",
+                    "isDefault": false
+                },
+                {
+                    "code": "http://snomed.info/sct/731000124108/version/20180301",
+                    "isDefault": false
+                },
+                {
+                    "code": "http://snomed.info/sct/731000124108/version/20170901",
+                    "isDefault": false
+                },
+                {
+                    "code": "http://snomed.info/sct/731000124108/version/20170301",
+                    "isDefault": false
+                },
+                {
+                    "code": "http://snomed.info/sct/731000124108/version/20160901",
+                    "isDefault": false
+                },
+                {
+                    "code": "http://snomed.info/sct/731000124108/version/20160301",
+                    "isDefault": false
+                },
+                {
+                    "code": "http://snomed.info/sct/731000124108/version/20150901",
+                    "isDefault": false
+                },
+                {
+                    "code": "http://snomed.info/sct/731000124108/version/20150301",
+                    "isDefault": false
+                },
+                {
+                    "code": "http://snomed.info/sct/731000124108/version/20140901",
+                    "isDefault": false
+                },
+                {
+                    "code": "http://snomed.info/sct/731000124108/version/20140301",
+                    "isDefault": false
+                },
+                {
+                    "code": "http://snomed.info/sct/731000124108/version/20130901",
+                    "isDefault": false
+                },
+                {
+                    "code": "http://snomed.info/sct/731000124108/version/20130301",
+                    "isDefault": false
+                },
+                {
+                    "code": "http://snomed.info/sct/900000000000207008/version/20130101",
+                    "isDefault": false
+                },
+                {
+                    "code": "http://snomed.info/sct/731000124108/version/20120901",
+                    "isDefault": false
+                },
+                {
+                    "code": "http://snomed.info/sct/900000000000207008/version/20120701",
+                    "isDefault": false
+                },
+                {
+                    "code": "http://snomed.info/sct/731000124108/version/20120301",
+                    "isDefault": false
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "SOPT"
+                }
+            ],
+            "uri": "https://nahdo.org/sopt",
+            "version": [
+                {
+                    "code": "9.2",
+                    "isDefault": true
+                },
+                {
+                    "code": "9.0",
+                    "isDefault": false
+                },
+                {
+                    "code": "8.0",
+                    "isDefault": false
+                },
+                {
+                    "code": "7.0",
+                    "isDefault": false
+                },
+                {
+                    "code": "6.0",
+                    "isDefault": false
+                },
+                {
+                    "code": "5.0",
+                    "isDefault": false
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "SpecimenRejectReason"
+                }
+            ],
+            "uri": "http://terminology.hl7.org/CodeSystem/v2-0490",
+            "version": [
+                {
+                    "code": "3.0.0",
+                    "isDefault": true
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "SpecimenRole"
+                }
+            ],
+            "uri": "http://terminology.hl7.org/CodeSystem/v2-0369",
+            "version": [
+                {
+                    "code": "3.0.0",
+                    "isDefault": true
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "SpecimenType"
+                }
+            ],
+            "uri": "http://terminology.hl7.org/CodeSystem/v2-0487",
+            "version": [
+                {
+                    "code": "3.0.0",
+                    "isDefault": true
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "TaskCode"
+                }
+            ],
+            "uri": "http://hl7.org/fhir/CodeSystem/task-code",
+            "version": [
+                {
+                    "code": "4.0.1",
+                    "isDefault": true
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "TimingEvent"
+                }
+            ],
+            "uri": "http://terminology.hl7.org/CodeSystem/v3-TimingEvent",
+            "version": [
+                {
+                    "code": "3.0.0",
+                    "isDefault": true
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "UCUM"
+                }
+            ],
+            "uri": "http://unitsofmeasure.org",
+            "version": [
+                {
+                    "code": "1.5",
+                    "isDefault": true
+                },
+                {
+                    "code": "1.4",
+                    "isDefault": false
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "UMLS"
+                }
+            ],
+            "uri": "http://www.nlm.nih.gov/research/umls",
+            "version": [
+                {
+                    "code": "2025AB",
+                    "isDefault": true
+                },
+                {
+                    "code": "2024AB",
+                    "isDefault": false
+                },
+                {
+                    "code": "2024AA",
+                    "isDefault": false
+                },
+                {
+                    "code": "2023AB",
+                    "isDefault": false
+                },
+                {
+                    "code": "2023AA",
+                    "isDefault": false
+                },
+                {
+                    "code": "2022AB",
+                    "isDefault": false
+                },
+                {
+                    "code": "2022AA",
+                    "isDefault": false
+                },
+                {
+                    "code": "2021AB",
+                    "isDefault": false
+                },
+                {
+                    "code": "2021AA",
+                    "isDefault": false
+                },
+                {
+                    "code": "2020AB",
+                    "isDefault": false
+                },
+                {
+                    "code": "2020AA",
+                    "isDefault": false
+                },
+                {
+                    "code": "2019AB",
+                    "isDefault": false
+                },
+                {
+                    "code": "2019AA",
+                    "isDefault": false
+                },
+                {
+                    "code": "2018AB",
+                    "isDefault": false
+                },
+                {
+                    "code": "2018AA",
+                    "isDefault": false
+                },
+                {
+                    "code": "2017AB",
+                    "isDefault": false
+                },
+                {
+                    "code": "2017AA",
+                    "isDefault": false
+                },
+                {
+                    "code": "2016AB",
+                    "isDefault": false
+                },
+                {
+                    "code": "2016AA",
+                    "isDefault": false
+                },
+                {
+                    "code": "2015AB",
+                    "isDefault": false
+                },
+                {
+                    "code": "2015AA",
+                    "isDefault": false
+                },
+                {
+                    "code": "2014AB",
+                    "isDefault": false
+                },
+                {
+                    "code": "2014AA",
+                    "isDefault": false
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "UNII"
+                }
+            ],
+            "uri": "http://fdasis.nlm.nih.gov",
+            "version": [
+                {
+                    "code": "2026-08",
+                    "isDefault": true
+                },
+                {
+                    "code": "2026-02",
+                    "isDefault": false
+                },
+                {
+                    "code": "20250701",
+                    "isDefault": false
+                },
+                {
+                    "code": "20241201",
+                    "isDefault": false
+                },
+                {
+                    "code": "20240501",
+                    "isDefault": false
+                },
+                {
+                    "code": "20240101",
+                    "isDefault": false
+                },
+                {
+                    "code": "2023-04",
+                    "isDefault": false
+                },
+                {
+                    "code": "20220501",
+                    "isDefault": false
+                },
+                {
+                    "code": "20211201",
+                    "isDefault": false
+                },
+                {
+                    "code": "20210401",
+                    "isDefault": false
+                },
+                {
+                    "code": "20201201",
+                    "isDefault": false
+                },
+                {
+                    "code": "20200501",
+                    "isDefault": false
+                },
+                {
+                    "code": "20200101",
+                    "isDefault": false
+                },
+                {
+                    "code": "20190301",
+                    "isDefault": false
+                },
+                {
+                    "code": "20181001",
+                    "isDefault": false
+                },
+                {
+                    "code": "20171101",
+                    "isDefault": false
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "USCoreConditionCategoryExtensionCodes"
+                }
+            ],
+            "uri": "http://hl7.org/fhir/us/core/CodeSystem/condition-category",
+            "version": [
+                {
+                    "code": "6.1.0",
+                    "isDefault": true
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "U_S_Board_on_Geographic_Names_USGS-GNIS"
+                }
+            ],
+            "uri": "https://phinvads.cdc.gov/baseStu3/CodeSystem/2.16.840.1.113883.6.245",
+            "version": [
+                {
+                    "code": "20200901",
+                    "isDefault": true
+                }
+            ]
+        },
+        {
+            "extension": [
+                {
+                    "url": "http://cts.nlm.nih.gov/fhir/StructureDefinition/code-system-name",
+                    "valueString": "UniversalIdType"
+                }
+            ],
+            "uri": "http://terminology.hl7.org/CodeSystem/v2-0301",
+            "version": [
+                {
+                    "code": "3.0.0",
+                    "isDefault": true
+                }
+            ]
+        }
+    ]
+}

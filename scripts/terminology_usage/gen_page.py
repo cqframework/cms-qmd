@@ -61,6 +61,18 @@ def note(r):
     return why
 
 
+def vsac(r):
+    status, vname, default, *other = r['in_vsac'].split('|')
+    if status == 'yes':
+        default = default.rsplit('/version/', 1)[-1]  # SNOMED CT edition URIs
+        return f'Yes ({vname} {default})'.replace(' )', ')')
+    if status == 'scheme':
+        return f'As `{other[0]}` only'
+    if r['code_only'] == 'True':
+        return 'No (not needed: code-typed)'
+    return '**No**'
+
+
 def name(r):
     return NAMES.get(r['system']) or r['title'] or r['system']
 
@@ -70,10 +82,10 @@ def table(cat, detailed):
     sel = [r for r in rows if r['category'] == cat]
     sel.sort(key=lambda r: name(r).lower())
     if detailed:
-        out.append('| Code system | URL | Version | Measure value sets | Declared in | Notes |')
-        out.append('|----|----|----|----|----|----|')
+        out.append('| Code system | URL | Version | In VSAC | Measure value sets | Declared in | Notes |')
+        out.append('|----|----|----|----|----|----|----|')
         for r in sel:
-            out.append(f"| {esc(name(r))} | `{r['system']}` | {esc(version(r))} | {r['measure_valuesets'] if r['measure_valuesets'] != '0' else ''} "
+            out.append(f"| {esc(name(r))} | `{r['system']}` | {esc(version(r))} | {esc(vsac(r))} | {r['measure_valuesets'] if r['measure_valuesets'] != '0' else ''} "
                        f"| {r['cql_declared_in']} | {esc(note(r))} |")
     else:
         out.append('| Code system | URL | Version | Bound on (examples) |')

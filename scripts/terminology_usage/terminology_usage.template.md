@@ -25,6 +25,8 @@ The categories for code systems without direct evidence of use are a judgement, 
 
 **Versions.** For code systems used by the measure value sets, the version is the most recent (or two most recent) versions those value sets were expanded with. For the others, it is the version pinned by the bound value set where there is one, and otherwise the version of the code system resource in the FHIR or THO package. It is left blank for external code systems that THO only describes, since the THO resource version is not the version of the code system itself.
 
+**In VSAC.** For the code systems that may be needed, the In VSAC column shows whether VSAC supports the code system, according to the VSAC production `TerminologyCapabilities` statement of 20 November 2026, and if so gives the VSAC name and default version. Code systems were matched by URL. Where VSAC has the code system only under the other of `http` and `https`, the column says so. VSAC's default versions are generally newer than the versions the measure value sets were last expanded with.
+
 ### Summary
 
 | Category | Code systems | Needed for |
@@ -38,13 +40,22 @@ The categories for code systems without direct evidence of use are a judgement, 
 
 ### Findings
 
-**HCPCS is bound with two different URLs.** US Core 6.1.0 binds procedure codes (through the US Core Procedure Codes value set) to HCPCS Level II as `https://www.cms.gov/Medicare/Coding/HCPCSReleaseCodeSets`, but the measure value sets in VSAC, and the THO 7.x naming system, use `http://www.cms.gov/Medicare/Coding/HCPCSReleaseCodeSets`. Data that uses the URL from the US Core binding will not match codes in the measure value sets unless the engine or terminology service treats the two URLs as the same code system.
+**Code systems that may be needed but are not in VSAC.** All of the code systems the measure value sets use are in VSAC. The following code systems that may be needed are not:
+
+* NUBC patient discharge status. VSAC has HL7 v2 table 0112 (DischargeDisposition), which is a different code system. See the discharge disposition finding below.
+* THO admit source. VSAC has HL7 v2 table 0023 (AdmitSource_HL7), which is a different code system.
+* DICOM, needed only for imaging measures.
+* Among the code systems used for direct-reference codes on `CodeableConcept` elements: THO condition category (`problem-list-item`, `encounter-diagnosis`; VSAC has only the US Core condition category code system, with `health-concern`), the US Core category code system, communication category, claim type, medication administration category, participant type, HL7 v2 table 0074 (diagnostic service section), and the two CARIN Blue Button code systems declared in ClaimCommon. These are only needed in VSAC where a direct-reference code cannot be used and a single-code value set is needed instead, as in the retrieve of a negation profile.
+
+The other code systems not in VSAC are bound only to elements of type `code`, which need no terminology support.
+
+**HCPCS is bound with two different URLs.** US Core 6.1.0 binds procedure codes (through the US Core Procedure Codes value set) to HCPCS Level II as `https://www.cms.gov/Medicare/Coding/HCPCSReleaseCodeSets`, but VSAC, the measure value sets, and the THO 7.x naming system use `http://www.cms.gov/Medicare/Coding/HCPCSReleaseCodeSets`. Data that uses the URL from the US Core binding will not match codes in the measure value sets unless the engine or terminology service treats the two URLs as the same code system.
 
 **HSLOC is used by measures but not bound in any profile.** The CDC/NHSN Healthcare Service Location codes are used by measure value sets and declared in CQMConcepts, but `Location.type` is bound to the HL7 ServiceDeliveryLocationRoleType value set (v3-RoleCode), so nothing in the profiles signals that HSLOC codes are expected.
 
 **Claims code systems are not bound.** The code systems claims-based measures rely on are not bound in the US Quality Core profiles: CMS Place of Service codes, NUBC point of origin and type of bill codes, and the CARIN Blue Button code systems declared in ClaimCommon (the US Quality Core Claim profile does not derive from CARIN Blue Button). The place of service binding is the THO example value set only. See [Claim](pattern_claim.html) and [Billing-related Elements](pattern_billingrelated.html).
 
-**Discharge disposition.** US Core binds `Encounter.hospitalization.dischargeDisposition` (preferred, must support) to NUBC patient discharge status codes, while measure value sets for discharge disposition use SNOMED CT. NUBC codes are licensed, so whether they can be made available for value set authoring would need to be confirmed. See [Discharge disposition](pattern_claim.html#discharge-disposition).
+**Discharge disposition.** US Core binds `Encounter.hospitalization.dischargeDisposition` (preferred, must support) to NUBC patient discharge status codes, while measure value sets for discharge disposition use SNOMED CT. NUBC codes are licensed and are not currently in VSAC, so value sets for discharge status built on NUBC codes would need them to be made available. See [Discharge disposition](pattern_claim.html#discharge-disposition).
 
 **Three value sets could not be resolved** to a code system: the RadLex playbook (`ImagingStudy.procedureCode`), the DICOM SOP class table (`ImagingStudy.series.instance.sopClass`), and BCP 13 MIME types (attachment content types). None of these is expected to matter for measure logic.
 

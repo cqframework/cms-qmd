@@ -57,6 +57,25 @@ def classify(s, v):
     return NO, 'Bound, but not on elements measures are likely to filter on.'
 
 
+# VSAC production TerminologyCapabilities: the code systems VSAC supports, and their default versions
+VSAC_CAPS = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data',
+                         'VSAC-production-terminology-capabilities.json')
+vsac_caps = {}
+for c in json.load(open(VSAC_CAPS, encoding='utf-8')).get('codeSystem', []):
+    nm = [x['valueString'] for x in c.get('extension', []) if x['url'].endswith('code-system-name')]
+    vsac_caps[c['uri']] = (nm[0] if nm else '', ', '.join(v['code'] for v in c.get('version', []) if v.get('isDefault')))
+
+
+def in_vsac(system):
+    """'yes', 'scheme' (only with the other of http/https), or 'no', with the VSAC name and default version."""
+    if system in vsac_caps:
+        return ('yes',) + vsac_caps[system]
+    for other in (system.replace('https://', 'http://', 1), system.replace('http://', 'https://', 1)):
+        if other != system and other in vsac_caps:
+            return ('scheme',) + vsac_caps[other] + (other,)
+    return ('no', '', '')
+
+
 rows = []
 for s, v in e.items():
     cat, why = classify(s, v)
@@ -65,7 +84,8 @@ for s, v in e.items():
     rows.append(dict(category=cat, system=s, title=v['title'], version=version, version_source=src,
                      strengths=';'.join(v['strengths']), n_profiles=v['n_profiles'],
                      measure_valuesets=v['vsac_n'], cql_declared_in=', '.join(v['decl']),
-                     key_paths=' ; '.join(v['cc_strong_paths'] or v['sample_paths'])[:300], rationale=why))
+                     key_paths=' ; '.join(v['cc_strong_paths'] or v['sample_paths'])[:300], rationale=why,
+                     code_only=bool(v['code_only']), in_vsac='|'.join(in_vsac(s.split('|')[0]))))
 rows.sort(key=lambda r: (r['category'], r['system']))
 with open(os.path.join(BUILD, 'codesystem-availability.csv'), 'w', newline='', encoding='utf-8') as f:
     w = csv.DictWriter(f, fieldnames=list(rows[0]))

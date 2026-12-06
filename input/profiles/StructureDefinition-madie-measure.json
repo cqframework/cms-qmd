@@ -198,7 +198,7 @@
           {
             "code": "Extension",
             "profile": [
-              "http://ecqi.healthit.gov/fhir/uv/cqm/StructureDefinition/cms-scoring"
+              "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-scoring"
             ]
           }
         ]

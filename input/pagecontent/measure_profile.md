@@ -4,7 +4,7 @@
 
 
 ###  Measure Profiles
-[MADiE Measure](StructureDefinition-madie-measure.html) is derived from [FHIR Measure](https://hl7.org/fhir/R4/measure.html). Its purpose is to support general measure development in MADiE.
+[MADiE Measure](StructureDefinition-madie-measure.html) is derived from [FHIR Measure](https://hl7.org/fhir/R4/measure.html). Its purpose is to support general measure development in MADiE. Each population group carries the type and scoring of the measure using the QMIG [CQM Type](https://hl7.org/fhir/uv/cqm/StructureDefinition-cqm-type.html) and [CQM Scoring](https://hl7.org/fhir/uv/cqm/StructureDefinition-cqm-scoring.html) extensions.
 
 [CMS Publishable Measure](StructureDefinition-cms-publishable-measure.html) is derived from the MADiE Measure profile and defines requirements for CMS published program measures.  
 
@@ -60,9 +60,3 @@ CQL is carried into a measure package using FHIR Library resources, referenced f
 
 ### CMS Test Case Profile
 CMS test cases must conform to the [CMSTestCase](StructureDefinition-cms-test-case.html) profile.
-
-### Extensions
-[CMS Scoring](StructureDefinition-cms-scoring.html)
-
-### Terminology
-[CMS Measure Scoring value set](ValueSet-cms-measure-scoring.html)

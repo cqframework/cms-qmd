@@ -338,7 +338,7 @@
     </parameter>
     <parameter>
       <code value="path-binary"/>
-      <value value="input/example-cql"/>
+      <value value="input/cql"/>
     </parameter>
     <parameter>
       <code value="default-version"/>

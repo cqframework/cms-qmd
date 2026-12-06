@@ -16,7 +16,7 @@ For the purposes of this discussion, we will be focusing on the following 5 meas
 | CMS165: Controlling High Blood Pressure | [QICore](https://github.com/cqframework/dqm-content-qicore-2025/blob/master/input/cql/CMS165FHIRControllingHighBP.cql) | [USQualityCore](https://github.com/cqframework/dqm-content-cms-2025/blob/main/input/cql/CMS165FHIRControllingHighBP.cql) |
 {: .grid}
 
-Note that this list is not a complete listing of the measures, see the [input/cql](https://github.com/cqframework/cms-qmd/tree/main/input/cql) directory for all CQL source, and see the [Measures](https://build.fhir.org/ig/cqframework/dqm-content-cms-2025/measures.html) index in the CI build for a listing of all the specifications.
+Note that this list is not a complete listing of the measures, see the [input/cql](https://github.com/cqframework/dqm-content-cms-2026/tree/main/input/cql) directory for all CQL source, and see the [Measures](https://build.fhir.org/ig/cqframework/dqm-content-cms-2025/measures.html) index in the CI build for a listing of all the specifications.
 
 For an explicit listing of the changes in each measure, refer to the following draft PR: https://github.com/cqframework/dqm-content-cms-2025/pull/5/changes?diff=split
 

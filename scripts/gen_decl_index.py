@@ -7,7 +7,8 @@ BEGIN/END GENERATED DECLARATION INDEX markers in reference.md.
 Sources:
   * libraries published in an implementation guide are read from the FHIR package cache
     (~/.fhir/packages), so the guide's dependencies must have been loaded by a build first;
-  * the MADiE libraries are read from this guide's convenience copies in input/cql.
+  * the MADiE libraries are read from their development repository, dqm-content-cms-2026, at origin/main
+    (see scripts/upstream_cql.py), and linked by line to that repository on GitHub.
 
 Usage: python scripts/gen_decl_index.py [--packages <path to the FHIR package cache>]
 
@@ -19,8 +20,11 @@ declaration with neither, and any summary whose declaration no longer exists.
 When a library changes version, or a library is added, update LIBS (and PACKAGES) below and the
 Shared Library Index table on the page.
 """
-import argparse, base64, html, json, os, re
+import argparse, base64, html, json, os, re, sys
 from collections import defaultdict
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import upstream_cql
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 args = argparse.ArgumentParser(description=__doc__.splitlines()[0])
@@ -159,8 +163,6 @@ def parse(text):
 # ---------------------------------------------------------------------------------------------------
 
 PAGES = os.path.join(ROOT, 'input', 'pagecontent')
-LOCAL = os.path.join(ROOT, 'input', 'cql')
-GH_LOCAL = 'https://github.com/cqframework/cms-qmd/blob/main/input/cql/'
 
 PACKAGES = {
     'FHIRHelpers': 'hl7.fhir.uv.cql#2.0.0',
@@ -180,10 +182,6 @@ def from_package(lib):
     raise SystemExit(f'No CQL content in {path}')
 
 
-def from_file(path):
-    return lambda: open(path, encoding='utf-8').read()
-
-
 # library: (source loader, definition link base, link by line?)
 LIBS = {
     'FHIRHelpers': (lambda: from_package('FHIRHelpers'), '{{site.data.fhir.ver.cql}}/Library-FHIRHelpers.html', False),
@@ -193,9 +191,8 @@ LIBS = {
     'CumulativeMedicationDuration': (lambda: from_package('CumulativeMedicationDuration'), '{{site.data.fhir.ver.uscql}}/Library-CumulativeMedicationDuration.html', False),
     'USQualityCoreCommon': (lambda: from_package('USQualityCoreCommon'), 'https://fhir.org/guides/onc/us-quality-core/0.5.0/en/Library-USQualityCoreCommon.html', False),
 }
-for lib in ['CQMCommon', 'CQMConcepts', 'CQMElements', 'CQMInferences', 'ClaimCommon', 'ClaimElements',
-            'MedicationCommon', 'FHIRBuilders', 'SupplementalDataElements']:
-    LIBS[lib] = (from_file(os.path.join(LOCAL, lib + '.cql')), GH_LOCAL + lib + '.cql', True)
+for lib in upstream_cql.LIBRARIES:
+    LIBS[lib] = ((lambda l: lambda: upstream_cql.read(l))(lib), upstream_cql.GITHUB + lib + '.cql', True)
 
 # Pages scanned for usage, with their titles; migration and administrative pages are excluded
 EXCLUDE = {'refactored_index.md', 'reference.md', 'pattern_index.md', 'patterns.md', 'changes.md', 'index.md', 'license.md', 'change_control.md'}

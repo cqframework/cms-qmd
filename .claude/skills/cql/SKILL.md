@@ -16,7 +16,7 @@ repeatedly on classpath and model info resolution.
 1. Load the diagnostics tool. It is deferred, so fetch its schema first:
    `ToolSearch` with query `select:mcp__claude-vscode__getDiagnostics`.
 2. Call `mcp__claude-vscode__getDiagnostics` with the file's URI, e.g.
-   `file:///c:/Users/Bryn/Documents/Src/CQF/cms-qmd/input/cql/CQMElements.cql`.
+   `file:///c:/Users/Bryn/Documents/Src/CQF/cms-qmd/input/cql/ExampleProportionMeasure.cql`.
    Omit `uri` to get every file the editor currently has diagnostics for.
 3. Treat `Error` severity as blocking. Read `Warning`s too; they often flag real mistakes.
 4. Do not report a CQL change as done, or as compiling, until diagnostics for every file you touched
@@ -30,9 +30,16 @@ Notes:
   with the Edit tool to force re-analysis, then query again.
 - An empty list for a file the editor has not analysed does not mean it is clean. If a file is missing
   from the results, ask the user to open it.
-- A change to a library can break the libraries that include it. After editing a shared library
-  (`CQMConcepts`, `CQMElements`, `CQMCommon`, `FHIRBuilders`, ...), also check the libraries that
+- A change to a library can break the libraries that include it, so also check the libraries that
   include it, such as the matching `*Tests.cql` library.
+- The shared MADiE libraries (`CQMCommon`, `CQMConcepts`, `CQMElements`, `ClaimCommon`,
+  `MedicationCommon`, `FHIRBuilders`, ...) are not in this repo: they are developed in
+  `../dqm-content-cms-2026/input/cql`. Changes to them are made there.
+- Missing the `using USCore version '6.1.0-derived'` and `using FHIR version '4.0.1'` declarations
+  alongside `using USQualityCore` stops the FHIRHelpers implicit conversions from applying (errors like
+  `Equal (FHIR.EncounterStatus, System.String)`).
+- The first diagnostics query after creating or moving a file can come back empty or stale; query
+  again before trusting a clean result.
 
 ### Fallback
 

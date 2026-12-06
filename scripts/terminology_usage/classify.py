@@ -1,5 +1,5 @@
 """Combine the binding trace with usage evidence and classify each code system."""
-import json, csv, glob, os, re, base64, collections
+import json, csv, glob, os, re, sys, base64, collections
 
 BUILD = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'build')
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
@@ -36,11 +36,10 @@ for f in glob.glob(os.path.join(REPO, 'input/vocabulary/valueset/external/*.json
 # --- evidence: codesystem declarations in shared and local CQL ---
 decl = collections.defaultdict(set)
 CS_RE = re.compile(r"^codesystem \"[^\"]*\": '([^']*)'", re.M)
-for f in glob.glob(os.path.join(REPO, 'input/cql/*.cql')):
-    name = os.path.basename(f)[:-4]
-    if name.startswith('_') or name.startswith('Test'):
-        continue
-    for u in CS_RE.findall(open(f, encoding='utf-8').read()):
+sys.path.insert(0, os.path.join(REPO, 'scripts'))
+import upstream_cql  # the shared MADiE libraries, from dqm-content-cms-2026
+for name in upstream_cql.LIBRARIES:
+    for u in CS_RE.findall(upstream_cql.read(name)):
         decl[u].add(name)
 for p, lib in [('hl7.fhir.uv.cql#2.0.0', 'FHIRCommon'), ('hl7.fhir.us.cql#2.0.0', 'USCoreCommon'),
                ('hl7.fhir.us.cql#2.0.0', 'USCoreElements'), ('fhir.onc.us-quality-core#0.5.0', 'USQualityCoreCommon')]:

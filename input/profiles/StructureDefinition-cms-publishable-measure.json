@@ -17,7 +17,7 @@
       ]
     }
   ],
-  "description": "The MADiE Measure Profile supports development of measures within the tool.",
+  "description": "The CMS Publishable Measure profile extends the MADiE Measure profile with the requirements for measures published for CMS programs, including the CMS identifier MADiE assigns to them.",
   "jurisdiction": [
     {
       "coding": [
@@ -56,41 +56,34 @@
   "type": "Measure",
   "baseDefinition": "http://ecqi.healthit.gov/fhir/qmd/StructureDefinition/madie-measure",
   "derivation": "constraint",
-  "differential" : {
-    "element" : [{
-      "id" : "Measure",
-      "path" : "Measure",
-      "mustSupport" : false
-    },
-{
-  "id": "Measure.identifier:publisherIdentifier",
-  "path": "Measure.identifier",
-  "sliceName": "publisherIdentifier",
-  "short": "CMS identifier assigned to the measure",
-  "definition": "An identifier assigned by the MADiE tool when indicated as a CMS measure.",
-  "min": 1,
-  "max": "1",
-  "mustSupport": false
-},
-{
-  "id": "Measure.identifier:cmsIdentifier.system",
-  "path": "Measure.identifier.system",
-  "short": "CMS identifier namespace",
-  "definition": "The namespace used for CMS identifiers assigned in MADiE.",
-  "min": 1,
-  "max": "1",
-  "fixedUri": "https://madie.cms.gov/measure/cmsId",
-  "mustSupport": false
-},
-{
-  "id": "Measure.identifier:cmsIdentifier.value",
-  "path": "Measure.identifier.value",
-  "short": "CMS identifier assigned to the measure.",
-  "definition": "An identifier assigned by the MADiE tool when indicated as a CMS measure.",
-  "min": 1,
-  "max": "1",
-  "mustSupport": false
-}
- 	]
+  "differential": {
+    "element": [
+      {
+        "id": "Measure.identifier:publisherIdentifier",
+        "path": "Measure.identifier",
+        "sliceName": "publisherIdentifier",
+        "short": "CMS identifier assigned to the measure",
+        "definition": "An identifier assigned by the MADiE tool when indicated as a CMS measure.",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "Measure.identifier:publisherIdentifier.system",
+        "path": "Measure.identifier.system",
+        "short": "CMS identifier namespace",
+        "definition": "The namespace used for CMS identifiers assigned in MADiE.",
+        "min": 1,
+        "max": "1",
+        "fixedUri": "https://madie.cms.gov/measure/cmsId"
+      },
+      {
+        "id": "Measure.identifier:publisherIdentifier.value",
+        "path": "Measure.identifier.value",
+        "short": "CMS identifier assigned to the measure.",
+        "definition": "An identifier assigned by the MADiE tool when indicated as a CMS measure.",
+        "min": 1,
+        "max": "1"
+      }
+    ]
   }
 }

@@ -62,8 +62,6 @@ CQL is carried into a measure package using FHIR Library resources, referenced f
 CMS test cases must conform to the [CMSTestCase](StructureDefinition-cms-test-case.html) profile.
 
 ### Extensions
-[CMS Type](StructureDefinition-cms-type.html)
-
 [CMS Scoring](StructureDefinition-cms-scoring.html)
 
 ### Terminology

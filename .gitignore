@@ -34,3 +34,4 @@ Thumbs.db
 
 # Terminology usage analysis intermediate files
 /scripts/terminology_usage/build/
+__pycache__/

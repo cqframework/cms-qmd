@@ -166,7 +166,7 @@
           {
             "code": "canonical",
             "targetProfile": [
-              "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-computablelibrary"
+              "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-computablelibrary|2.0.0"
             ]
           }
         ],

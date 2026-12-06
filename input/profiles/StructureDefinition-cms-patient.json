@@ -1,0 +1,57 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "cms-patient",
+  "url": "http://ecqi.healthit.gov/fhir/qmd/StructureDefinition/cms-patient",
+  "name": "CMSPatient",
+  "title": "CMS Patient",
+  "status": "active",
+  "experimental": false,
+  "publisher": "CMS",
+  "contact": [
+    {
+      "telecom": [
+        {
+          "system": "url",
+          "value": "http://www.hl7.org/Special/committees/cqi/index.cfm"
+        }
+      ]
+    }
+  ],
+  "description": "The CMS Patient profile extends the US Quality Core Patient profile with the CMS Title 38 Veteran Status extension.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "US"
+        }
+      ]
+    }
+  ],
+  "fhirVersion": "4.0.1",
+  "kind": "resource",
+  "abstract": false,
+  "type": "Patient",
+  "baseDefinition": "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-patient",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "Patient.extension:title38VeteranStatus",
+        "path": "Patient.extension",
+        "sliceName": "title38VeteranStatus",
+        "short": "Title 38 Veteran status",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Extension",
+            "profile": [
+              "http://ecqi.healthit.gov/fhir/qmd/StructureDefinition/cms-title38VeteranStatus"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -54,8 +54,8 @@
     <resource>
       <reference><reference value="Patient/example-test-case-patient"/></reference>
       <name value="Example Test Case Patient"/>
-      <description value="The patient for the example CMS test case."/>
-      <exampleBoolean value="true"/>
+      <description value="The patient for the example CMS test case: a confirmed Veteran, conforming to the CMS Patient profile."/>
+      <exampleCanonical value="http://ecqi.healthit.gov/fhir/qmd/StructureDefinition/cms-patient"/>
     </resource>
     <resource>
       <reference><reference value="MeasureReport/example-cms-test-case"/></reference>

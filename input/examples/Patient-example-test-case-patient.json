@@ -1,6 +1,40 @@
 {
   "resourceType": "Patient",
   "id": "example-test-case-patient",
+  "meta": {
+    "profile": [
+      "http://ecqi.healthit.gov/fhir/qmd/StructureDefinition/cms-patient"
+    ]
+  },
+  "extension": [
+    {
+      "url": "http://ecqi.healthit.gov/fhir/qmd/StructureDefinition/cms-title38VeteranStatus",
+      "extension": [
+        {
+          "url": "indicator",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/us-title-38-veteran-status-codes",
+                "code": "confirmed",
+                "display": "Confirmed"
+              }
+            ]
+          }
+        },
+        {
+          "url": "recorded",
+          "valueDateTime": "2026-03-12T10:30:00-07:00"
+        }
+      ]
+    }
+  ],
+  "identifier": [
+    {
+      "system": "http://example.org/fhir/mrn",
+      "value": "TC-0001"
+    }
+  ],
   "name": [
     {
       "family": "Example",

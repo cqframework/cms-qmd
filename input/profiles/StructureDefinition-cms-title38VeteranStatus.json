@@ -1,0 +1,131 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "cms-title38VeteranStatus",
+  "url": "http://ecqi.healthit.gov/fhir/qmd/StructureDefinition/cms-title38VeteranStatus",
+  "name": "CMSTitle38VeteranStatus",
+  "title": "CMS Title 38 Veteran Status",
+  "status": "active",
+  "experimental": false,
+  "publisher": "CMS",
+  "contact": [
+    {
+      "telecom": [
+        {
+          "system": "url",
+          "value": "http://www.hl7.org/Special/committees/cqi/index.cfm"
+        }
+      ]
+    }
+  ],
+  "description": "Whether the patient's status as a Veteran, as defined in Title 38 of the United States Code, has been confirmed, and when that was recorded.",
+  "jurisdiction": [
+    {
+      "coding": [
+        {
+          "system": "urn:iso:std:iso:3166",
+          "code": "US"
+        }
+      ]
+    }
+  ],
+  "fhirVersion": "4.0.1",
+  "kind": "complex-type",
+  "abstract": false,
+  "context": [
+    {
+      "type": "element",
+      "expression": "Patient"
+    }
+  ],
+  "type": "Extension",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Extension",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "Extension",
+        "path": "Extension",
+        "short": "Title 38 Veteran status",
+        "definition": "Whether the patient's status as a Veteran, as defined in Title 38 of the United States Code, has been confirmed, and when that was recorded."
+      },
+      {
+        "id": "Extension.extension",
+        "path": "Extension.extension",
+        "min": 1
+      },
+      {
+        "id": "Extension.extension:indicator",
+        "path": "Extension.extension",
+        "sliceName": "indicator",
+        "short": "Whether Veteran status is confirmed",
+        "definition": "Whether the patient's Title 38 Veteran status is confirmed or not confirmed.",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "Extension.extension:indicator.extension",
+        "path": "Extension.extension.extension",
+        "max": "0"
+      },
+      {
+        "id": "Extension.extension:indicator.url",
+        "path": "Extension.extension.url",
+        "fixedUri": "indicator"
+      },
+      {
+        "id": "Extension.extension:indicator.value[x]",
+        "path": "Extension.extension.value[x]",
+        "min": 1,
+        "type": [
+          {
+            "code": "CodeableConcept"
+          }
+        ],
+        "binding": {
+          "strength": "required",
+          "description": "Codes that identify Title 38 Veteran status as confirmed or not confirmed.",
+          "valueSet": "http://terminology.hl7.org/ValueSet/us-title-38-veteran-status"
+        }
+      },
+      {
+        "id": "Extension.extension:recorded",
+        "path": "Extension.extension",
+        "sliceName": "recorded",
+        "short": "When the Veteran status was recorded",
+        "definition": "The date and time the patient's Title 38 Veteran status was recorded.",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "Extension.extension:recorded.extension",
+        "path": "Extension.extension.extension",
+        "max": "0"
+      },
+      {
+        "id": "Extension.extension:recorded.url",
+        "path": "Extension.extension.url",
+        "fixedUri": "recorded"
+      },
+      {
+        "id": "Extension.extension:recorded.value[x]",
+        "path": "Extension.extension.value[x]",
+        "min": 1,
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ]
+      },
+      {
+        "id": "Extension.url",
+        "path": "Extension.url",
+        "fixedUri": "http://ecqi.healthit.gov/fhir/qmd/StructureDefinition/cms-title38VeteranStatus"
+      },
+      {
+        "id": "Extension.value[x]",
+        "path": "Extension.value[x]",
+        "max": "0"
+      }
+    ]
+  }
+}

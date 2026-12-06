@@ -1,25 +1,32 @@
 {
   "resourceType": "Measure",
-  "id": "example-madie-measure",
+  "id": "ExampleCMSPublishableMeasure",
   "meta": {
     "profile": [
-      "http://ecqi.healthit.gov/fhir/qmd/StructureDefinition/madie-measure"
+      "http://ecqi.healthit.gov/fhir/qmd/StructureDefinition/cms-publishable-measure"
     ]
   },
-  "url": "http://ecqi.healthit.gov/fhir/qmd/Measure/ExampleMADiEMeasure",
+  "url": "http://ecqi.healthit.gov/fhir/qmd/Measure/ExampleCMSPublishableMeasure",
   "identifier": [
     {
       "system": "https://madie.cms.gov/measure/shortNameId",
-      "value": "EXM1001"
+      "value": "CMS9999FHIR"
+    },
+    {
+      "system": "https://madie.cms.gov/measure/cmsId",
+      "value": "9999FHIR"
+    },
+    {
+      "system": "https://madie.cms.gov/measure/cbeId",
+      "value": "9999"
     }
   ],
-  "version": "1.0.0",
-  "name": "ExampleMADiEMeasure",
-  "title": "Example MADiE Measure",
-  "status": "draft",
+  "name": "ExampleCMSPublishableMeasure",
+  "title": "Example CMS Publishable Measure",
+  "status": "active",
   "experimental": true,
   "publisher": "Example Measure Developer",
-  "description": "Example of a measure in development in MADiE: the percentage of adult patients with a finished encounter during the measurement period.",
+  "description": "Example of a measure published for a CMS program: the percentage of adult patients with a finished encounter during the measurement period.",
   "effectivePeriod": {
     "start": "2027-01-01",
     "end": "2027-12-31"
@@ -30,7 +37,7 @@
     }
   ],
   "library": [
-    "http://ecqi.healthit.gov/fhir/qmd/Library/ExampleProportionMeasure|1.0.0"
+    "http://ecqi.healthit.gov/fhir/qmd/Library/ExampleProportionMeasure"
   ],
   "group": [
     {

@@ -51,6 +51,18 @@
     <version value="0.5.0"/>
   </dependsOn>
   <definition>
+    <resource>
+      <reference><reference value="Patient/example-test-case-patient"/></reference>
+      <name value="Example Test Case Patient"/>
+      <description value="The patient for the example CMS test case."/>
+      <exampleBoolean value="true"/>
+    </resource>
+    <resource>
+      <reference><reference value="MeasureReport/example-cms-test-case"/></reference>
+      <name value="Example CMS Test Case"/>
+      <description value="An example test case for the example CMS publishable measure, with a patient expected in the numerator."/>
+      <exampleCanonical value="http://ecqi.healthit.gov/fhir/qmd/StructureDefinition/cms-test-case"/>
+    </resource>
     <page>
       <!--0: Table of Contents-->
       <nameUrl value="toc.html"/>

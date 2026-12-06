@@ -26,7 +26,7 @@
   ],
   "status": "complete",
   "type": "individual",
-  "measure": "http://ecqi.healthit.gov/fhir/qmd/Measure/ExampleCMSPublishableMeasure|1.0.0",
+  "measure": "http://ecqi.healthit.gov/fhir/qmd/Measure/ExampleCMSPublishableMeasure",
   "subject": {
     "reference": "Patient/example-test-case-patient"
   },

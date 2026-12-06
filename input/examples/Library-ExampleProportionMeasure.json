@@ -1,0 +1,23 @@
+{
+  "resourceType": "Library",
+  "id": "ExampleProportionMeasure",
+  "url": "http://ecqi.healthit.gov/fhir/qmd/Library/ExampleProportionMeasure",
+  "name": "ExampleProportionMeasure",
+  "title": "Example Proportion Measure Logic",
+  "status": "draft",
+  "experimental": true,
+  "type": {
+    "coding": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/library-type",
+        "code": "logic-library"
+      }
+    ]
+  },
+  "description": "Example logic library for the MADiE Measure and CMS Publishable Measure examples.",
+  "content": [
+    {
+      "id": "ig-loader-ExampleProportionMeasure.cql"
+    }
+  ]
+}

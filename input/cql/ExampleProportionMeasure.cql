@@ -1,0 +1,24 @@
+/*
+Example logic for the MADiE Measure and CMS Publishable Measure examples
+(input/examples). Illustrative only: it is not one of the guide's shared libraries.
+*/
+library ExampleProportionMeasure version '1.0.0'
+
+using USQualityCore version '0.5.0'
+
+include hl7.fhir.uv.cql.FHIRHelpers version '4.0.1'
+
+parameter "Measurement Period" Interval<DateTime>
+
+context Patient
+
+define "Initial Population":
+  AgeInYearsAt(date from end of "Measurement Period") >= 18
+
+define "Denominator":
+  "Initial Population"
+
+define "Numerator":
+  exists [USQualityCore.Encounter] E
+    where E.status = 'finished'
+      and E.period during "Measurement Period"

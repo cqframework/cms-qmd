@@ -1,0 +1,14 @@
+{
+  "resourceType": "Patient",
+  "id": "example-test-case-patient",
+  "name": [
+    {
+      "family": "Example",
+      "given": [
+        "Test"
+      ]
+    }
+  ],
+  "gender": "female",
+  "birthDate": "1980-04-15"
+}

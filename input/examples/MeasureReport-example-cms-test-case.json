@@ -1,0 +1,77 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "example-cms-test-case",
+  "meta": {
+    "profile": [
+      "http://ecqi.healthit.gov/fhir/qmd/StructureDefinition/cms-test-case"
+    ]
+  },
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-testCaseDescription",
+      "valueMarkdown": "Adult patient with a finished encounter during the measurement period; expected in the numerator."
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "identifier": [
+    {
+      "system": "urn:ietf:rfc:3986",
+      "value": "urn:uuid:6f1d2c3a-8b4e-4c5d-9a7f-2e3b4c5d6e7f"
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "http://ecqi.healthit.gov/fhir/qmd/Measure/ExampleCMSPublishableMeasure|1.0.0",
+  "subject": {
+    "reference": "Patient/example-test-case-patient"
+  },
+  "period": {
+    "start": "2027-01-01",
+    "end": "2027-12-31"
+  },
+  "group": [
+    {
+      "id": "group-1",
+      "population": [
+        {
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator"
+              }
+            ]
+          },
+          "count": 1
+        }
+      ]
+    }
+  ]
+}

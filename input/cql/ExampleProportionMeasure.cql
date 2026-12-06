@@ -2,9 +2,11 @@
 Example logic for the MADiE Measure and CMS Publishable Measure examples
 (input/examples). Illustrative only: it is not one of the guide's shared libraries.
 */
-library ExampleProportionMeasure version '1.0.0'
+library ExampleProportionMeasure
 
 using USQualityCore version '0.5.0'
+using USCore version '6.1.0-derived'
+using FHIR version '4.0.1'
 
 include hl7.fhir.uv.cql.FHIRHelpers version '4.0.1'
 

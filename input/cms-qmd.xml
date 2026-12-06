@@ -53,6 +53,11 @@
   </dependsOn>
   <definition>
     <resource>
+      <reference><reference value="Parameters/manifest"/></reference>
+      <name value="Manifest"/>
+      <description value="Pins the canonical references CMS Patient inherits unversioned from US Quality Core Patient to US Core 6.1.0, since US Quality Core 0.5.0 also brings in US Core 7.0.0 through its dependency on hl7.fhir.us.cql#2.0.0-ballot. The IG Publisher uses it as the expansion parameters for this guide (pin-manifest)."/>
+    </resource>
+    <resource>
       <reference><reference value="Patient/example-test-case-patient"/></reference>
       <name value="Example Test Case Patient"/>
       <description value="The patient for the example CMS test case: a confirmed Veteran, conforming to the CMS Patient profile."/>
@@ -344,6 +349,11 @@
     <parameter>
       <code value="default-version"/>
       <value value="true"/>
+    </parameter>
+    <!-- Resolve the canonicals CMS Patient inherits unversioned from US Quality Core Patient to the versions this guide uses; US Quality Core 0.5.0 also brings in US Core 7.0.0 through hl7.fhir.us.cql#2.0.0-ballot -->
+    <parameter>
+      <code value="pin-manifest"/>
+      <value value="manifest"/>
     </parameter>
   </definition>
 </ImplementationGuide>

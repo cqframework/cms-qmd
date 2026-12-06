@@ -13,6 +13,12 @@ This guide depends on the following packages.
 
 {% include dependency-table.xhtml %}
 
+## Expansion Parameters
+
+US Quality Core 0.5.0 brings in US Core 7.0.0 alongside 6.1.0, through its dependency on the US CQL 2.0.0 ballot. The [manifest](Parameters-manifest.html) resolves the US Core references that the CMS Patient profile inherits without a version to US Core 6.1.0.
+
+{% include expansion-params.xhtml %}
+
 ## Cross Version Analysis
 
 {% include cross-version-analysis.xhtml %}

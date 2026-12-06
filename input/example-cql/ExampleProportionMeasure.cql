@@ -1,6 +1,8 @@
 /*
 Example logic for the MADiE Measure and CMS Publishable Measure examples
-(input/examples). Illustrative only: it is not one of the guide's shared libraries.
+(input/examples). Illustrative only: it is not one of the guide's shared libraries,
+which is why it is kept apart from input/cql. The IG loads it into the Library through
+the path-binary parameter.
 */
 library ExampleProportionMeasure
 

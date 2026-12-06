@@ -337,6 +337,10 @@
       <value value="input/ignoreWarnings.txt"/>
     </parameter>
     <parameter>
+      <code value="path-binary"/>
+      <value value="input/example-cql"/>
+    </parameter>
+    <parameter>
       <code value="default-version"/>
       <value value="true"/>
     </parameter>

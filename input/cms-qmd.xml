@@ -18,8 +18,9 @@
   <description value="A FHIR Implementation Guide for CMS Quality Measure Development processes."/>
   <jurisdiction>
     <coding>
-      <system value="http://unstats.un.org/unsd/methods/m49/m49.htm"/>
-      <code value="001"/>
+      <system value="urn:iso:std:iso:3166"/>
+      <code value="US"/>
+      <display value="United States of America"/>
     </coding>
   </jurisdiction>
   <packageId value="cms.fhir.qmd"/>

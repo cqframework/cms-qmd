@@ -18,16 +18,6 @@
     }
   ],
   "description": "The CMS Patient profile extends the US Quality Core Patient profile with the CMS Title 38 Veteran Status extension.",
-  "jurisdiction": [
-    {
-      "coding": [
-        {
-          "system": "urn:iso:std:iso:3166",
-          "code": "US"
-        }
-      ]
-    }
-  ],
   "fhirVersion": "4.0.1",
   "kind": "resource",
   "abstract": false,

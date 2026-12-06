@@ -1,1 +1,11 @@
 == Suppressed Messages ==
+
+# US Quality Core 0.5.0, which this guide documents measure authoring against, is built on US Core 6.1.0, so the guide depends on that version deliberately
+The ImplementationGuide uses package hl7.fhir.us.core#6.1.0 released on 2023-06-30, but the most recent appropriate version is 9.0.0. This reference is getting old and the more recent version should be considered
+
+# The MADiE identifier systems are namespaces assigned by MADiE, which publishes no NamingSystem or other definition for them; the MADiE Measure and CMS Publishable Measure profiles fix these values
+No definition could be found for URL value 'https://madie.cms.gov/measure/shortNameId'
+No definition could be found for URL value 'https://madie.cms.gov/measure/cmsId'
+
+# The translator defines Patient for the Patient context, typed as the US Quality Core Patient profile; every library written against the US Quality Core model raises this, and measures do not use the Patient definition as a result
+%Result type US Quality Core Patient of definition Patient is not supported; implementations may not be able to use the result of this expression

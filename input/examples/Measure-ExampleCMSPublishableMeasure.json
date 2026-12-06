@@ -25,7 +25,6 @@
   "title": "Example CMS Publishable Measure",
   "status": "active",
   "experimental": true,
-  "publisher": "Example Measure Developer",
   "description": "Example of a measure published for a CMS program: the percentage of adult patients with a finished encounter during the measurement period.",
   "effectivePeriod": {
     "start": "2027-01-01",

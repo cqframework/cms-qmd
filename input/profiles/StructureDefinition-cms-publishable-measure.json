@@ -6,17 +6,6 @@
   "title": "CMS Publishable Measure",
   "status": "active",
   "experimental": false,
-  "publisher": "CMS",
-  "contact": [
-    {
-      "telecom": [
-        {
-          "system": "url",
-          "value": "http://www.hl7.org/Special/committees/cqi/index.cfm"
-        }
-      ]
-    }
-  ],
   "description": "The CMS Publishable Measure profile extends the MADiE Measure profile with the requirements for measures published for CMS programs, including the CMS identifier MADiE assigns to them.",
   "fhirVersion": "4.0.1",
   "mapping": [

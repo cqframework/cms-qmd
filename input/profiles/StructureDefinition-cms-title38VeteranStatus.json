@@ -6,17 +6,6 @@
   "title": "CMS Title 38 Veteran Status",
   "status": "active",
   "experimental": false,
-  "publisher": "CMS",
-  "contact": [
-    {
-      "telecom": [
-        {
-          "system": "url",
-          "value": "http://www.hl7.org/Special/committees/cqi/index.cfm"
-        }
-      ]
-    }
-  ],
   "description": "Whether the patient's status as a Veteran, as defined in Title 38 of the United States Code, has been confirmed, and when that was recorded.",
   "fhirVersion": "4.0.1",
   "kind": "complex-type",

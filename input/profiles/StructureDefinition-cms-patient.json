@@ -6,17 +6,6 @@
   "title": "CMS Patient",
   "status": "active",
   "experimental": false,
-  "publisher": "CMS",
-  "contact": [
-    {
-      "telecom": [
-        {
-          "system": "url",
-          "value": "http://www.hl7.org/Special/committees/cqi/index.cfm"
-        }
-      ]
-    }
-  ],
   "description": "The CMS Patient profile extends the US Quality Core Patient profile with the CMS Title 38 Veteran Status extension.",
   "fhirVersion": "4.0.1",
   "kind": "resource",

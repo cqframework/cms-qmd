@@ -2,8 +2,12 @@
   "http://unstats.un.org/unsd/methods/m49/m49.htm" : null,
   "urn:ietf:bcp:13|null" : null,
   "https://madie.cms.gov/measure/nqfId" : null,
+  "http://hl7.org/fhir/uv/cql/Library/FHIRHelpers|4.0.1" : null,
   "http://hl7.org/fhir/fhir-types|null" : null,
   "http://unstats.un.org/unsd/methods/m49/m49.htm|null" : null,
   "https://madie.cms.gov/measure/shortName" : null,
+  "http://hl7.org/fhir/us/cql/Library/USCore-ModelInfo|6.1.0-derived" : null,
+  "http://hl7.org/fhir/uv/cql/Library/FHIR-ModelInfo|4.0.1" : null,
+  "http://fhir.org/guides/onc/us-quality-core/Library/USQualityCore-ModelInfo|0.5.0" : null,
   "https://madie.cms.gov/measure/cmsId" : null
 }

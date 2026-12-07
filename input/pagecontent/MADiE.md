@@ -36,6 +36,12 @@ Table 4-1 MADiE Field Mapping provides a crosswalk between MADiE measure authori
   </thead>
   <tbody>
     <tr>
+      <td>Authoritative Source</td>
+      <td>Optional</td>
+      <td>Identifies the official authoritative source for the measure definition.</td>
+      <td><code>Measure.authoritativeSource</code></td>
+    </tr>
+    <tr>
       <td>Clinical Recommendation</td>
       <td>Optional</td>
       <td>Summarizes the clinical guidelines or recommendations supporting the measure.</td>
@@ -112,6 +118,12 @@ Table 4-1 MADiE Field Mapping provides a crosswalk between MADiE measure authori
       <td>Optional</td>
       <td>Specifies the intended reporting venue for the measure.</td>
       <td><code>Measure.useContext</code></td>
+    </tr>
+    <tr>
+      <td>Limitations</td>
+      <td>Optional</td>
+      <td>Describes limitations that may affect the interpretation or comparison of measure results, including potential selection biases and confounding factors.</td>
+      <td><code>Measure.limitations</code></td>
     </tr>
     <tr>
       <td>Measure CQL Library Name</td>
@@ -268,6 +280,12 @@ Table 4-1 MADiE Field Mapping provides a crosswalk between MADiE measure authori
       <td>Optional</td>
       <td>Describes supplemental data elements.</td>
       <td><code>Measure.supplementalDataGuidance</code></td>
+    </tr>
+    <tr>
+      <td>Trending Issues</td>
+      <td>Optional</td>
+      <td>Describes issues that may affect the interpretation of measure results over time, including changes in geographic coverage, data quality, coding standards, or classification systems.</td>
+      <td><code>Measure.trendingIssues</code></td>
     </tr>
     <tr>
       <td>Version</td>

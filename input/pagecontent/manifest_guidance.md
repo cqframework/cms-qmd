@@ -10,7 +10,7 @@ A manifest is a Library with type `asset-collection` that lists a set of measure
 artifact they depend on. To test or evaluate the measures, a system expands their value sets with the code system
 and value set versions the manifest pins. During testing, the manifest is the "final draft" manifest described in
 the [testing](https://hl7.org/fhir/uv/cqm/en/measure-conformance.html#testing) section of the QM IG. The
-[testing manifests](https://build.fhir.org/ig/cqframework/dqm-content-cms-2027/manifest-guidance.html) of the
+[testing manifests](https://build.fhir.org/ig/cqframework/dqm-content-cms-2027/terminology.html#manifest) of the
 2027 dQM content IG follow this guidance.
 
 A manifest has these parts:
@@ -76,8 +76,5 @@ GET https://cts.nlm.nih.gov/fhir/ValueSet/[oid]/$expand
   Tests run against an expansion cut off this way can fail for data that is correct.
 
 VSAC content is licensed, so complete expansions can't be published in an implementation guide or a public
-repository. Retrieve them with the user's own API key where they are used, for example into a folder that git
-ignores. The 2027 dQM content IG's
-[fetch_vsac_expansions.py](https://github.com/cqframework/dqm-content-cms-2027/blob/main/scripts/fetch_vsac_expansions.py)
-does this for its testing manifests.
+repository. Retrieve them with your own API key where they are used.
 

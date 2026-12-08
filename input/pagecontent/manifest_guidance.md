@@ -2,12 +2,12 @@
 
 {: #CMS-Manifest-Guidance}
 
-CMS dQMs use manifest capabilities to define terminology packages for a given cycle. CMS follows guidance in the manifest section of the [QM IG](https://hl7.org/fhir/uv/cqm/measure-conformance.html#manifest). Manifests used for CMS development SHALL conform to the [CRMI Manifest Library](https://hl7.org/fhir/uv/crmi/STU1/StructureDefinition-crmi-manifestlibrary.html) profile. 
+CMS dQMs use manifest capabilities to define terminology packages for the measure specifications developed during each annual update. CMS follows guidance in the manifest section of the [QM IG](https://hl7.org/fhir/uv/cqm/measure-conformance.html#manifest). Manifests used for CMS development SHALL conform to the [CRMI Manifest Library](https://hl7.org/fhir/uv/crmi/STU1/StructureDefinition-crmi-manifestlibrary.html) profile. 
 
 ### CMS Manifest Creation
 
 A manifest is a Library with type `asset-collection` that lists a set of measures and pins the version of every
-artifact they depend on. To test or evaluate the measures, a system expands their value sets with the code system
+artifact they depend on. To test or evaluate the measures, a system uses expansions of their value sets with the code system
 and value set versions the manifest pins. During testing, the manifest is the "final draft" manifest described in
 the [testing](https://hl7.org/fhir/uv/cqm/en/measure-conformance.html#testing) section of the QM IG. The
 [testing manifests](https://build.fhir.org/ig/cqframework/dqm-content-cms-2027/terminology.html#manifest) of the
@@ -49,9 +49,25 @@ A manifest has these parts:
 
 The Value Set Authority Center (VSAC) expands value sets through its FHIR API, at `https://cts.nlm.nih.gov/fhir`.
 The API requires a UMLS license and a VSAC API key, sent as HTTP basic authentication with the user name `apikey`
-and the key as the password. VSAC doesn't take a manifest library as an expansion parameter. Its `manifest`
-parameter names an expansion profile hosted at VSAC, such as an annual update, not a FHIR manifest. Instead,
-expand each value set the manifest pins, passing the manifest's versions as parameters:
+and the key as the password. How to request an expansion depends on whether VSAC has the manifest.
+
+#### When VSAC has the manifest
+
+VSAC's `$expand` takes a `manifest` parameter, which works only for a manifest VSAC has. Pass the manifest's URL,
+and VSAC expands the value set with the code system and value set versions the manifest pins:
+
+```
+GET https://cts.nlm.nih.gov/fhir/ValueSet/[oid]/$expand
+    ?manifest=[manifest url]
+    &count=1000&offset=[offset]
+```
+
+Page through the results with `count` and `offset` as described below.
+
+#### When VSAC doesn't have the manifest
+
+VSAC can't take a manifest it doesn't have as a parameter. Instead, expand each value set the manifest pins, passing
+the manifest's versions as parameters:
 
 ```
 GET https://cts.nlm.nih.gov/fhir/ValueSet/[oid]/$expand

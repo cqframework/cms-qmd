@@ -8,7 +8,7 @@ CMS dQMs use manifest capabilities to define terminology packages for the measur
 
 A manifest is a Library with type `asset-collection` that lists a set of measures and pins the version of every
 artifact they depend on. To test or evaluate the measures, a system uses expansions of their value sets with the code system
-and value set versions the manifest pins. During testing, the manifest is the "final draft" manifest described in
+and value set versions the manifest pins. During testing, the manifest is a [draft manifest](#draft-manifests), as described in
 the [testing](https://hl7.org/fhir/uv/cqm/en/measure-conformance.html#testing) section of the QM IG. The
 [testing manifests](https://build.fhir.org/ig/cqframework/dqm-content-cms-2027/terminology.html#manifest) of the
 2027 dQM content IG follow this guidance.

@@ -41,9 +41,25 @@ A manifest has these parts:
   [cqf-expansionParameters](https://hl7.org/fhir/extensions/StructureDefinition-cqf-expansionParameters.html)
   extension references, gives the versions to expand with:
   * a `system-version` for each code system the value sets use, as `url|version`;
-  * a `default-valueset-version` for each value set, as `url|version`.
+  * a `default-valueset-version` for each value set, as `url|version`;
+  * `activeOnly`, whether expansions include only active codes;
+  * `includeDraft`, whether draft value set versions are used.
 
   A value set that VSAC doesn't have can't be pinned, so its `depends-on` entry has no version.
+
+#### Draft Manifests
+
+While measures are developed and tested, a manifest can be a draft manifest, which pins each value set at the latest
+version available. Set `includeDraft` to `true`. Then a value set that has a draft in VSAC is pinned at the draft,
+whose version in VSAC is `draft` (`url|draft`), and the latest released version is used for the rest. A value set
+that exists in VSAC only as a draft is pinned at `draft` too. To find each value set's latest available version,
+expand it with `includeDraft=true` and no version, and read the version of the result.
+
+VSAC doesn't return a draft's definition from a read or a search, only its expansion. So a grouping value set's
+members, which the manifest records, come from its latest released definition.
+
+A draft version changes until it is released, so a draft manifest doesn't fix the expansions the way a manifest of
+released versions does. Before a manifest is final, release the drafts or pin the released versions.
 
 ### NLM Manifest Guidance
 
@@ -72,6 +88,7 @@ the manifest's versions as parameters:
 ```
 GET https://cts.nlm.nih.gov/fhir/ValueSet/[oid]/$expand
     ?valueSetVersion=[version]
+    &activeOnly=[true or false]
     &system-version=[code system url]|[version]
     &canonicalVersion=[member value set url]|[version]
     &count=1000&offset=[offset]
@@ -87,6 +104,17 @@ GET https://cts.nlm.nih.gov/fhir/ValueSet/[oid]/$expand
   value set. VSAC returns HTTP 400 for `default-valueset-version`, so the versions go in `canonicalVersion`.
   Without them, VSAC expands the members at their latest versions, whatever the manifest pins. Passing only the
   members' versions, not every value set version in the manifest, keeps the request short.
+* **`activeOnly`:** the manifest's `activeOnly` parameter. VSAC's default is `true`.
+* **Drafts (`includeDraft`):** VSAC expands a draft with `valueSetVersion=draft`. It doesn't accept `includeDraft`
+  together with `valueSetVersion` (HTTP 400), and it doesn't accept a draft as a `canonicalVersion` (HTTP 400). So
+  when a grouping value set has a member the manifest pins at `draft`:
+  * leave out `valueSetVersion`, and the `canonicalVersion` of each member pinned at `draft`;
+  * pass `includeDraft=true`, and the `canonicalVersion` of the other members.
+
+  VSAC then expands the grouping value set's latest version, with its members' drafts. Check that the version VSAC
+  expands is the one the manifest pins. Without `includeDraft`, VSAC uses only released versions, so a member's
+  draft is never used. When neither the value set nor its members are pinned at `draft`, `includeDraft` makes no
+  difference to a request with `valueSetVersion`, and can be left out.
 * **`count` and `offset`:** VSAC returns at most 1000 codes per request. Request pages from offset 0 until the
   codes received reach the expansion's `total`, and combine them. A single page holds only the first 1000 codes.
   Tests run against an expansion cut off this way can fail for data that is correct.

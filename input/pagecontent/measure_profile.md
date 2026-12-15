@@ -8,6 +8,12 @@
 
 [CMS Publishable Measure](StructureDefinition-cms-publishable-measure.html) is derived from the MADiE Measure profile and defines requirements for CMS published program measures.  
 
+### CMS Test Case Profile
+CMS test cases must conform to the [CMSTestCase](StructureDefinition-cms-test-case.html) profile.
+
+### CMS Patient Profile
+[CMS Patient](StructureDefinition-cms-patient.html) is derived from the [US Quality Core Patient](https://fhir.org/guides/onc/us-quality-core/0.5.0/en/StructureDefinition-us-quality-core-patient.html) profile and adds the [CMS Title 38 Veteran Status](StructureDefinition-cms-title38VeteranStatus.html) extension (0..1). The extension records whether the patient's status as a Veteran, as defined in Title 38 of the United States Code, is confirmed (`indicator`, bound to the HL7 [US Title 38 Veteran Status](https://terminology.hl7.org/ValueSet-us-title-38-veteran-status.html) value set), and when that was recorded (`recorded`).
+
 ### Quality Measure IG Conformance
 While the CMS measure profile is derived from FHIR Measure, CMS measures must also conform to profiles and guidance in the HL7 [Quality Measure Implementation Guide (QMIG)](https://hl7.org/fhir/uv/cqm/index.html). The [Using CQL](https://build.fhir.org/ig/HL7/fhir-cqm/en/using-cql.html) topic of that guide defines conformance requirements for the CQL a measure depends on. The requirements governing how that CQL is organized and referenced are summarized below; requirements governing how it is written are covered in the [CMS FHIR-based CQL Style Guide](measure_guidance.html), and query patterns in the [Patterns](patterns.html) topic.
 
@@ -58,8 +64,4 @@ As a best practice, terminology versions are specified externally using a versio
 
 CQL is carried into a measure package using FHIR Library resources, referenced from the Measure through its `library` element, with the CQL itself in the Library's `content` element. Translated ELM may be included alongside the CQL; see [Library Resources](https://build.fhir.org/ig/HL7/fhir-cqm/en/using-cql.html#library-resources) and [Translation to ELM](https://build.fhir.org/ig/HL7/fhir-cqm/en/using-cql.html#translation-to-elm).
 
-### CMS Test Case Profile
-CMS test cases must conform to the [CMSTestCase](StructureDefinition-cms-test-case.html) profile.
 
-### CMS Patient Profile
-[CMS Patient](StructureDefinition-cms-patient.html) is derived from the [US Quality Core Patient](https://fhir.org/guides/onc/us-quality-core/0.5.0/en/StructureDefinition-us-quality-core-patient.html) profile and adds the [CMS Title 38 Veteran Status](StructureDefinition-cms-title38VeteranStatus.html) extension (0..1). The extension records whether the patient's status as a Veteran, as defined in Title 38 of the United States Code, is confirmed (`indicator`, bound to the HL7 [US Title 38 Veteran Status](https://terminology.hl7.org/ValueSet-us-title-38-veteran-status.html) value set), and when that was recorded (`recorded`).

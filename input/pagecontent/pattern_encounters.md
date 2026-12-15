@@ -120,12 +120,13 @@ define "Encounters With Diabetes":
     where CompletedEncounter.reasonCode in "Diabetes Diagnosis Codes"
       or exists (
         [USQualityCore.ConditionEncounterDiagnosis: "Diabetes Diagnosis Codes"] DiabetesCondition
-          where DiabetesCondition.isReasonForVisit(CompletedEncounter)
-            or DiabetesCondition.encounter.references(CompletedEncounter)
+          where (DiabetesCondition.isReasonForVisit(CompletedEncounter) or DiabetesCondition.encounter.references(CompletedEncounter))
+            and DiabetesCondition.isVerified()
       )
       or exists (
         [USQualityCore.ConditionProblemsHealthConcerns: "Diabetes Diagnosis Codes"] DiabetesCondition
           where DiabetesCondition.prevalencePeriod() overlaps CompletedEncounter.period
+            and DiabetesCondition.isVerified()
       )
 ```
 
@@ -140,7 +141,9 @@ Some considerations for evidence of diagnosis during an encounter:
 3. **verification** - Whether and how stringently to test the verification status of the condition
 4. **onset vs asserted vs recorded** - Whether and how to determine the _starting point_ for consideration
 
-In addition, if the measure has access to claim information, consider searching for claim diagnoses as described in the [Billing-related Elements: Evidence of Diagnosis during an Encounter](pattern_billingrelated.html#evidence-of-diagnosis-during-an-encounter) pattern.
+As discussed in condition patterns, encounter diagnoses are less likely to have additional information such as onset, status, and verification. However, the USQualityCore profiles do not guarantee that such information will _not_ be present, so if a system does provide `verificationStatus`, that is a modifier element and logic should consider what it would mean. Adding `isVerified()` to the EncounterDiagnosis criteria would address that, and is safe to do because `isVerified()` is written such that it only tests the verification status if it is present. The `clinicalStatus` element is also a modifier, but the association of en EncounterDiagnosis with an encounter implies that it is active, and for ConditionProblemsHealthConcerns, the `prevalencePeriod()` function takes clinicalStatus into account.
+
+If the measure has access to claim information, consider searching for claim diagnoses as described in the [Billing-related Elements: Evidence of Diagnosis during an Encounter](pattern_billingrelated.html#evidence-of-diagnosis-during-an-encounter) pattern.
 
 > KNOWN ISSUE: The example above uses `prevalencePeriod()` from CQMConcepts 0.4.000, rather than `prevalenceInterval()` from FHIRCommon 2.0.0, because of a known issue with the `prevalenceInterval` function for Condition. See [Prevalence Interval Issue](knownissues.html#prevalence-interval-issue).
 

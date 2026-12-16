@@ -307,3 +307,19 @@ Instead, use the period appropriate to the measure intent: `CQMConcepts.prevalen
 where AllergyIntolerance.prevalencePeriod() overlaps after day of ModerateOrSevereLVSDHFOutpatientEncounter.period
   and AllergyIntolerance.isVerified()
 ```
+
+### No Known Allergies Not Asked Expression is incorrect in USCoreElements
+
+The `No Known Allergies (Not Asked)` expression in USCoreElements incorrectly uses the same code as the (Confirmed) expression. This has been submitted as a technical correction to US CQL:
+
+https://jira.hl7.org/browse/FHIR-60235
+
+At this time no measures make use of this expression.
+
+### PolicyNumber Fluent Function in USCoreElements may be incorrect?
+
+The `USCoreElements.policyNumber()` function accesses a slice of the Coverage identifier element where the type is "Subscriber Number", but the profile of Coverage in CarinBB doesn't match that. There is an open tracker on US CQL Common to address this:
+
+https://jira.hl7.org/browse/FHIR-60237
+
+At this time, no measures make use of this fluent function.

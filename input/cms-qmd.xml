@@ -58,6 +58,21 @@
       <description value="Pins the canonical references CMS Patient inherits unversioned from US Quality Core Patient to US Core 6.1.0, since US Quality Core 0.5.0 also brings in US Core 7.0.0 through its dependency on hl7.fhir.us.cql#2.0.0-ballot. The IG Publisher uses it as the expansion parameters for this guide (pin-manifest)."/>
     </resource>
     <resource>
+      <reference><reference value="Parameters/cmsqmd-modelinfo-settings"/></reference>
+      <name value="CMSQMD Model Info Settings"/>
+      <description value="Model info settings for the CMSQMD model: its name, version, url and patient class, and the profiles left out of it. The Measure and test case profiles describe measure development artifacts rather than patient data, so they are not included, and the model does not require CQMeasures."/>
+    </resource>
+    <resource>
+      <reference><reference value="Library/CMSQMD-ModelInfo"/></reference>
+      <name value="CMS QMD Model Information"/>
+      <description value="CQL model information for this guide, generated from its StructureDefinitions with the CMSQMD model info settings."/>
+    </resource>
+    <resource>
+      <reference><reference value="Library/CMSQMDCommon"/></reference>
+      <name value="CMS QMD Common"/>
+      <description value="Fluent functions for the extensions this guide defines, generated with the CMSQMD model."/>
+    </resource>
+    <resource>
       <reference><reference value="Patient/example-test-case-patient"/></reference>
       <name value="Example Test Case Patient"/>
       <description value="The patient for the example CMS test case: a confirmed Veteran, conforming to the CMS Patient profile."/>

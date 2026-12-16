@@ -1,0 +1,25 @@
+{
+  "resourceType": "Patient",
+  "id": "72465f2d-8553-4d5a-86f0-d5cd93f5fd1e",
+  "meta": {
+    "profile": [
+      "http://ecqi.healthit.gov/fhir/qmd/StructureDefinition/cms-patient"
+    ]
+  },
+  "identifier": [
+    {
+      "system": "http://madie.cms.gov/fhir/NamingSystem/patient-identifiers",
+      "value": "03-No-Extension"
+    }
+  ],
+  "name": [
+    {
+      "family": "CMSQMDCommonTests",
+      "given": [
+        "03-No-Extension"
+      ]
+    }
+  ],
+  "gender": "female",
+  "birthDate": "1990-01-20"
+}

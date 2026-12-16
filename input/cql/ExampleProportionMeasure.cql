@@ -6,11 +6,13 @@ Library through the path-binary parameter.
 */
 library ExampleProportionMeasure
 
+using CMSQMD version '0.8.0-cibuild'
 using USQualityCore version '0.5.0'
 using USCore version '6.1.0-derived'
 using FHIR version '4.0.1'
 
 include hl7.fhir.uv.cql.FHIRHelpers version '4.0.1'
+include CMSQMDCommon version '0.8.0-cibuild'
 
 parameter "Measurement Period" Interval<DateTime>
 
@@ -26,3 +28,10 @@ define "Numerator":
   exists [USQualityCore.Encounter] E
     where E.status = 'finished'
       and E.period during "Measurement Period"
+
+/*
+@description: Supplemental data element: whether the patient's status as a Veteran, as defined in
+Title 38 of the United States Code, is confirmed, from the CMS Title 38 Veteran Status extension
+*/
+define "SDE Title 38 Veteran Status":
+  Patient.cmsTitle38VeteranStatus().indicator

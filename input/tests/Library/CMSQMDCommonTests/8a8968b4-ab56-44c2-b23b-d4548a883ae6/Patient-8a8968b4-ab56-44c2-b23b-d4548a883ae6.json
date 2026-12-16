@@ -1,0 +1,31 @@
+{
+  "resourceType": "Patient",
+  "id": "8a8968b4-ab56-44c2-b23b-d4548a883ae6",
+  "meta": {
+    "profile": [
+      "http://ecqi.healthit.gov/fhir/qmd/StructureDefinition/cms-patient"
+    ]
+  },
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-birthsex",
+      "valueCode": "M"
+    }
+  ],
+  "identifier": [
+    {
+      "system": "http://madie.cms.gov/fhir/NamingSystem/patient-identifiers",
+      "value": "04-Other-Extension"
+    }
+  ],
+  "name": [
+    {
+      "family": "CMSQMDCommonTests",
+      "given": [
+        "04-Other-Extension"
+      ]
+    }
+  ],
+  "gender": "male",
+  "birthDate": "1968-06-30"
+}

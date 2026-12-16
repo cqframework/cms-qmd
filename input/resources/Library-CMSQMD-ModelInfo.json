@@ -1,0 +1,32 @@
+{
+  "resourceType": "Library",
+  "id": "CMSQMD-ModelInfo",
+  "url": "http://ecqi.healthit.gov/fhir/qmd/Library/CMSQMD-ModelInfo",
+  "version": "0.8.0-cibuild",
+  "name": "CMSQMD",
+  "title": "CMS QMD Model Information",
+  "status": "draft",
+  "experimental": false,
+  "type": {
+    "coding": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/library-type",
+        "code": "model-definition"
+      }
+    ]
+  },
+  "description": "CQL model information for the CMS FHIR Quality Measure Development IG, generated from its StructureDefinitions with the CMSQMD model info settings. The model has the CMS Patient profile; the Measure and test case profiles are not included.",
+  "topic": [
+    {
+      "text": "FHIR"
+    },
+    {
+      "text": "CQL"
+    }
+  ],
+  "content": [
+    {
+      "id": "ig-loader-cmsqmd-modelinfo-0.8.0-cibuild.xml"
+    }
+  ]
+}

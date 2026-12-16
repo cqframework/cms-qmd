@@ -1,0 +1,32 @@
+{
+  "resourceType": "Library",
+  "id": "CMSQMDCommon",
+  "url": "http://ecqi.healthit.gov/fhir/qmd/Library/CMSQMDCommon",
+  "version": "0.8.0-cibuild",
+  "name": "CMSQMDCommon",
+  "title": "CMS QMD Common",
+  "status": "draft",
+  "experimental": false,
+  "type": {
+    "coding": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/library-type",
+        "code": "logic-library"
+      }
+    ]
+  },
+  "description": "Fluent functions for the extensions the CMS FHIR Quality Measure Development IG defines, generated with the CMSQMD model.",
+  "topic": [
+    {
+      "text": "FHIR"
+    },
+    {
+      "text": "CQL"
+    }
+  ],
+  "content": [
+    {
+      "id": "ig-loader-CMSQMDCommon.cql"
+    }
+  ]
+}

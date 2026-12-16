@@ -110,5 +110,34 @@
         }
       ]
     }
+  ],
+  "supplementalData": [
+    {
+      "id": "sde-title-38-veteran-status",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.supplementalData.linkId",
+          "valueString": "sde-title-38-veteran-status"
+        }
+      ],
+      "code": {
+        "text": "sde-title-38-veteran-status"
+      },
+      "usage": [
+        {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/measure-data-usage",
+              "code": "supplemental-data"
+            }
+          ]
+        }
+      ],
+      "description": "Whether the patient's status as a Veteran, as defined in Title 38 of the United States Code, is confirmed, from the CMS Title 38 Veteran Status extension.",
+      "criteria": {
+        "language": "text/cql-identifier",
+        "expression": "SDE Title 38 Veteran Status"
+      }
+    }
   ]
 }

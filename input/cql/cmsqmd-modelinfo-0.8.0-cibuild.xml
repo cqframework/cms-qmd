@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<modelInfo xmlns="urn:hl7-org:elm-modelinfo:r1"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           name="CMSQMD"
+           patientBirthDatePropertyName="birthDate"
+           patientClassName="CMSPatient"
+           targetQualifier="cmsqmd"
+           targetUrl="http://hl7.org/fhir"
+           url="http://ecqi.healthit.gov/fhir/qmd"
+           version="0.8.0-cibuild">
+   <requiredModelInfo name="System" version="1.0.0"/>
+   <requiredModelInfo name="FHIR" version="4.0.1"/>
+   <requiredModelInfo name="USQualityCore" version="0.5.0"/>
+   <typeInfo baseType="USQualityCore.Patient"
+             identifier="http://ecqi.healthit.gov/fhir/qmd/StructureDefinition/cms-patient"
+             label="CMS Patient"
+             name="CMSPatient"
+             namespace="CMSQMD"
+             retrievable="true"
+             target="Patient"
+             xsi:type="ClassInfo">
+      <element name="identifier">
+         <elementTypeSpecifier elementType="FHIR.Identifier" xsi:type="ListTypeSpecifier"/>
+      </element>
+      <element elementType="FHIR.boolean" name="active"/>
+      <element name="name">
+         <elementTypeSpecifier elementType="FHIR.HumanName" xsi:type="ListTypeSpecifier"/>
+      </element>
+      <element name="telecom">
+         <elementTypeSpecifier elementType="FHIR.ContactPoint" xsi:type="ListTypeSpecifier"/>
+      </element>
+      <element elementType="FHIR.AdministrativeGender" name="gender"/>
+      <element elementType="FHIR.date" name="birthDate"/>
+      <element name="deceased">
+         <elementTypeSpecifier xsi:type="ChoiceTypeSpecifier">
+            <choice name="boolean" namespace="FHIR" xsi:type="NamedTypeSpecifier"/>
+            <choice name="dateTime" namespace="FHIR" xsi:type="NamedTypeSpecifier"/>
+         </elementTypeSpecifier>
+      </element>
+      <element name="address">
+         <elementTypeSpecifier elementType="FHIR.Address" xsi:type="ListTypeSpecifier"/>
+      </element>
+      <element elementType="FHIR.CodeableConcept" name="maritalStatus"/>
+      <element name="multipleBirth">
+         <elementTypeSpecifier xsi:type="ChoiceTypeSpecifier">
+            <choice name="boolean" namespace="FHIR" xsi:type="NamedTypeSpecifier"/>
+            <choice name="integer" namespace="FHIR" xsi:type="NamedTypeSpecifier"/>
+         </elementTypeSpecifier>
+      </element>
+      <element name="photo">
+         <elementTypeSpecifier elementType="FHIR.Attachment" xsi:type="ListTypeSpecifier"/>
+      </element>
+      <element name="contact">
+         <elementTypeSpecifier elementType="CMSQMD.CMSPatient.Contact" xsi:type="ListTypeSpecifier"/>
+      </element>
+      <element name="communication">
+         <elementTypeSpecifier elementType="CMSQMD.CMSPatient.Communication"
+                               xsi:type="ListTypeSpecifier"/>
+      </element>
+      <element name="generalPractitioner">
+         <elementTypeSpecifier elementType="FHIR.Reference" xsi:type="ListTypeSpecifier"/>
+      </element>
+      <element elementType="FHIR.Reference" name="managingOrganization"/>
+      <element name="link">
+         <elementTypeSpecifier elementType="CMSQMD.CMSPatient.Link" xsi:type="ListTypeSpecifier"/>
+      </element>
+   </typeInfo>
+   <typeInfo baseType="USQualityCore.Patient.Communication"
+             name="CMSPatient.Communication"
+             namespace="CMSQMD"
+             retrievable="false"
+             xsi:type="ClassInfo">
+      <element elementType="FHIR.CodeableConcept" name="language"/>
+      <element elementType="FHIR.boolean" name="preferred"/>
+   </typeInfo>
+   <typeInfo baseType="USQualityCore.Patient.Contact"
+             name="CMSPatient.Contact"
+             namespace="CMSQMD"
+             retrievable="false"
+             xsi:type="ClassInfo">
+      <element name="relationship">
+         <elementTypeSpecifier elementType="FHIR.CodeableConcept" xsi:type="ListTypeSpecifier"/>
+      </element>
+      <element elementType="FHIR.HumanName" name="name"/>
+      <element name="telecom">
+         <elementTypeSpecifier elementType="FHIR.ContactPoint" xsi:type="ListTypeSpecifier"/>
+      </element>
+      <element elementType="FHIR.Address" name="address"/>
+      <element elementType="FHIR.AdministrativeGender" name="gender"/>
+      <element elementType="FHIR.Reference" name="organization"/>
+      <element elementType="FHIR.Period" name="period"/>
+   </typeInfo>
+   <typeInfo baseType="USQualityCore.Patient.Link"
+             name="CMSPatient.Link"
+             namespace="CMSQMD"
+             retrievable="false"
+             xsi:type="ClassInfo">
+      <element elementType="FHIR.Reference" name="other"/>
+      <element elementType="FHIR.LinkType" name="type"/>
+   </typeInfo>
+   <contextInfo birthDateElement="birthDate" keyElement="id" name="Patient">
+      <contextType name="CMSPatient" namespace="CMSQMD"/>
+   </contextInfo>
+</modelInfo>

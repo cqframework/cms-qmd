@@ -1,0 +1,48 @@
+{
+  "resourceType": "Patient",
+  "id": "9c81a796-06fd-4b35-b533-2307f394b077",
+  "meta": {
+    "profile": [
+      "http://ecqi.healthit.gov/fhir/qmd/StructureDefinition/cms-patient"
+    ]
+  },
+  "extension": [
+    {
+      "url": "http://ecqi.healthit.gov/fhir/qmd/StructureDefinition/cms-title38VeteranStatus",
+      "extension": [
+        {
+          "url": "indicator",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/us-title-38-veteran-status-codes",
+                "code": "confirmed",
+                "display": "Confirmed"
+              }
+            ]
+          }
+        },
+        {
+          "url": "recorded",
+          "valueDateTime": "2026-03-12T10:30:00-07:00"
+        }
+      ]
+    }
+  ],
+  "identifier": [
+    {
+      "system": "http://madie.cms.gov/fhir/NamingSystem/patient-identifiers",
+      "value": "01-Confirmed-Recorded"
+    }
+  ],
+  "name": [
+    {
+      "family": "CMSQMDCommonTests",
+      "given": [
+        "01-Confirmed-Recorded"
+      ]
+    }
+  ],
+  "gender": "female",
+  "birthDate": "1980-04-15"
+}

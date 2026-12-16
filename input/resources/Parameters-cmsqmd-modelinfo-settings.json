@@ -1,0 +1,82 @@
+{
+  "resourceType": "Parameters",
+  "id": "cmsqmd-modelinfo-settings",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/uv/cql/StructureDefinition/cql-modelinfosettings"
+    ]
+  },
+  "parameter": [
+    {
+      "name": "modelName",
+      "valueString": "CMSQMD"
+    },
+    {
+      "name": "modelVersion",
+      "valueString": "0.8.0-cibuild"
+    },
+    {
+      "name": "modelNamespace",
+      "valueString": "cms.fhir.qmd"
+    },
+    {
+      "name": "modelUrl",
+      "valueString": "http://ecqi.healthit.gov/fhir/qmd"
+    },
+    {
+      "name": "patientClassName",
+      "valueString": "CMSPatient"
+    },
+    {
+      "name": "patientBirthDatePropertyName",
+      "valueString": "birthDate"
+    },
+    {
+      "name": "targetQualifier",
+      "valueString": "cmsqmd"
+    },
+    {
+      "name": "targetUrl",
+      "valueString": "http://hl7.org/fhir"
+    },
+    {
+      "name": "profile",
+      "part": [
+        {
+          "name": "url",
+          "valueUri": "http://ecqi.healthit.gov/fhir/qmd/StructureDefinition/madie-measure"
+        },
+        {
+          "name": "isIncluded",
+          "valueBoolean": false
+        }
+      ]
+    },
+    {
+      "name": "profile",
+      "part": [
+        {
+          "name": "url",
+          "valueUri": "http://ecqi.healthit.gov/fhir/qmd/StructureDefinition/cms-publishable-measure"
+        },
+        {
+          "name": "isIncluded",
+          "valueBoolean": false
+        }
+      ]
+    },
+    {
+      "name": "profile",
+      "part": [
+        {
+          "name": "url",
+          "valueUri": "http://ecqi.healthit.gov/fhir/qmd/StructureDefinition/cms-test-case"
+        },
+        {
+          "name": "isIncluded",
+          "valueBoolean": false
+        }
+      ]
+    }
+  ]
+}

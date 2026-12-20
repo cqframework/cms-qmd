@@ -24,7 +24,7 @@ Guidance that applies across all resources, from [FHIR Patterns](pattern_fhir.ht
 | [Model qualifiers](pattern_fhir.html#model-qualifiers) | Qualifying type names with their model, retrieving by profile, and typing reusable functions against the most general type they need. |
 | [References](pattern_fhir.html#references) | Best-practice for dealing with references in FHIR resources. |
 | [Use of terminologies](pattern_fhir.html#use-of-terminologies) | When to use `=`, `~`, and `in`, the prohibition on string-based membership testing, and direct-reference code requirements. |
-| [Terminology Functions](pattern_fhir.html#terminology-functions) | Helper functions for dealing with terminology-valued elements in FHIR: `includesCode()`, `codeOptions()`, `USQualityCoreCommon.toValueSet()`, and `USQualityCoreCommon.toActivityExtent()` |
+| [Terminology Functions](pattern_fhir.html#terminology-functions) | Helper functions for dealing with terminology-valued elements in FHIR: `includesCode()`, `codeOptions()`, `CQMConcepts.toValueSet()`, and `CQMConcepts.toActivityExtent()` |
 | [Primitives]({{site.data.fhir.ver.cql}}/patterns.html#primitives) | Whether a `.value` accessor is required; under derived ModelInfo elements carry FHIR types, with FHIRHelpers supplying the conversions. |
 | [Choices]({{site.data.fhir.ver.cql}}/patterns.html#choices) | Elements that may take several types, such as `Condition.onset`, and the FHIRCommon interval helpers over them. |
 | [Slices]({{site.data.fhir.ver.cql}}/patterns.html#slices) | Accessing sliced elements, such as blood pressure components through `USCoreCommon.systolic()` and `USCoreCommon.diastolic()`. |
@@ -33,7 +33,7 @@ Guidance that applies across all resources, from [FHIR Patterns](pattern_fhir.ht
 | [Date, Time, and DateTime Values](https://hl7.org/fhir/uv/cql/3.0.0-202609-ballot/en/patterns.html#date-time-and-datetime-values) _(Using CQL With FHIR 3.0.0 ballot; not in 2.0.0)_ | Being explicit about comparison precision, typically `day of`. |
 | [Timezone and Timezone Offset Handling](https://hl7.org/fhir/uv/cql/3.0.0-202609-ballot/en/patterns.html#timezone-and-timezone-offset-handling) _(Using CQL With FHIR 3.0.0 ballot; not in 2.0.0)_ | Day-boundary calculations such as "on hospital day 2". |
 | [Time-Valued Quantities]({{site.data.fhir.ver.cql}}/patterns.html#time-valued-quantities) | Calendar durations (`year`, `month`) versus UCUM definite durations (`'a'`, `'mo'`). |
-| [Interval Calculation](pattern_fhir.html#interval-calculations) | Helper functions for dealing with interval-valued elements in FHIR, including `toInterval()`, `earliest()`, `latest()`, `hasStart()` and `hasEnd()` |
+| [Interval Calculation](pattern_fhir.html#interval-calculations) | Helper functions for dealing with interval-valued elements in FHIR, including `toInterval()`, `earliest()`, `latest()`, and `CQMConcepts.hasKnownStart()` and `CQMConcepts.hasKnownEnd()` in place of `hasStart()` and `hasEnd()` |
 | [Organizing Logic Using Layers](pattern_layers.html) | Guidance for organizing logic into layers: Concepts &lt;- Elements &lt;- Inferences &lt;- Criteria |
 | [Fluent Function Guidance](pattern_layers.html#fluent-function-guidance) | When and how to define fluent functions |
 | [Naming Best-Practices]({{site.data.fhir.ver.uscql}}/patterns-overall.html#naming-best-practices) | Conventions and best-practices for naming declarations |
@@ -198,7 +198,7 @@ Guidance that applies across all resources, from [FHIR Patterns](pattern_fhir.ht
 | [Mammography claim]({{site.data.fhir.ver.uscql}}/patterns-claim.html#mammography-claim) | A worked example over claim and EoB items, built on the superseded item definitions. |
 | [Coverage status](pattern_coverage.html#coverage-status) | Restricting to active coverage, the only modifier element on the resource. |
 | [Member or subscriber ID](pattern_coverage.html#member-or-subscriber-id) | `USCoreElements.memberID()` and `USCoreElements.policyNumber()`, and the invariant requiring one of them. |
-| [Payer](pattern_coverage.html#payer) | `SDE Payer` for supplemental data reporting, and the status filter it omits. |
+| [Payer](pattern_coverage.html#payer) | `SDE Payer` for supplemental data reporting, limited to coverage overlapping the measurement period. |
 {: .grid}
 
 ### Billing-related elements

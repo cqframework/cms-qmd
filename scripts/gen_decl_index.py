@@ -169,8 +169,6 @@ PACKAGES = {
     'FHIRCommon': 'hl7.fhir.uv.cql#2.0.0',
     'USCoreCommon': 'hl7.fhir.us.cql#2.0.0',
     'USCoreElements': 'hl7.fhir.us.cql#2.0.0',
-    'CumulativeMedicationDuration': 'hl7.fhir.us.cql#2.0.0',
-    'USQualityCoreCommon': 'fhir.onc.us-quality-core#0.5.0',
 }
 
 
@@ -188,8 +186,6 @@ LIBS = {
     'FHIRCommon': (lambda: from_package('FHIRCommon'), '{{site.data.fhir.ver.cql}}/Library-FHIRCommon.html', False),
     'USCoreCommon': (lambda: from_package('USCoreCommon'), '{{site.data.fhir.ver.uscql}}/Library-USCoreCommon.html', False),
     'USCoreElements': (lambda: from_package('USCoreElements'), '{{site.data.fhir.ver.uscql}}/Library-USCoreElements.html', False),
-    'CumulativeMedicationDuration': (lambda: from_package('CumulativeMedicationDuration'), '{{site.data.fhir.ver.uscql}}/Library-CumulativeMedicationDuration.html', False),
-    'USQualityCoreCommon': (lambda: from_package('USQualityCoreCommon'), 'https://fhir.org/guides/onc/us-quality-core/0.5.0/en/Library-USQualityCoreCommon.html', False),
 }
 for lib in upstream_cql.LIBRARIES:
     LIBS[lib] = ((lambda l: lambda: upstream_cql.read(l))(lib), upstream_cql.GITHUB + lib + '.cql', True)
@@ -249,6 +245,9 @@ def cell(text):
 CANONICAL_PAGES = {
     'http://hl7.org/fhir/us/pdmp/StructureDefinition/pdmp-extension-rx-transmission-method':
         'https://hl7.org/fhir/us/pdmp/StructureDefinition-pdmp-extension-rx-transmission-method.html',
+    # this guide's own artifacts link to their local pages
+    'http://ecqi.healthit.gov/fhir/qmd/StructureDefinition/cms-title38VeteranStatus':
+        'StructureDefinition-cms-title38VeteranStatus.html',
 }
 
 

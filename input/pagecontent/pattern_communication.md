@@ -32,11 +32,11 @@ define "Medication Not Available Communication":
   [USQualityCore.CommunicationNotDone] Update
     where exists (Update.category Category
         where Category ~ "Informing health care professional (procedure)")
-      and Update.topic() ~ "Medication not available (finding)"
+      and Update.topicExtent() ~ "Medication not available (finding)"
       and exists (Update.reasonCode Reason
         where Reason ~ "Medication not available (finding)")
 ```
 
-`topic()` is the accessor for the negated activity extent, defined in USQualityCoreCommon; it returns the topic whether it was recorded as a code or as a reference to a value set through the `notDoneValueSet` extension. See [Extent of negation](pattern_negation.html#extent-of-negation).
+`topicExtent()` is the accessor for the negated activity extent, defined in CQMUSQualityCoreCommon (where the published USQualityCoreCommon names it `topic()`); it returns the topic whether it was recorded as a code or as a reference to a value set through the `notDoneValueSet` extension. See [Extent of negation](pattern_negation.html#extent-of-negation).
 
 > NOTE: A direct-reference code cannot currently be used as the terminology target in the retrieve of a negation profile. Either place the code in a single-code value set, or filter outside the retrieve using the activity-extent accessor as above. See [Negation in CQL](https://fhir.org/guides/onc/us-quality-core/0.5.0/en/negation.html#negation-in-cql) in US Quality Core.

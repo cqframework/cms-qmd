@@ -76,7 +76,7 @@ Code systems used by the measure value sets in this guide, along with HCPCS unde
 | International Classification of Diseases, 10th Revision, Clinical Modification (ICD-10-CM) | `http://hl7.org/fhir/sid/icd-10-cm` | 2025, 2026 | Yes (ICD10CM 2027) | 466 | FHIRCommon | Bound on `Condition.code`, `MedicationRequest.reasonCode`, `ServiceRequest.reasonCode`. |
 | Logical Observation Identifiers, Names and Codes (LOINC) | `http://loinc.org` | 2.80, 2.82 | Yes (LOINC 2.83) | 109 | CQMConcepts, FHIRCommon, USCoreElements | Bound on elements including `DiagnosticReport.category`, `DiagnosticReport.code`, `Goal.description`. |
 | RxNorm | `http://www.nlm.nih.gov/research/umls/rxnorm` | 01062025, 08042025 | Yes (RXNORM 11022026) | 154 |  | Bound on elements including `AllergyIntolerance.code`, `Medication.code`, `MedicationAdministration.medication[x]`. |
-| SNOMED CT (US Edition) | `http://snomed.info/sct` | 20250301, 20260301 | Yes (SNOMEDCT 20260901) | 737 | FHIRCommon, SupplementalDataElements, USCoreCommon | Bound on elements including `AdverseEvent.event`, `AllergyIntolerance.code`, `AllergyIntolerance.reaction.manifestation`. |
+| SNOMED CT (US Edition) | `http://snomed.info/sct` | 20250301, 20260301 | Yes (SNOMEDCT 20260901) | 737 | CQMCumulativeMedicationDuration, FHIRCommon, SupplementalDataElements, USCoreCommon | Bound on elements including `AdverseEvent.event`, `AllergyIntolerance.code`, `AllergyIntolerance.reaction.manifestation`. |
 | Source of Payment Typology (SOPT) | `https://nahdo.org/sopt` | 9.2 | Yes (SOPT 9.2) | 3 |  | Bound on `Coverage.type`. |
 | Vaccine Administered Code Set (CVX) | `http://hl7.org/fhir/sid/cvx` | 20241216 | Yes (CVX 20260910) | 24 | USCoreCommon | Bound on `Immunization.vaccineCode`, `ImmunizationRecommendation.recommendation.vaccineCode`. |
 {: .grid}
@@ -100,7 +100,7 @@ Code systems used for direct-reference codes, mostly for status, category, and t
 
 | Code system | URL | Version | In VSAC | Measure value sets | Declared in | Notes |
 |----|----|----|----|----|----|----|
-| ActCode | `http://terminology.hl7.org/CodeSystem/v3-ActCode` | 10.0.0 | Yes (ActCode 9.0.0) |  | CQMConcepts, USCoreCommon, USQualityCoreCommon | Encounter.class (IMP, AMB, EMER, ...) and other ActCode codes, declared in USCoreCommon, USQualityCoreCommon and CQMConcepts. |
+| ActCode | `http://terminology.hl7.org/CodeSystem/v3-ActCode` | 10.0.0 | Yes (ActCode 9.0.0) |  | CQMConcepts, CQMUSQualityCoreCommon, USCoreCommon | Encounter.class (IMP, AMB, EMER, ...) and other ActCode codes, declared in USCoreCommon, CQMUSQualityCoreCommon and CQMConcepts. |
 | AllergyIntolerance Clinical Status Codes | `http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical` | 1.0.1 | Yes (AllergyIntoleranceClinicalStatusCodes 1.0.0) |  | FHIRCommon | Bound on `AllergyIntolerance.clinicalStatus`. |
 | AllergyIntolerance Verification Status | `http://terminology.hl7.org/CodeSystem/allergyintolerance-verification` | 1.0.1 | Yes (AllergyIntoleranceVerificationStatus 1.0.0) |  | FHIRCommon | Bound on `AllergyIntolerance.verificationStatus`. |
 | C4BB Institutional Claim SubType | `http://hl7.org/fhir/us/carin-bb/CodeSystem/C4BBInstitutionalClaimSubType` |  | **No** |  | ClaimCommon | Not bound in any profile. |
@@ -113,10 +113,12 @@ Code systems used for direct-reference codes, mostly for status, category, and t
 | DataAbsentReason | `http://terminology.hl7.org/CodeSystem/data-absent-reason` | 0.1.0 | Yes (DataAbsentReason 0.1.0) |  | USCoreCommon | Bound on `Observation.component.dataAbsentReason`, `Observation.dataAbsentReason`. |
 | Diagnosis Role | `http://terminology.hl7.org/CodeSystem/diagnosis-role` | 1.1.1 | Yes (DiagnosisRole 1.1.0) |  | ClaimCommon, FHIRCommon | Bound on `Encounter.diagnosis.use`. |
 | diagnosticServiceSectionId | `http://terminology.hl7.org/CodeSystem/v2-0074` | 3.0.0 | **No** |  |  | DiagnosticReport.category (LAB, RAD, ...). |
+| EventTiming | `http://hl7.org/fhir/event-timing` | 4.0.1 | Yes (EventTiming 5.0.0) |  | CQMCumulativeMedicationDuration | Bound on elements including `CarePlan.activity.detail.scheduled[x].repeat.when`, `DeviceRequest.occurrence[x].repeat.when`, `DeviceUseStatement.timing[x].repeat.when`. The bound elements are code-typed, so logic compares strings. |
 | Example Diagnosis Type Codes | `http://terminology.hl7.org/CodeSystem/ex-diagnosistype` | 1.0.1 | Yes (ExampleDiagnosisTypeCodes 1.0.0) |  | ClaimCommon | Bound on `Claim.diagnosis.type`. |
 | Example Procedure Type Codes | `http://terminology.hl7.org/CodeSystem/ex-procedure-type` | 1.0.1 | Yes (ExampleProcedureTypeCodes 1.0.0) |  | ClaimCommon | Bound on `Claim.procedure.type`. |
 | ExplanationOfBenefitStatus | `http://hl7.org/fhir/explanationofbenefit-status` |  | **No** |  | ClaimCommon | Not bound in any profile. |
 | Financial Resource Status Codes | `http://hl7.org/fhir/fm-status` | 4.0.1 | No (not needed: code-typed) |  | ClaimCommon | Bound on `Claim.status`, `ClaimResponse.status`, `Coverage.status`. The bound elements are code-typed, so logic compares strings. |
+| GTSAbbreviation | `http://terminology.hl7.org/CodeSystem/v3-GTSAbbreviation` | 4.0.0 | **No** |  | CQMCumulativeMedicationDuration | Bound on `MedicationRequest.dosageInstruction.timing.code`. |
 | identifierType | `http://terminology.hl7.org/CodeSystem/v2-0203` | 5.0.0 | Yes (IdentifierType 5.0.0) |  | USCoreCommon, USCoreElements | Bound on elements including `Coverage.identifier.type`, `Encounter.identifier.type`, `Organization.identifier.type`. |
 | Medication administration  category  codes | `http://terminology.hl7.org/CodeSystem/medication-admin-category` | 4.0.1 | **No** |  | MedicationCommon | Bound on `MedicationAdministration.category`. |
 | Medication administration  status  codes | `http://terminology.hl7.org/CodeSystem/medication-admin-status` | 4.0.1 | No (not needed: code-typed) |  | MedicationCommon | Bound on `ImmunizationEvaluation.status`, `MedicationAdministration.status`. The bound elements are code-typed, so logic compares strings. |
@@ -132,7 +134,8 @@ Code systems used for direct-reference codes, mostly for status, category, and t
 | ParticipationType | `http://terminology.hl7.org/CodeSystem/v3-ParticipationType` | 6.0.0 | Yes (ParticipationType 2023-02-01) |  |  | Encounter.participant.type (attender, primary performer); attribution logic. |
 | RequestIntent | `http://hl7.org/fhir/request-intent` | 4.0.1 | No (not needed: code-typed) |  | FHIRCommon | Bound on elements including `CarePlan.intent`, `DeviceRequest.intent`, `NutritionOrder.intent`. The bound elements are code-typed, so logic compares strings. |
 | RoleCode | `http://terminology.hl7.org/CodeSystem/v3-RoleCode` | 4.0.0 | Yes (RoleCode 2023-02-01) |  | CQMConcepts, FHIRCommon | Location.type and relationship codes; declared in FHIRCommon and CQMConcepts. |
-| Task Codes | `http://hl7.org/fhir/CodeSystem/task-code` | 3.6.0 | Yes (TaskCode 4.0.1) |  | FHIRCommon, USQualityCoreCommon | Bound on `Task.code`. |
+| Task Codes | `http://hl7.org/fhir/CodeSystem/task-code` | 3.6.0 | Yes (TaskCode 4.0.1) |  | CQMUSQualityCoreCommon, FHIRCommon | Bound on `Task.code`. |
+| TimingEvent | `http://terminology.hl7.org/CodeSystem/v3-TimingEvent` | 4.0.0 | Yes (TimingEvent 3.0.0) |  | CQMCumulativeMedicationDuration | Bound on elements including `CarePlan.activity.detail.scheduled[x].repeat.when`, `DeviceRequest.occurrence[x].repeat.when`, `DeviceUseStatement.timing[x].repeat.when`. The bound elements are code-typed, so logic compares strings. |
 | US Core Category | `http://hl7.org/fhir/us/core/CodeSystem/us-core-category` | 6.1.0 | **No** |  |  | US Core category (sdoh, functional-status, disability-status, cognitive-status) on Observation, Condition and ServiceRequest. |
 | US Core Condition Category Extension Codes | `http://hl7.org/fhir/us/core/CodeSystem/condition-category` | 6.1.0 | Yes (USCoreConditionCategoryExtensionCodes 6.1.0) |  | USCoreCommon | Bound on `Condition.category`. |
 | Use | `http://hl7.org/fhir/claim-use` | 4.0.1 | No (not needed: code-typed) |  | ClaimCommon | Bound on `Claim.use`, `ClaimResponse.use`. The bound elements are code-typed, so logic compares strings. |
@@ -175,7 +178,6 @@ Code systems bound only to elements of type `code` (statuses, uses, intents, and
 | EncounterLocationStatus | `http://hl7.org/fhir/encounter-location-status` | 4.0.1 | `Encounter.location.status` |
 | EncounterStatus | `http://hl7.org/fhir/encounter-status` | 4.0.1 | `Encounter.status`, `Encounter.statusHistory.status` |
 | EventStatus | `http://hl7.org/fhir/event-status` | 4.0.1 | `Communication.status`, `Immunization.status`, `Procedure.status` |
-| EventTiming | `http://hl7.org/fhir/event-timing` | 4.0.1 | `CarePlan.activity.detail.scheduled[x].repeat.when`, `DeviceRequest.occurrence[x].repeat.when`, `DeviceUseStatement.timing[x].repeat.when` |
 | ExpressionLanguage | `http://hl7.org/fhir/expression-language` | 4.0.1 | `Extension.value[x].condition.language`, `Extension.value[x].language`, `Task.input.value[x].condition.language` |
 | FamilyHistoryStatus | `http://hl7.org/fhir/history-status` | 4.0.1 | `FamilyMemberHistory.status` |
 | FHIRDeviceStatus | `http://hl7.org/fhir/device-status` | 4.0.1 | `Device.status` |
@@ -203,7 +205,6 @@ Code systems bound only to elements of type `code` (statuses, uses, intents, and
 | SortDirection | `http://hl7.org/fhir/sort-direction` | 4.0.1 | `Extension.value[x].data.sort.direction`, `Extension.value[x].sort.direction`, `Task.input.value[x].data.sort.direction` |
 | TaskIntent | `http://hl7.org/fhir/task-intent` | 4.0.1 | `Task.intent` |
 | TaskStatus | `http://hl7.org/fhir/task-status` | 4.0.1 | `Task.status` |
-| TimingEvent | `http://terminology.hl7.org/CodeSystem/v3-TimingEvent` | 4.0.0 | `CarePlan.activity.detail.scheduled[x].repeat.when`, `DeviceRequest.occurrence[x].repeat.when`, `DeviceUseStatement.timing[x].repeat.when` |
 | TriggerType | `http://hl7.org/fhir/trigger-type` | 4.0.1 | `Extension.value[x].type`, `Task.input.value[x].type`, `Task.output.value[x].type` |
 | UDIEntryType | `http://hl7.org/fhir/udi-entry-type` | 4.0.1 | `Device.udiCarrier.entryType` |
 | USPS state codes | `https://www.usps.com/` |  | `Location.address.state`, `Organization.address.state`, `Patient.address.state` |
@@ -264,7 +265,6 @@ Code systems bound only with example bindings, bound only to datatype infrastruc
 | Goal achievement status | `http://terminology.hl7.org/CodeSystem/goal-achievement` | 1.0.1 | `Goal.achievementStatus` |
 | Goal category | `http://terminology.hl7.org/CodeSystem/goal-category` | 2.0.0 | `Goal.category` |
 | Goal priority | `http://terminology.hl7.org/CodeSystem/goal-priority` | 1.0.1 | `Goal.priority` |
-| GTSAbbreviation | `http://terminology.hl7.org/CodeSystem/v3-GTSAbbreviation` | 4.0.0 | `MedicationRequest.dosageInstruction.timing.code` |
 | ICD-10 | `http://hl7.org/fhir/sid/icd-10` |  | `Claim.diagnosis.diagnosis[x]` |
 | ICD-10 Procedure Codes | `http://hl7.org/fhir/sid/ex-icd-10-procedures` | 4.0.1 | `Claim.procedure.procedure[x]` |
 | ICD-9-CM | `http://hl7.org/fhir/sid/icd-9-cm` |  | `Condition.code`, `MedicationRequest.reasonCode`, `ServiceRequest.reasonCode` |

@@ -261,32 +261,36 @@ As a result, the result of `prevalenceInterval()` for an inactive condition with
 
 **Workaround:**
 
-To address this issue, the CQMConcepts 0.4.000 library: 
+To address this issue, the CQMConcepts 0.6.000 library: 
 
-* Defines a `Period` function that allows for the creation of a DateTime interval with an optionally closed ending boundary:
+* Defines a `Period` function that creates a DateTime interval with an optionally closed ending boundary. Following FHIR semantics, a missing start is unknown, so the interval has an open null start when the start is missing or is after the end, and the function never returns an invalid interval:
 
 ```cql
 define function Period(start System.DateTime, end System.DateTime, isActive System.Boolean):
-  if isActive or end is not null then
-    Interval[start, if isActive then null else end]
+  if isActive then
+    if start is null then Interval(null as DateTime, null] else Interval[start, null]
+  else if end is null then
+    if start is null then Interval(null as DateTime, null) else Interval[start, null)
+  else if start <= end then
+    Interval[start, end]
   else
-    Interval[start, end)
+    Interval(null, end]
 ```
 
-* Defines a `prevalencePeriod()` function that makes use of this `Period` function:
+* Defines a `prevalencePeriod()` function that makes use of this `Period` function. It uses `knownStart()`, which returns null for any null starting boundary, so that an onset Range with no low value is treated as an unknown start:
 
 ```cql
-define fluent function prevalencePeriod(condition Condition):
+define fluent function prevalencePeriod(condition FHIR.Condition):
   Period(
-    start of condition.onset.toInterval(), 
-    end of condition.abatementInterval(), 
+    condition.onset.toInterval().knownStart(),
+    end of condition.abatementInterval(),
     condition.isActive()
   )
 ```
 
 * An analogous function is defined for AllergyIntolerance to correct the issue there as well.
 
-This change corrects the logic, and will be included in the next release of Using CQL With FHIR (STU 3). Until that release is available, this logic will be provided in the CQMConcepts library (version 0.4.000+, available in MADiE as of 10/24/2026; see the [Refactored Index](refactored_index.html)).
+This change corrects the logic, and will be included in the next release of Using CQL With FHIR (STU 3). Until that release is available, this logic is provided in the CQMConcepts library (version 0.6.000; see the [Shared Library Reference](reference.html#shared-library-index)).
 
 This is a known issue with the `prevalenceInterval` function in FHIRCommon 2.0.0. See: https://jira.hl7.org/browse/FHIR-59708 
 

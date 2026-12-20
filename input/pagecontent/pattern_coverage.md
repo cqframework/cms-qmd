@@ -22,16 +22,16 @@ The US Core Coverage profile slices `identifier` for the member ID, and USCoreEl
 
 ### Payer
 
-Measures that report payer as a supplemental data element take it from Coverage. `SDE Payer` in the SupplementalDataElements library retrieves coverages whose `type` is in a payer type value set and returns the type and period:
+Measures that report payer as a supplemental data element take it from Coverage. `SDE Payer` in the SupplementalDataElements library retrieves coverages whose `type` is in a payer type value set and whose period overlaps the `"Measurement Period"` (or that have no period), and returns the type and period:
 
 ```cql
 define "SDE Payer":
   [USQualityCore.Coverage: type in "Payer Type"] Payer
-    where Payer.status = 'active'
+    where Payer.period is null or Payer.period overlaps "Measurement Period"
     return {
       code: Payer.type,
       period: Payer.period
     }
 ```
 
-Use the shared definition rather than reading Coverage directly, so that payer is represented consistently across measures; see the [Refactored Index](refactored_index.html) for its current version.
+Use the shared definition rather than reading Coverage directly, so that payer is represented consistently across measures; see the [Shared Library Index](reference.html#shared-library-index) for its current version. As of SupplementalDataElements 6.2.000, the library declares its own `"Measurement Period"` parameter, and the definition does not filter on `status`; see [Coverage status](#coverage-status) where the measure needs only active coverage.

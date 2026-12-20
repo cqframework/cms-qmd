@@ -21,7 +21,7 @@ The Concepts layer is focused on identifying and supporting access to the semant
 
 ##### Common Libraries
 
-This layer also includes accessor functions defined to facilitate accessing elements of FHIR resources that make use of the concepts, as well as facilitating extension and slice element access. When a library includes concepts and accessors, it is often referred to as a `Common` library (e.g. `FHIRCommon`, `USCoreCommon`, `USQualityCoreCommon`). The key aspect of a Common library is that it should not include any data access (i.e. retrieve expressions).
+This layer also includes accessor functions defined to facilitate accessing elements of FHIR resources that make use of the concepts, as well as facilitating extension and slice element access. When a library includes concepts and accessors, it is often referred to as a `Common` library (e.g. `FHIRCommon`, `USCoreCommon`, `CQMUSQualityCoreCommon`). The key aspect of a Common library is that it should not include any data access (i.e. retrieve expressions).
 
 In addition, multiple common libraries may be created to facilitate sharing as appropriate for organizing the logic used in artifacts. For example, logic may be organized around particular topic areas so that logic needed for artifacts related to a particular topic can be shared, without requiring that logic to be shared everywhere. Depending on the size of complexity of a set of artifacts, multiple common libraries can be used to organized and share the logic. In addition, libraries may be refactored as needed when sharing patterns are recognized as the content develops.
 

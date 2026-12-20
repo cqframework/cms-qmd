@@ -42,7 +42,7 @@ for name in upstream_cql.LIBRARIES:
     for u in CS_RE.findall(upstream_cql.read(name)):
         decl[u].add(name)
 for p, lib in [('hl7.fhir.uv.cql#2.0.0', 'FHIRCommon'), ('hl7.fhir.us.cql#2.0.0', 'USCoreCommon'),
-               ('hl7.fhir.us.cql#2.0.0', 'USCoreElements'), ('fhir.onc.us-quality-core#0.5.0', 'USQualityCoreCommon')]:
+               ('hl7.fhir.us.cql#2.0.0', 'USCoreElements')]:
     d = json.load(open(os.path.join(PKG, p, 'package', f'Library-{lib}.json'), encoding='utf-8'))
     t = [base64.b64decode(c['data']).decode() for c in d['content'] if c['contentType'] == 'text/cql'][0]
     for u in CS_RE.findall(t):

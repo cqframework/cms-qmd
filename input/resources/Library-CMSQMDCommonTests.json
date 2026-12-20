@@ -1,0 +1,32 @@
+{
+  "resourceType": "Library",
+  "id": "CMSQMDCommonTests",
+  "url": "http://ecqi.healthit.gov/fhir/qmd/Library/CMSQMDCommonTests",
+  "version": "0.8.0-cibuild",
+  "name": "CMSQMDCommonTests",
+  "title": "CMS QMD Common Tests",
+  "status": "draft",
+  "experimental": true,
+  "type": {
+    "coding": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/library-type",
+        "code": "logic-library"
+      }
+    ]
+  },
+  "description": "Tests for the CMSQMDCommon library. Each test expression evaluates to true when the test passes, and _Passed combines them.",
+  "topic": [
+    {
+      "text": "FHIR"
+    },
+    {
+      "text": "CQL"
+    }
+  ],
+  "content": [
+    {
+      "id": "ig-loader-CMSQMDCommonTests.cql"
+    }
+  ]
+}

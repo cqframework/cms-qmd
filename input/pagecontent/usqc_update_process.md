@@ -31,18 +31,20 @@ The measures make use of the following shared libraries:
 | AHAOverall | [QICore](https://github.com/cqframework/dqm-content-qicore-2025/blob/master/input/cql/AHAOverall.cql) | [USQualityCore](https://github.com/cqframework/dqm-content-cms-2025/blob/main/input/cql/AHAOverall.cql) |
 | AlaraCommonFunctions | [QICore](https://github.com/cqframework/dqm-content-qicore-2025/blob/master/input/cql/AlaraCommonFunctions.cql) | [USQualityCore](https://github.com/cqframework/dqm-content-cms-2025/blob/main/input/cql/AlaraCommonFunctions.cql) |
 | Antibiotic | [QICore](https://github.com/cqframework/dqm-content-qicore-2025/blob/master/input/cql/Antibiotic.cql) | [USQualityCore](https://github.com/cqframework/dqm-content-cms-2025/blob/main/input/cql/Antibiotic.cql) |
-| CQMCommon | [QICore](https://github.com/cqframework/dqm-content-qicore-2025/blob/master/input/cql/CQMCommon.cql) | [USQualityCore](https://github.com/cqframework/dqm-content-cms-2025/blob/main/input/cql/CQMCommon.cql) |
-| CumulativeMedicationDuration | [QICore](https://github.com/cqframework/dqm-content-qicore-2025/blob/master/input/cql/CumulativeMedicationDuration.cql) | [USQualityCore](https://build.fhir.org/ig/HL7/us-cql-ig/en/Library-CumulativeMedicationDuration.html) |
+| CQMCommon -> CQMConcepts, CQMElements, CQMInferences (CQMCommon is deprecated) | [QICore](https://github.com/cqframework/dqm-content-qicore-2025/blob/master/input/cql/CQMCommon.cql) | [CQMConcepts](https://github.com/cqframework/dqm-content-cms-2026/blob/main/input/cql/CQMConcepts.cql), [CQMElements](https://github.com/cqframework/dqm-content-cms-2026/blob/main/input/cql/CQMElements.cql), [CQMInferences](https://github.com/cqframework/dqm-content-cms-2026/blob/main/input/cql/CQMInferences.cql) |
+| CumulativeMedicationDuration -> CQMCumulativeMedicationDuration | [QICore](https://github.com/cqframework/dqm-content-qicore-2025/blob/master/input/cql/CumulativeMedicationDuration.cql) | [USQualityCore](https://github.com/cqframework/dqm-content-cms-2026/blob/main/input/cql/CQMCumulativeMedicationDuration.cql) |
 | Hospice | [QICore](https://github.com/cqframework/dqm-content-qicore-2025/blob/master/input/cql/Hospice.cql) | [USQualityCore](https://github.com/cqframework/dqm-content-cms-2025/blob/main/input/cql/Hospice.cql) |
 | NHSNHelpers | [QICore](https://github.com/cqframework/dqm-content-qicore-2025/blob/master/input/cql/NHSNHelpers.cql) | [USQualityCore](https://github.com/cqframework/dqm-content-cms-2025/blob/main/input/cql/NHSNHelpers.cql) |
 | PalliativeCare | [QICore](https://github.com/cqframework/dqm-content-qicore-2025/blob/master/input/cql/PalliativeCare.cql) | [USQualityCore](https://github.com/cqframework/dqm-content-cms-2025/blob/main/input/cql/PalliativeCare.cql) |
 | PCMaternal | [QICore](https://github.com/cqframework/dqm-content-qicore-2025/blob/master/input/cql/PCMaternal.cql) | [USQualityCore](https://github.com/cqframework/dqm-content-cms-2025/blob/main/input/cql/PCMaternal.cql) |
-| QICoreCommon -> USQualityCoreCommon | [QICore](https://github.com/cqframework/dqm-content-qicore-2025/blob/master/input/cql/QICoreCommon.cql) | [USQualityCore](https://github.com/cqframework/dqm-content-cms-2025/blob/main/input/cql/USQualityCoreCommon.cql) |
+| QICoreCommon -> CQMUSQualityCoreCommon | [QICore](https://github.com/cqframework/dqm-content-qicore-2025/blob/master/input/cql/QICoreCommon.cql) | [USQualityCore](https://github.com/cqframework/dqm-content-cms-2026/blob/main/input/cql/CQMUSQualityCoreCommon.cql) |
 | Status | [QICore](https://github.com/cqframework/dqm-content-qicore-2025/blob/master/input/cql/Status.cql) | [USQualityCore](https://github.com/cqframework/dqm-content-cms-2025/blob/main/input/cql/Status.cql) |
-| SupplementalDataElements | [QICore](https://github.com/cqframework/dqm-content-qicore-2025/blob/master/input/cql/SupplementalDataElements.cql) | [USQualityCore](https://github.com/cqframework/dqm-content-cms-2025/blob/main/input/cql/SupplementalDataElements.cql) |
+| SupplementalDataElements | [QICore](https://github.com/cqframework/dqm-content-qicore-2025/blob/master/input/cql/SupplementalDataElements.cql) | [USQualityCore](https://github.com/cqframework/dqm-content-cms-2026/blob/main/input/cql/SupplementalDataElements.cql) |
 | TJCOverall | [QICore](https://github.com/cqframework/dqm-content-qicore-2025/blob/master/input/cql/TJCOverall.cql) | [USQualityCore](https://github.com/cqframework/dqm-content-cms-2025/blob/main/input/cql/TJCOverall.cql) |
 | VTE | [QICore](https://github.com/cqframework/dqm-content-qicore-2025/blob/master/input/cql/VTE.cql) | [USQualityCore](https://github.com/cqframework/dqm-content-cms-2025/blob/main/input/cql/VTE.cql) |
 {: .grid}
+
+> NOTE: The shared libraries maintained for CMS measures (CQMConcepts, CQMElements, CQMInferences, CQMUSQualityCoreCommon, CQMCumulativeMedicationDuration, SupplementalDataElements, and the others) are released in MADiE and developed in the dqm-content-cms-2026 repository; see the [Shared Library Index](reference.html#shared-library-index) for their current versions. The USQualityCoreCommon library published in US Quality Core 0.5.0 and the CumulativeMedicationDuration library published in US CQL 2.0.0 have known issues; use CQMUSQualityCoreCommon and CQMCumulativeMedicationDuration instead.
 
 This topic will use CMS125: Breast Cancer Screening as a running example
 
@@ -124,9 +126,9 @@ include hl7.fhir.uv.cql.FHIRHelpers version '4.0.1' called FHIRHelpers
 include hl7.fhir.uv.cql.FHIRCommon version '2.0.0' called FHIRCommon
 include hl7.fhir.us.cql.USCoreCommon version '2.0.0' called USCoreCommon
 include hl7.fhir.us.cql.USCoreElements version '2.0.0' called USCoreElements
-include fhir.onc."us-quality-core".USQualityCoreCommon version '0.5.0' called USQualityCoreCommon
+include CQMUSQualityCoreCommon version '0.1.000' called CQMUSQualityCoreCommon
 
-include SupplementalDataElements version '6.1.000' called SDE
+include SupplementalDataElements version '6.2.000' called SDE
 include Status version '2.2.000' called Status
 include AdultOutpatientEncounters version '5.2.000' called AdultOutpatientEncounters
 include AdvancedIllnessandFrailty version '2.2.000' called AIFrailLTCF

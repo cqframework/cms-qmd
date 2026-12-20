@@ -73,6 +73,11 @@
       <description value="Fluent functions for the extensions this guide defines, generated with the CMSQMD model."/>
     </resource>
     <resource>
+      <reference><reference value="Library/CMSQMDCommonTests"/></reference>
+      <name value="CMS QMD Common Tests"/>
+      <description value="Tests for the CMSQMDCommon library, run against the test cases in input/tests/Library/CMSQMDCommonTests."/>
+    </resource>
+    <resource>
       <reference><reference value="Patient/example-test-case-patient"/></reference>
       <name value="Example Test Case Patient"/>
       <description value="The patient for the example CMS test case: a confirmed Veteran, conforming to the CMS Patient profile."/>

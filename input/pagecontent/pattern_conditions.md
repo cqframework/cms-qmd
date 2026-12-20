@@ -55,7 +55,7 @@ See [Onset, abatement, and prevalence period]({{site.data.fhir.ver.uscql}}/patte
 
 `abatementInterval()` and `prevalenceInterval()` are defined in FHIRCommon; they were previously in QICoreCommon. `prevalenceInterval()` returns the interval from onset to abatement, closed at the end when the condition is active (`active`, `recurrence`, or `relapse`) and open otherwise. Prefer it over `clinicalStatus` whenever the question is whether a condition was active during a period.
 
-> KNOWN ISSUE: There is a known issue with the `prevalenceInterval` function for Condition; strongly consider the use of `prevalencePeriod` in CQMConcepts 0.4.000. See [Prevalence Interval Issue](knownissues.html#prevalence-interval-issue).
+> KNOWN ISSUE: There is a known issue with the `prevalenceInterval` function for Condition; strongly consider the use of `prevalencePeriod` in CQMConcepts 0.6.000. See [Prevalence Interval Issue](knownissues.html#prevalence-interval-issue).
 
 ### Diagnosis date and relevant period
 
@@ -68,7 +68,7 @@ Regarding the date of a diagnosis, the US Core Condition Problem Health Concern 
 > * A server SHALL support at least one of assertedDate Extension and Condition.onsetDateTime. A server may support both, which means they support all 3 locations.
 > * The client application SHALL support all three elements.
 
-To capture this, CQMConcepts 0.4.000 defines a `relevantDate()` function for Condition that returns the first available of:
+To capture this, CQMConcepts 0.6.000 defines a `relevantDate()` function for Condition that returns the first available of:
 
 * earliest date of onset
 * asserted date

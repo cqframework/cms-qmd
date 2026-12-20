@@ -1,6 +1,6 @@
 US Quality Core defines a [US Quality Core Encounter](https://fhir.org/guides/onc/us-quality-core/0.5.0/en/StructureDefinition-us-quality-core-encounter.html) profile to model any encounter between a patient and any number of providers in any setting, including virtual.
 
-The US CQL implementation guide does not publish an Encounter patterns page, so this page is the primary source for encounter patterns; see the [Pattern Index](pattern_index.html) for the full list of available patterns. The hospitalization functions and expressions referenced below are defined in the CQMElements and CQMInferences libraries; see [Relationship to CQMCommon](#relationship-to-cqmcommon) for the corresponding CQMCommon functions.
+The US CQL implementation guide does not publish an Encounter patterns page, so this page is the primary source for encounter patterns; see the [Pattern Index](pattern_index.html) for the full list of available patterns. The hospitalization functions and expressions referenced below are defined in the CQMElements and CQMInferences libraries; see [Relationship to CQMCommon](#relationship-to-cqmcommon) for the corresponding functions in the deprecated CQMCommon library.
 
 Several [billing-related elements](pattern_billingrelated.html) are represented in the clinical record on the Encounter resource rather than on Condition or Procedure: present on admission, principal diagnosis, and primary procedure on `Encounter.diagnosis`, and discharge disposition on `Encounter.hospitalization`. Those patterns are below; the corresponding claim representations are documented in [Claim](pattern_claim.html).
 
@@ -36,7 +36,7 @@ The profile also supports characterizing encounters by `class`, which categorize
 
 ```cql
 define "Virtual Encounters":
-  [USQualityCore.Encounter: class ~ USQualityCoreCommon."virtual"]
+  [USQualityCore.Encounter: class ~ CQMUSQualityCoreCommon."virtual"]
 ```
 
 > Although QDM-based eCQMs have historically filtered encounters by type, `class` is a required element in US Core, so the recommendation is to filter by class first unless measure intent requires identifying encounters by type across classes. Additional filtering is often needed, for example to limit encounters by specialty:
@@ -60,7 +60,7 @@ define "Completed Encounters During The Measurement Period":
 
 ### Encounters with a certain length
 
-CQMConcepts (and CQMCommon) defines `lengthInDays()`, which returns the difference in calendar days between the start and end of an interval:
+CQMConcepts defines `lengthInDays()`, which returns the difference in calendar days between the start and end of an interval:
 
 ```cql
 define "Non Elective Inpatient Encounter Less Than 120 Days":
@@ -145,7 +145,7 @@ As discussed in condition patterns, encounter diagnoses are less likely to have 
 
 If the measure has access to claim information, consider searching for claim diagnoses as described in the [Billing-related Elements: Evidence of Diagnosis during an Encounter](pattern_billingrelated.html#evidence-of-diagnosis-during-an-encounter) pattern.
 
-> KNOWN ISSUE: The example above uses `prevalencePeriod()` from CQMConcepts 0.4.000, rather than `prevalenceInterval()` from FHIRCommon 2.0.0, because of a known issue with the `prevalenceInterval` function for Condition. See [Prevalence Interval Issue](knownissues.html#prevalence-interval-issue).
+> KNOWN ISSUE: The example above uses `prevalencePeriod()` from CQMConcepts 0.6.000, rather than `prevalenceInterval()` from FHIRCommon 2.0.0, because of a known issue with the `prevalenceInterval` function for Condition. See [Prevalence Interval Issue](knownissues.html#prevalence-interval-issue).
 
 ### Present on Admission
 
@@ -272,7 +272,7 @@ CQMInferences adds a `"... During Measurement Period"` variant of each (for exam
 The key function facilitating the treatment of a set of encounters as a hospitalization event is the `"Hospitalization Encounters"` function. The function takes a list of encounters of any type, and:
 
 1. Determines the set of "hospitalization periods" that are represented (i.e. a series of encounters in which each encounter starts no more than 1 hour after the end of the previous encounter, or overlaps it).
-2. Returns the _last_ encounter (by start time) in each of these series as the "Hospitalization Encounter" for the series.
+2. Returns the _last_ encounter (by end time, or by start time for an encounter with no end) in each of these series as the "Hospitalization Encounter" for the series.
 3. Each "Hospitalization Encounter" lists the included encounters in the series, accessible via the `CQMElements.includedEncounters()` function.
 
 Note that the "Hospitalization Encounter" keeps the elements of the last encounter, including its `period`, so `Encounter.period` is the period of the last encounter only. Use the `CQMElements.hospitalization()` function (below) for the interval of the hospitalization event as a whole.
@@ -292,6 +292,18 @@ define "Hospitalization Encounter":
 
 Note that this example groups the encounters first and then applies the measurement period to the result. Using the CQMInferences `"... During Measurement Period"` definitions as input instead applies the measurement period to each encounter before grouping, so an emergency department visit that ends before the start of the measurement period would not be included in a hospitalization whose inpatient encounter ends during it.
 
+Where the measure is concerned only with inpatient hospitalizations, CQMElements 0.6.000 also defines `"Inpatient Hospitalization Encounters"(inpatientEncounters, encounters)`. It returns each of the given inpatient encounters, rather than the last encounter in each series, with the encounters it includes: the inpatient encounter itself, and each series of encounters from `encounters` (grouped as by `"Hospitalization Encounters"`) whose last encounter ends in the hour before the inpatient encounter starts, or during it. The included encounters are kept in order, so the result works with `includedEncounters()`, `hospitalization()`, and the other functions below:
+
+```cql
+define "Inpatient Hospitalization":
+  (CQMElements."Inpatient Hospitalization Encounters"(
+    CQMElements."Inpatient Encounter",
+    CQMElements."Observation Encounter"
+      union CQMElements."Emergency Department Encounter"
+  )) InpatientHospitalization
+    where InpatientHospitalization.period ends during day of "Measurement Period"
+```
+
 For example, to find comfort measures performed at any point during the hospitalization, given the "Hospitalization Encounter":
 
 ```cql
@@ -309,7 +321,7 @@ The remaining functions dealing with hospitalization data elements make use of t
 
 #### Included Encounters
 
-The `CQMElements.includedEncounters()` function returns the encounters in the hospitalization event, in order by start time, ending with the "Hospitalization Encounter" itself:
+The `CQMElements.includedEncounters()` function returns the encounters in the hospitalization event, in order by end time (or start time, for an encounter with no end), ending with the "Hospitalization Encounter" itself:
 
 ```cql
 define "Included Encounters":
@@ -383,7 +395,7 @@ define "Hospitalization Including Outpatient Surgery":
 
 #### Hospitalization Period and Length Of Stay
 
-The `CQMElements.hospitalization()` function returns the total interval from admission to discharge for the given encounter, from the start of the first included encounter to the end of the last included encounter in the hospitalization event.
+The `CQMElements.hospitalization()` function returns the total interval from admission to discharge for the given encounter, from the start of the first included encounter to the end of the last included encounter in the hospitalization event. The interval is built with `CQMConcepts.Period()`, so an unknown start gives an open null start and an encounter that has not ended gives a closed null end, rather than an invalid interval.
 
 The `CQMElements.hospitalizationLengthOfStay()` function returns the length of that interval in days, calculated with the `CQMConcepts.lengthInDays()` function (i.e. the difference in calendar days between the start and end of the interval):
 
@@ -474,13 +486,13 @@ define "First Emergency Department Arrival":
 
 #### Arrival and Departure Time
 
-The `CQMElements.hospitalArrivalTime()` and `CQMElements.hospitalDepartureTime()` functions determine the earliest arrival and latest departure times for any location within any included encounter in a hospitalization event. Location entries are ordered by the start of their period, so the arrival time is the start of the first location entry and the departure time is the end of the last.
+The `CQMElements.hospitalArrivalTime()` and `CQMElements.hospitalDepartureTime()` functions determine the earliest arrival and latest departure times for any location within any included encounter in a hospitalization event. The arrival time is the start of the first location entry, by start of period, ignoring entries with no period; the departure time is the end of the last location entry, by end of period (or start, for an entry with no end).
 
 In addition, the `CQMElements.emergencyDepartmentArrivalTime()` function determines the earliest arrival to an emergency department location within a hospitalization event. This function resolves the location references against the available Location resources, and considers a location to be an emergency department if its type is an emergency room or emergency trauma unit (the `ER` and `ETU` codes from the v3 RoleCode code system), so Location resources must be available to the evaluation.
 
 #### Intensive Care Unit
 
-The `CQMElements.firstInpatientIntensiveCareUnit()` function returns the first location entry of the given encounter whose Location type is in the Intensive Care Unit value set and whose period is during the period of the encounter. Unlike the other functions in this section, it considers only the locations of the given encounter itself, not those of any included encounters, so it can be used with any encounter. Like `emergencyDepartmentArrivalTime()`, it requires Location resources to be available to the evaluation.
+The `CQMElements.firstInpatientIntensiveCareUnit()` function returns the first location entry of the given encounter whose Location type is in the Intensive Care Unit value set and whose period starts during the period of the encounter. Unlike the other functions in this section, it considers only the locations of the given encounter itself, not those of any included encounters, so it can be used with any encounter. Like `emergencyDepartmentArrivalTime()`, it requires Location resources to be available to the evaluation.
 
 ```cql
 define "Hospitalization With Intensive Care Unit Stay":
@@ -513,6 +525,8 @@ define "Normalized Hospitalization":
 ```
 
 #### Relationship to CQMCommon
+
+> NOTE: CQMCommon is deprecated; do not use it in new logic. This section maps its functions to their replacements for measures being migrated from it.
 
 The CQMCommon library defines functions with the same names that look up the immediately prior encounters themselves, rather than relying on a "Hospitalization Encounter". The CQMElements functions consider any number of consecutive encounters, but only those passed to `"Hospitalization Encounters"`:
 

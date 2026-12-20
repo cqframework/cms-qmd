@@ -65,7 +65,7 @@ See [Accessing Data](https://hl7.org/fhir/uv/cql/3.0.0-202609-ballot/en/patterns
 
 Measure libraries include three models &mdash; USQualityCore, USCore, and FHIR &mdash; and the same type name can appear in more than one of them. Type names SHALL be qualified with the model name (e.g. `USQualityCore.Encounter` or `FHIR.Encounter`, not `Encounter`). An unqualified type name is resolved against all the included models, and with the current model info files it resolves to the FHIR base type rather than the US Quality Core profile, with no diagnostic; see [Seemingly Ambiguous Type References Are Allowed](knownissues.html#seemingly-ambiguous-type-references-are-allowed).
 
-For example, CQMCommon declares `hospitalization()` against an unqualified `Encounter`, so its parameter is a `FHIR.Encounter`, while CQMElements declares `hospitalization()` against `USQualityCore.Encounter`. In a measure that includes both, an unqualified `[Encounter]` retrieve returns `FHIR.Encounter` values, which only the CQMCommon function accepts, so the call silently uses CQMCommon rather than CQMElements.
+For example, the deprecated CQMCommon library declares `hospitalization()` against an unqualified `Encounter`, so its parameter is a `FHIR.Encounter`, while CQMElements declares `hospitalization()` against `USQualityCore.Encounter`. In a measure that includes both, an unqualified `[Encounter]` retrieve returns `FHIR.Encounter` values, which only the CQMCommon function accepts, so the call silently uses CQMCommon rather than CQMElements. This is one reason CQMCommon is deprecated; measures should not include it.
 
 #### Retrieve by profile
 
@@ -85,7 +85,7 @@ The same logic could be expressed with a `[FHIR.Procedure: "Heart Transplant"]` 
 
 * **The retrieve is the data contract.** The type in a retrieve becomes the measure's data requirements: the profile, the code filter, and the elements used. "This measure needs Procedures conforming to US Quality Core, coded from Heart Transplant" is something an implementer can map and test against; `[FHIR.Procedure]` says only "some Procedure", with no must-support, binding, or cardinality behind it.
 * **It ties the measure to USCDI+ Quality.** The US Quality Core profiles are the agreed set of quality data elements that systems are expected to produce. Expressing the logic in terms of them shows that the measure only uses data inside that set, which is the basis for the feasibility of the measure.
-* **Types carry profile semantics.** Where a profile adds something, it is typed in the model: extensions and slices are accessible through fluent functions, and narrowed choice types and bindings are known to the translator. Logic written against the profile can use these directly and is checked at compile time; logic written against base FHIR has to reach into `extension` by URL, and mistakes only surface at run time. For example, `USQualityCoreCommon.recorded()` is declared against `USQualityCore.Procedure`, because the extension it reads is defined in the US Quality Core Procedure profile, so it cannot be called on a `FHIR.Procedure`.
+* **Types carry profile semantics.** Where a profile adds something, it is typed in the model: extensions and slices are accessible through fluent functions, and narrowed choice types and bindings are known to the translator. Logic written against the profile can use these directly and is checked at compile time; logic written against base FHIR has to reach into `extension` by URL, and mistakes only surface at run time. For example, `CQMUSQualityCoreCommon.presentOnAdmission()` is declared against `USQualityCore.Encounter.Diagnosis`, because the extension it reads is defined in the US Quality Core Encounter profile, so it cannot be called on the diagnosis of a `FHIR.Encounter`.
 * **Logic does not have to test constraints the profile expresses.** For example, the US Quality Core ProcedureNotDone profile fixes `status` to `not-done`, so a `[USQualityCore.ProcedureNotDone]` retrieve does not need to test the status.
 * **It is consistent with the shared libraries.** CQMConcepts, CQMElements, and CQMInferences are typed against US Quality Core, as in `"Hospitalization Encounters"(List<USQualityCore.Encounter>)` and `hospitalization(USQualityCore.Encounter)`. A profile type is a subtype of its FHIR base type, so profiled data can be passed to FHIR-typed functions, but base FHIR data cannot be passed to profile-typed functions. Measures that use profile retrieves can call both kinds of function; measures that use base FHIR retrieves can only call the FHIR-typed ones.
 
@@ -176,8 +176,14 @@ FHIRCommon includes several functions to facilitate the use of terminology-value
 
 * `.includesCode(code)` - Returns true if a list of CodeableConcepts contains the given code. This is the CQL 1.5 equivalent of the CQL 2.0 `~contains` operator.
 * `.codeOptions()` - Returns the codeOptions value set for a CodeableConcept, if present, null otherwise. See [Negation Patterns](pattern_negation.html) for more information.
-* `USQualityCoreCommon.toValueSet()` - Returns the CQL ValueSet representation for a canonical reference
-* `USQualityCoreCommon.toActivityExtent()` - Returns the _extent_ of an activity, either a CodeableConcept, or a ValueSet
+
+CQMConcepts adds the following functions for the negated activity extent (see [Negation Patterns](pattern_negation.html)):
+
+* `CQMConcepts.toValueSet()` - Returns the CQL ValueSet representation for a canonical reference
+* `CQMConcepts.notDoneValueSet()` - Returns the value set in the `notDoneValueSet` extension of a CodeableConcept, if present, null otherwise
+* `CQMConcepts.toActivityExtent()` - Returns the _extent_ of an activity, either a CodeableConcept, or a ValueSet
+
+> NOTE: These functions were published in USQualityCoreCommon in US Quality Core 0.5.0. Use the CQMConcepts versions; the published USQualityCoreCommon is replaced by CQMUSQualityCoreCommon, which no longer defines them. See the [Shared Library Reference](reference.html#changes-from-the-round-1-review).
 
 > NOTE: This section has been proposed for inclusion in the 3.0.0 ballot version of the Using CQL With FHIR IG: https://jira.hl7.org/browse/FHIR-59072
 
@@ -192,6 +198,8 @@ Within FHIR specifically, interval-valued elements are common, and the following
 * `.latest()` - Converts a choice of FHIR timing types to the latest `DateTime`
 * `.hasStart()` - Determines whether an interval has a starting boundary
 * `.hasEnd()` - Determines whether an interval has an ending boundary
+
+> KNOWN ISSUE: CQMConcepts corrects an issue with the FHIRCommon 2.0.0 `hasStart()` and `hasEnd()` functions; use `CQMConcepts.hasKnownStart()` and `CQMConcepts.hasKnownEnd()` instead. They test the boundary itself (`period.low` and `period.high`) rather than `start of` and `end of`, and return false when the boundary is null or is the minimum (or maximum) DateTime. CQMConcepts also defines `knownStart()`, which returns null for any null starting boundary, where `start of` returns the minimum DateTime for a closed null start. The correction is expected in Using CQL With FHIR 3.0.0.
 
 > NOTE: This section has been proposed for inclusion in the 3.0.0 ballot version of the Using CQL With FHIR IG: https://jira.hl7.org/browse/FHIR-59071
 

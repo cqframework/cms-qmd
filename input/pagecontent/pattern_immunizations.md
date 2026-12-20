@@ -29,7 +29,7 @@ define "Reason for No Polio Immunization":
       or PolioVaccination.statusReason in "Patient Declined"
 ```
 
-Where the statement is that no vaccine in a value set was administered, rather than that one specific vaccine was not, the value set is carried on the `vaccineCode` element through the `notDoneValueSet` extension. `vaccineCode()` in USQualityCoreCommon returns the negated activity extent in either form; see [Extent of negation](pattern_negation.html#extent-of-negation).
+Where the statement is that no vaccine in a value set was administered, rather than that one specific vaccine was not, the value set is carried on the `vaccineCode` element through the `notDoneValueSet` extension. `vaccineCodeExtent()` in CQMUSQualityCoreCommon (`vaccineCode()` in the published USQualityCoreCommon) returns the negated activity extent in either form; see [Extent of negation](pattern_negation.html#extent-of-negation).
 
 ### Immunization recommendations
 

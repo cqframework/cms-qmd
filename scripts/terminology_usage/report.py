@@ -31,7 +31,7 @@ OVERRIDE = {
     'http://terminology.hl7.org/CodeSystem/subscriber-relationship': (NO, 'Coverage.relationship; unlikely in measure logic.'),
     'http://terminology.hl7.org/CodeSystem/discharge-disposition': (NO, 'THO example codes; US systems use NUBC (see that row).'),
     'https://www.cdc.gov/nhsn/cdaportal/terminology/codesystem/hsloc.html': (VS, 'CDC/NHSN location codes; used by measure value sets and CQMConcepts, but not bound in any profile (Location.type binds v3-RoleCode).'),
-    'http://terminology.hl7.org/CodeSystem/v3-ActCode': (LOGIC, 'Encounter.class (IMP, AMB, EMER, ...) and other ActCode codes, declared in USCoreCommon, USQualityCoreCommon and CQMConcepts.'),
+    'http://terminology.hl7.org/CodeSystem/v3-ActCode': (LOGIC, 'Encounter.class (IMP, AMB, EMER, ...) and other ActCode codes, declared in USCoreCommon, CQMUSQualityCoreCommon and CQMConcepts.'),
     'http://terminology.hl7.org/CodeSystem/v3-RoleCode': (LOGIC, 'Location.type and relationship codes; declared in FHIRCommon and CQMConcepts.'),
     'http://hl7.org/fhir/us/carin-bb/CodeSystem/C4BBInstitutionalClaimSubType': (LOGIC, 'Declared in ClaimCommon; not bound in any USQC profile (the USQC Claim profile is not CARIN BB).'),
     'http://hl7.org/fhir/us/carin-bb/CodeSystem/C4BBSupportingInfoType': (LOGIC, 'Declared in ClaimCommon; not bound in any USQC profile.'),

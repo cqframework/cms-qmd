@@ -9,3 +9,6 @@ No definition could be found for URL value 'https://madie.cms.gov/measure/cmsId'
 
 # The translator defines Patient for the Patient context, typed as the US Quality Core Patient profile; every library written against the US Quality Core model raises this, and measures do not use the Patient definition as a result
 %Result type US Quality Core Patient of definition Patient is not supported; implementations may not be able to use the result of this expression
+
+# The same applies to libraries written against the CMSQMD model, whose Patient context is typed as the CMS Patient profile
+%Result type CMS Patient of definition Patient is not supported; implementations may not be able to use the result of this expression

@@ -13,8 +13,9 @@ REF = os.environ.get('DQM_CONTENT_REF', 'origin/main')
 GITHUB = 'https://github.com/cqframework/dqm-content-cms-2026/blob/main/input/cql/'
 
 # The shared libraries whose development happens in dqm-content-cms-2026
-LIBRARIES = ['CQMCommon', 'CQMConcepts', 'CQMElements', 'CQMInferences', 'ClaimCommon', 'ClaimElements',
-             'MedicationCommon', 'FHIRBuilders', 'SupplementalDataElements']
+LIBRARIES = ['CQMConcepts', 'CQMElements', 'CQMInferences', 'ClaimCommon', 'ClaimElements',
+             'MedicationCommon', 'FHIRBuilders', 'SupplementalDataElements',
+             'CQMUSQualityCoreCommon', 'CQMCumulativeMedicationDuration']
 
 
 def read(lib):
